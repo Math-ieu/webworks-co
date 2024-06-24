@@ -344,7 +344,6 @@
     </div>
     <!-- Fact End -->
 
-
     <!-- Service Start -->
     <div class="container-fluid py-5 px-4 px-lg-0">
         <div class="row g-0">
@@ -409,7 +408,6 @@
     </div> 
     <!-- Service End -->
 
-
     <!-- Booking Start -->
     <div class="container-fluid my-5 px-0">
         <div class="video wow fadeInUp" data-wow-delay="0.1s">
@@ -443,6 +441,8 @@
                 <div class="col-lg-8">
                     <div class="bg-light text-center p-5">
                         <h1 class="mb-4">Nous contacter pour un service</h1>
+
+
                         <form id="contact-form">
                             <div class="row g-3">
                                 <div class="col-12 col-sm-6">
@@ -453,13 +453,12 @@
                                 </div>
                                 <div class="col-12">
                                     <select id="selection" class="form-select border-0" style="height: 55px;">
-                                        <option selected>Sélectionnez un service</option>
-                                        <option value="1">Développement d'appliaction web</option>
-                                        <option value="2">Développement de site vitrine</option>
-                                        <option value="3">Développement d'application mobile</option>
-                                        <option value="3">Développement d'application bureau</option>
-                                        <option value="3">Installation Windows ou Linux</option>
-                                        <option value="3">Installation de logiciels</option>
+                                        <option value="Développement d'application web">Développement d'application web</option>
+                                        <option value="Développement de site vitrine">Développement de site vitrine</option>
+                                        <option value="Développement d'application mobile">Développement d'application mobile</option>
+                                        <option value="Développement d'application bureau">Développement d'application bureau</option>
+                                        <option value="Installation Windows ou Linux">Installation Windows ou Linux</option>
+                                        <option value="Installation de logiciels">Installation de logiciels</option>
                                     </select>
                                 </div>
                                 <!-- <div class="col-12 col-sm-6">
@@ -473,10 +472,11 @@
                                     <textarea class="form-control border-0" id="message" placeholder="Message de requête"></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit" onclick="sendMail()">Réserver</button>
+                                    <button class="btn btn-primary w-100 py-3" type="submit">Envoyer</button>
                                 </div>
                             </div>
                         </form>
+
                     </div>
                 </div>
             </div>
@@ -701,7 +701,8 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
-    <script src="js/email.js"></script>
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <script src="js/contact.js"></script>
 </body>
 
 </html>
