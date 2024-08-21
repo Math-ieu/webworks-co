@@ -2,7 +2,7 @@
 const nom = document.getElementById('nom').value;
 const email = document.getElementById('email').value;
 const selection = document.getElementById('selection');
-var selectedValue = selection.options[selection.selectedIndex].value;
+const selectedValue = selection.options[selection.selectedIndex].value;
 const message = document.getElementById('message').value;
 const form = document.querySelector("form");
 
@@ -23,6 +23,5 @@ function sendEmail() {
 
 form.addEventListener("submit", (e) => {
     e.preventDefault();
-    // sendEmail();
-    console.log(selectedValue);
+    sendEmail();
 });
