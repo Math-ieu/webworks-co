@@ -10,10 +10,11 @@ const form = document.querySelector("form");
 function sendEmail() {
     Email.send({
         Host: "smtp.elasticemail.com",
-        Username: "mathieuakakpodjakpata@gmail.com",
-        Password: "579970A5107EBD6B5D92C4E8B88B72E6D44B",
-        To: 'mathieuakakpodjakpata@gmail.com',
-        From: "mathieuakakpodjakpata@gmail.com",
+        Port:2525,
+        Username: "consultingwebworks@gmail.com",
+        Password: "C1C82EF1392FA310ACD85D9C3D4193064E3F",
+        To: "consultingwebworks@gmail.com",
+        From: "consultingwebworks@gmail.com",
         Subject: selectedValue,
         Body: ``
     }).then(
