@@ -83,10 +83,10 @@
                     <a href="mailto:consultingwebworks@gmail.com" class="m-0">consultingwebworks@gmail.com</a>
                 </div>
                 <div class="h-100 d-inline-flex align-items-center">
-                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-facebook-f"></i></a>
-                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-twitter"></i></a>
-                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-sm-square bg-white text-primary me-0" href=""><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href="https://web.facebook.com/profile.php?id=61565024782874"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href="https://www.youtube.com/channel/UCAEbXi3vY3hf_nuaAePP5qQ"><i class="fab fa-youtube"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href="https://www.linkedin.com/in/webworks-consulting-601762324/"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-0" href="https://www.instagram.com/consutingwebworks"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
@@ -123,9 +123,9 @@
                     <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 45px; height: 45px;">
                         <i class="fa fa-phone-alt text-primary"></i>
                     </div>
-                    <div class="ms-3">
+                    <div class="ms-3"><a href="https://wa.me/2120769760187" target="_blank" class="text-decoration-none">
                         <p class="mb-1 text-white">Disponible 24H/7J</p>
-                        <h5 class="m-0 text-secondary">(212) 0769760187</h5>
+                        <h5 class="m-0 text-secondary">(212) 0769760187</h5></a>
                     </div>
                 </div>
             </div>
@@ -391,10 +391,10 @@
                       </p>
                       
                     <div class="d-flex pt-2">
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-instagram"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/consutingwebworks"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://web.facebook.com/profile.php?id=61565024782874"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/channel/UCAEbXi3vY3hf_nuaAePP5qQ"><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/in/webworks-consulting-601762324/"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
                 <!-- <div class="col-lg-3 col-md-6">
@@ -417,14 +417,15 @@
                     <p>Abonnez-vous à notre Newsletter pour des offres exclusifs.</p>
                     <div class="position-relative mx-auto" style="max-width: 400px;">
                         <input 
+                          id="email-input" 
                           class="form-control border-0 w-100 py-3 ps-4 pe-5" 
-                          type="email" 
+                          type="text" 
                           placeholder="Votre email" 
-                          pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
                           required
                         >
-                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">S'abonner</button>
-                      </div>
+                        <button id="newletter" type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">S'abonner</button>
+                    </div>
+                    
                       
                 </div>
             </div>
@@ -461,6 +462,48 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
+
+    
+
+    <script>
+        document.getElementById('newletter').addEventListener('click', function() {
+            const emailInput = document.getElementById('email-input');
+            const emailValue = emailInput.value.trim();
+        
+            if (emailValue === "") {
+                alert("Vous devez renseigner un email.");
+            } 
+            else if (!validateEmail(emailValue)) {
+                alert("Email invalide.");
+            } 
+            else {
+                // Si l'email est valide, envoyer une requête au serveur pour l'enregistrer dans un fichier JSON
+                fetch('http://localhost:8000/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: emailValue }),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    alert("Une erreur est survenue lors de l'enregistrement de l'email.");
+                });
+            }
+        });
+        
+        // Fonction pour valider l'email
+        function validateEmail(email) {
+            const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return re.test(String(email).toLowerCase());
+        }
+        </script>
+        
+        
 
     <script>
         // Fonction pour calculer le nombre d'années depuis une année donnée jusqu'à l'année actuelle
