@@ -137,12 +137,12 @@
     <!-- Page Header Start -->
     <div class="container-fluid page-header mb-5 py-5">
         <div class="container">
-            <h1 class="display-3 text-white mb-3 animated slideInDown">A propos de nous</h1>
+            <h1 class="display-3 text-white mb-3 animated slideInDown">Service De Développement Web</h1>
             <nav aria-label="breadcrumb animated slideInDown">
                 <ol class="breadcrumb text-uppercase">
                     <li class="breadcrumb-item"><a class="text-white" href="./index.html">Accueil</a></li>
                     <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
-                    <li class="breadcrumb-item text-white active" aria-current="page">A propos</li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">web</li>
                 </ol>
             </nav>
         </div>
@@ -152,26 +152,44 @@
 
     
 
-    <!-- About Start -->
-    <!-- About Start -->
+
+    <!-- web service Start -->
     <div class="container-xxl py-5">
         <div class="container">
             <div class="row g-5">
                 <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
                     <h6 class="text-secondary text-uppercase">Dévellopement Web</h6>
-                    <h1 class="mb-4">Vous pouvez compter sur nous</h1>
-                    <p class="mb-4"></p>
+                    <h1 class="mb-4">Développement Web Sur Mesure</h1>
+                    <p>
+                        Nous vous proposons des solutions web adaptées à vos besoins. Que vous souhaitiez un site vitrine, un portfolio professionnel ou une application web complète, notre équipe est à votre disposition pour créer un produit qui vous ressemble. Profitez de notre expertise pour vous assurer une présence en ligne de qualité, performante et adaptée à votre activité.
+                    </p>
+                    <div class="pricing">
+                        <h2>Fourchettes de Prix :</h2>
+                        <ul>
+                            <li><strong>Site Vitrine :</strong> 3,000 - 6,000 MAD</li>
+                            <li><strong>Portfolio Professionnel :</strong> 4,500 - 8,000 MAD</li>
+                            <li><strong>Application Web :</strong> 10,000 - 20,000 MAD</li>
+                        </ul>
+                    </div>
+                    <h3 class="mb-4">Pourquoi vous pouvez compter sur nous ?</h3>
                     <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Un travail de qualité professinnel</p>
                     <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Un service rendu dans les temps</p>
                     <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Nous sommes à votre disposition 24/7</p>
-                    <div class="bg-primary d-flex align-items-center p-4 mt-5">
-                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 60px; height: 60px;">
-                            <i class="fa fa-phone-alt fa-2x text-primary"></i>
-                        </div>
-                        <div class="ms-3"><a href="https://wa.me/2120769760187" target="_blank" class="text-decoration-none">
-                            <p class="mb-1 text-white">Nous contacter</p>
-                            <h5 class="m-0 text-secondary">(212) 0769760187</h5></a>
-                        </div>
+                    <div class="ms-3" style="min-height: 500px;">
+                        <button id="passer-commande-btn" class="btn btn-primary" style="
+                        height: 100px; 
+                        width: 400px; 
+                        display: flex; 
+                        align-items: center; 
+                        justify-content: center; 
+                        font-size: 1.2em; 
+                        text-align: center; 
+                        padding: 0 20px; 
+                        border: none; 
+                        color: white; 
+                        border-radius: 5px; ">
+                            <i class="fa fa-shopping-cart"></i> Passer commande
+                        </button>
                     </div>
                 </div>
                 <div class="col-lg-6 pt-4" style="min-height: 500px;">
@@ -183,7 +201,51 @@
             </div>
         </div>
     </div>
-    <!-- About End -->
+    <!-- web service End -->
+
+    <!--popup -->
+    <div id="web_popup_overlay"></div>
+    <div id="web_popup" style="display:none;">
+        <button id="close-popup-btn">&times;</button>
+        <form id="contact-form">
+            <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                    <input type="text" id="nom" class="form-control border-0" placeholder="Votre nom" style="height: 55px;">
+                </div>
+                <div class="col-12 col-sm-6">
+                    <input type="email" id="email" class="form-control border-0" placeholder="Votre email" style="height: 55px;">
+                </div>
+                <div class="col-12 col-sm-6">
+                    <select id="selection" class="form-select border-0" style="height: 55px;">
+                        <option value="vitrine">Site Vitrine - 3,000 - 6,000 MAD</option>
+                        <option value="portfolio">Portfolio Professionnel - 4,500 - 8,000 MAD</option>
+                        <option value="application">Application Web - 10,000 - 20,000 MAD</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <div class="date" id="date1" data-target-input="nearest">
+                        <input id="date1_" type="text"
+                               class="form-control border-0 datetimepicker-input"
+                               placeholder="Service Date" data-target="#date1" data-toggle="datetimepicker" style="height: 55px;">
+                    </div>
+                </div>
+                <div class="col-12">
+                    <textarea class="form-control border-0" id="message" placeholder="Message de requête"></textarea>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary w-100 py-3" type="submit">Envoyer</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div id="validation_popup_overlay"></div>
+<div id="validation_popup" style="display:none;">
+    <button id="close-validation-popup-btn">&times;</button>
+    <p id="validation-message"></p>
+    <button id="validation-ok-btn">OK</button>
+</div>
+    
 
 
     <!-- Fact Start -->
@@ -395,8 +457,27 @@
     <script src="js/main.js"></script>
 
     <script src="https://smtpjs.com/v3/smtp.js"></script>
-    
-    <script src="js/contact.js"></script>
+
+    <script src="js/validation.js"></script>
+
+    <script>
+        document.getElementById("passer-commande-btn").addEventListener("click", function() {
+            document.getElementById("web_popup").style.display = "block";
+            document.getElementById("web_popup_overlay").style.display = "block";
+        });
+        
+        document.getElementById("close-popup-btn").addEventListener("click", function() {
+            document.getElementById("web_popup").style.display = "none";
+            document.getElementById("web_popup_overlay").style.display = "none";
+        });
+        
+        // Fermer le popup en cliquant sur l'overlay
+        document.getElementById("web_popup_overlay").addEventListener("click", function() {
+            document.getElementById("web_popup").style.display = "none";
+            document.getElementById("web_popup_overlay").style.display = "none";
+        });
+        
+    </script>
 
 
     <script>

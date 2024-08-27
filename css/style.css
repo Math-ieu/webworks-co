@@ -125,6 +125,207 @@
 
 
 
+
+
+
+
+/**************************     achat popup      ************************/
+
+/* Style général du popup */
+#web_popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    padding: 20px;
+    display: none; /* Le popup est masqué par défaut */
+}
+
+/* Overlay sombre pour le fond du popup */
+#web_popup_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+/* Style du bouton "Passer commande" */
+#passer-commande-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#passer-commande-btn i {
+    margin-right: 8px;
+}
+
+#passer-commande-btn:hover {
+    background-color: darkgreen;
+}
+
+/* Style pour le bouton de fermeture dans le popup */
+#close-popup-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+}
+
+#close-popup-btn:hover {
+    color: #000;
+}
+
+/* Style pour les éléments du formulaire dans le popup */
+#web_popup .form-control,
+#web_popup .form-select {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    font-size: 16px;
+}
+
+#web_popup .btn-primary {
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    padding: 12px;
+}
+
+#web_popup .btn-primary:hover {
+    background-color: darkgreen;
+}
+
+/*ici, on a le popup de validation*/
+/* Style pour le bouton de fermeture dans le popup de validation */
+#close-validation-popup-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+}
+
+#close-validation-popup-btn:hover {
+    color: #000;
+}
+
+/* Style pour le bouton OK dans le popup de validation */
+#validation-ok-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#validation-ok-btn:hover {
+    background-color: #0056b3;
+}
+
+
+/* Overlay sombre pour le popup de validation */
+#validation_popup_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+/* Style général du popup de validation */
+#validation_popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    padding: 20px;
+    display: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Style pour le bouton de fermeture dans le popup de validation */
+#close-validation-popup-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+}
+
+#close-validation-popup-btn:hover {
+    color: #000;
+}
+
+/* Style pour le texte de validation */
+#validation-message {
+    margin: 20px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Style pour le bouton OK dans le popup de validation */
+#validation-ok-btn {
+    background-color: #00BF63;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#validation-ok-btn:hover {
+    background-color: #008F4D; /* Couleur verte sombre */
+}
+
+
+
+
+
 /*** Spinner ***/
 #spinner {
     opacity: 0;
