@@ -338,6 +338,13 @@
                 <div class="col-lg-4 col-md-6">
                     <h4 class="text-light mb-4">Newsletter</h4>
                     <p>Abonnez-vous à notre Newsletter pour des offres exclusifs.</p>
+                    <div id="popup" class="popup">
+                        <div class="popup-content">
+                            <span id="popup-message"></span>
+                            <button id="popup-close" class="popup-close">OK</button>
+                        </div>
+                    </div>
+                    
                     <div class="position-relative mx-auto" style="max-width: 400px;">
                         <input 
                           id="email-input" 
@@ -348,6 +355,7 @@
                         >
                         <button id="newletter" type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">S'abonner</button>
                     </div>
+                    
                     
                       
                 </div>
@@ -386,16 +394,21 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
 
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    
+    <script src="js/contact.js"></script>
+
+
     <script>
         document.getElementById('newletter').addEventListener('click', function() {
             const emailInput = document.getElementById('email-input');
             const emailValue = emailInput.value.trim();
         
             if (emailValue === "") {
-                alert("Vous devez renseigner un email.");
+                showPopup("Vous devez renseigner un email.");
             } 
             else if (!validateEmail(emailValue)) {
-                alert("Email invalide.");
+                showPopup("Email invalide.");
             } 
             else {
                 // Si l'email est valide, envoyer une requête au serveur pour l'enregistrer dans un fichier JSON
@@ -408,13 +421,26 @@
                 })
                 .then(response => response.json())
                 .then(data => {
-                    alert(data.message);
+                    showPopup(data.message);
                 })
                 .catch(error => {
                     console.error('Erreur:', error);
-                    alert("Une erreur est survenue lors de l'enregistrement de l'email.");
+                    showPopup("Une erreur est survenue lors de l'enregistrement de l'email.");
                 });
             }
+        });
+        
+        // Fonction pour afficher le popup
+        function showPopup(message) {
+            const popup = document.getElementById('popup');
+            const popupMessage = document.getElementById('popup-message');
+            popupMessage.textContent = message;
+            popup.style.display = "block";
+        }
+        
+        // Fermer le popup lorsqu'on clique sur le bouton "OK"
+        document.getElementById('popup-close').addEventListener('click', function() {
+            document.getElementById('popup').style.display = "none";
         });
         
         // Fonction pour valider l'email
@@ -423,7 +449,6 @@
             return re.test(String(email).toLowerCase());
         }
         </script>
-        
         
 
     <script>

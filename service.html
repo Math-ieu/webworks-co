@@ -156,7 +156,6 @@
             <div class="col-lg-3 d-none d-lg-flex">
                 <div class="d-flex align-items-center justify-content-center bg-primary w-100 h-100">
                     <h1 id="experience" class="display-3 text-white m-0" style="transform: rotate(-90deg);"></h1>
-
                 </div>
             </div>
             <div class="col-md-12 col-lg-9">
@@ -166,7 +165,7 @@
                         <h1 class="mb-5">Explorez nos services</h1>
                     </div>
                     <div class="owl-carousel service-carousel position-relative wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="bg-light p-4">
+                        <div class="bg-light p-4" style="display: flex; flex-direction: column; justify-content: space-between; height: 500px;">
                             <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
                                 <i class="fas fa-code fa-2x text-primary"></i>
                             </div>
@@ -176,35 +175,34 @@
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Développement d'application web</p>
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Développement de site e-commerce</p>
                             <a href="web.html" class="btn bg-white text-primary w-100 mt-2">Voir Plus<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
-                            
                         </div>
-                        <div class="bg-light p-4">
+                        <div class="bg-light p-4" style="display: flex; flex-direction: column; justify-content: space-between; height: 500px;">
                             <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
                                 <i class="fa fa-desktop fa-2x text-primary"></i>
                             </div>
                             <h4 class="mb-3">Développement Mobile et Desktop</h4>
-                            <p>Nous développement vos applications mobiles et bureau.</p>
+                            <p>Nous développons vos applications mobiles et bureau.</p>
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i><a href="mobile.html">Développement android et iOS</a></p>
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i><a href="desktop.html">Développement d'application de bureau</a></p>
                         </div>
-                        <div class="bg-light p-4">
+                        <div class="bg-light p-4" style="display: flex; flex-direction: column; justify-content: space-between; height: 500px;">
                             <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
                                 <i class="fa fa-download fa-2x text-primary"></i>
                             </div>
                             <h4 class="mb-3">Installation de système d'exploitation</h4>
-                            <p>Nous vous installons le système d'exploitation de votre choix</p>
+                            <p>Nous vous installons le système d'exploitation de votre choix.</p>
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Installation Windows</p>
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Installation Linux</p>
                             <a href="OS.html" class="btn bg-white text-primary w-100 mt-2">Voir Plus<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
                         </div>
-                        <div class="bg-light p-4">
+                        <div class="bg-light p-4" style="display: flex; flex-direction: column; justify-content: space-between; height: 500px;">
                             <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
                                 <i class="fa fa-download fa-2x text-primary"></i>
                             </div>
                             <h4 class="mb-3">Installation de logiciels</h4>
-                            <p>Installez vos logiciels professinnels par nos services.</p>
+                            <p>Installez vos logiciels professionnels par nos services.</p>
                             <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Installation la suite Microsoft Office</p>
-                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Insatallation de tout logiciel nécéssitant un abonnement</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Installation de tout logiciel nécessitant un abonnement</p>
                             <a href="logiciel.html" class="btn bg-white text-primary w-100 mt-2">Voir Plus<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
                         </div>
                     </div>
@@ -212,6 +210,7 @@
             </div>
         </div>
     </div>
+    
     <!-- Service End -->
 
 
@@ -246,41 +245,49 @@
         <div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: -6rem;">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
+                    <div id="popup" class="popup">
+                        <div class="popup-content">
+                            <span id="popup-message"></span>
+                            <button id="popup-close" class="popup-close">OK</button>
+                        </div>
+                    </div>
                     <div class="bg-light text-center p-5">
                         <h1 class="mb-4">Reserver Un Service</h1>
-                        <form>
+                        <form id="contact-form">
                             <div class="row g-3">
                                 <div class="col-12 col-sm-6">
-                                    <input type="text" class="form-control border-0" placeholder="Your Name" style="height: 55px;">
+                                    <input type="text" id="nom" class="form-control border-0" placeholder="Votre nom" style="height: 55px;">
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <input type="email" class="form-control border-0" placeholder="Your Email" style="height: 55px;">
+                                    <input type="email" id="email" class="form-control border-0" placeholder="Votre email" style="height: 55px;">
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <select class="form-select border-0" style="height: 55px;">
-                                        <option selected>Selectionner Un Service</option>
-                                        <option value="1">Développement Web</option>
-                                        <option value="2">Développement Mobile</option>
-                                        <option value="3">Développement Desktop</option>
-                                        <option value="4">Installation de système d'exploitation</option>
-                                        <option value="5">Installation de logiciels</option>
+                                    <select id="selection" class="form-select border-0" style="height: 55px;">
+                                        <option value="Développement d'application web">Développement d'application web</option>
+                                        <option value="Développement de site vitrine">Développement de site vitrine</option>
+                                        <option value="Développement d'application mobile">Développement d'application mobile</option>
+                                        <option value="Développement d'application bureau">Développement d'application bureau</option>
+                                        <option value="Installation Windows ou Linux">Installation Windows ou Linux</option>
+                                        <option value="Installation de logiciels">Installation de logiciels</option>
                                     </select>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <div class="date" id="date1" data-target-input="nearest">
-                                        <input type="text"
+                                        <input id="date1_" type="text"
                                             class="form-control border-0 datetimepicker-input"
                                             placeholder="Service Date" data-target="#date1" data-toggle="datetimepicker" style="height: 55px;">
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <textarea class="form-control border-0" placeholder="Special Request"></textarea>
+                                    <textarea class="form-control border-0" id="message" placeholder="Message de requête"></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-primary w-100 py-3" type="submit">Reserver Maintenant</button>
+                                    <button class="btn btn-primary w-100 py-3" type="submit">Envoyer</button>
                                 </div>
                             </div>
                         </form>
+
+
                     </div>
                 </div>
             </div>
@@ -297,11 +304,11 @@
                 <h1 class="mb-5">Les Avis De Nos Clients</h1>
             </div>
             <div class="owl-carousel testimonial-carousel position-relative wow fadeInUp" data-wow-delay="0.1s">
-                <div class="testimonial-item text-center">
-                    <div class="testimonial-text bg-light text-center p-4 mb-4">
+                <div class="testimonial-item text-center" style="display: flex; flex-direction: column; justify-content: space-between; height: 400px;">
+                    <div class="testimonial-text bg-light text-center p-4 mb-4" style="flex-grow: 1;">
                         <p class="mb-0">Le service de développement web fourni a été exceptionnel. L'équipe a su comprendre mes besoins et créer un site qui répond parfaitement à mes attentes. Très satisfait !</p>
                     </div>
-                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial.jpg" style="width: 80px; height: 80px;">
+                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial1.avif" style="width: 80px; height: 80px;">
                     <div class="mb-2">
                         <small class="fa fa-star text-secondary"></small>
                         <small class="fa fa-star text-secondary"></small>
@@ -312,11 +319,11 @@
                     <h5 class="mb-1">Aissatou Diouf</h5>
                     <p class="m-0">Architecte</p>
                 </div>
-                <div class="testimonial-item text-center">
-                    <div class="testimonial-text bg-light text-center p-4 mb-4">
+                <div class="testimonial-item text-center" style="display: flex; flex-direction: column; justify-content: space-between; height: 400px;">
+                    <div class="testimonial-text bg-light text-center p-4 mb-4" style="flex-grow: 1;">
                         <p class="mb-0">Je suis très impressionnée par la qualité du développement web. Le site est intuitif et répond parfaitement à mes besoins professionnels.</p>
                     </div>
-                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial.jpg" style="width: 80px; height: 80px;">
+                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial2.avif" style="width: 80px; height: 80px;">
                     <div class="mb-2">
                         <small class="fa fa-star text-secondary"></small>
                         <small class="fa fa-star text-secondary"></small>
@@ -327,11 +334,11 @@
                     <h5 class="mb-1">Fatima Zahra El Amrani</h5>
                     <p class="m-0">Médecin</p>
                 </div>
-                <div class="testimonial-item text-center">
-                    <div class="testimonial-text bg-light text-center p-4 mb-4">
+                <div class="testimonial-item text-center" style="display: flex; flex-direction: column; justify-content: space-between; height: 400px;">
+                    <div class="testimonial-text bg-light text-center p-4 mb-4" style="flex-grow: 1;">
                         <p class="mb-0">Je suis très satisfait du développement mobile. L'équipe a fait un travail remarquable pour créer une application qui fonctionne parfaitement sur toutes les plateformes.</p>
                     </div>
-                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial.jpg" style="width: 80px; height: 80px;">
+                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial3.avif" style="width: 80px; height: 80px;">
                     <div class="mb-2">
                         <small class="fa fa-star text-secondary"></small>
                         <small class="fa fa-star text-secondary"></small>
@@ -342,11 +349,11 @@
                     <h5 class="mb-1">Youssef Mounir</h5>
                     <p class="m-0">Responsable Marketing</p>
                 </div>
-                <div class="testimonial-item text-center">
-                    <div class="testimonial-text bg-light text-center p-4 mb-4">
+                <div class="testimonial-item text-center" style="display: flex; flex-direction: column; justify-content: space-between; height: 400px;">
+                    <div class="testimonial-text bg-light text-center p-4 mb-4" style="flex-grow: 1;">
                         <p class="mb-0">Je recommande ce service pour l'installation de logiciels. Tout a été installé correctement et les conseils fournis ont été très utiles.</p>
                     </div>
-                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial.jpg" style="width: 80px; height: 80px;">
+                    <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="img/testimonial4.jpg" style="width: 80px; height: 80px;">
                     <div class="mb-2">
                         <small class="fa fa-star text-secondary"></small>
                         <small class="fa fa-star text-secondary"></small>
@@ -358,6 +365,7 @@
                     <p class="m-0">Ingénieur</p>
                 </div>
             </div>
+            
         </div>
     </div>
     <!-- Testimonial End -->
@@ -415,6 +423,13 @@
                 <div class="col-lg-4 col-md-6">
                     <h4 class="text-light mb-4">Newsletter</h4>
                     <p>Abonnez-vous à notre Newsletter pour des offres exclusifs.</p>
+                    <div id="popup" class="popup">
+                        <div class="popup-content">
+                            <span id="popup-message"></span>
+                            <button id="popup-close" class="popup-close">OK</button>
+                        </div>
+                    </div>
+                    
                     <div class="position-relative mx-auto" style="max-width: 400px;">
                         <input 
                           id="email-input" 
@@ -425,6 +440,7 @@
                         >
                         <button id="newletter" type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">S'abonner</button>
                     </div>
+                    
                     
                       
                 </div>
@@ -443,6 +459,7 @@
     </div>
     <!-- Footer End -->
 
+    
 
     <!-- Back to Top -->
     <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
@@ -463,6 +480,13 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
 
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <script src="js/contact.js"></script>
+
+
+    <!--<script src="js/service.js"></script>-->
+    
+
     
 
     <script>
@@ -471,10 +495,10 @@
             const emailValue = emailInput.value.trim();
         
             if (emailValue === "") {
-                alert("Vous devez renseigner un email.");
+                showPopup("Vous devez renseigner un email.");
             } 
             else if (!validateEmail(emailValue)) {
-                alert("Email invalide.");
+                showPopup("Email invalide.");
             } 
             else {
                 // Si l'email est valide, envoyer une requête au serveur pour l'enregistrer dans un fichier JSON
@@ -487,13 +511,26 @@
                 })
                 .then(response => response.json())
                 .then(data => {
-                    alert(data.message);
+                    showPopup(data.message);
                 })
                 .catch(error => {
                     console.error('Erreur:', error);
-                    alert("Une erreur est survenue lors de l'enregistrement de l'email.");
+                    showPopup("Une erreur est survenue lors de l'enregistrement de l'email.");
                 });
             }
+        });
+        
+        // Fonction pour afficher le popup
+        function showPopup(message) {
+            const popup = document.getElementById('popup');
+            const popupMessage = document.getElementById('popup-message');
+            popupMessage.textContent = message;
+            popup.style.display = "block";
+        }
+        
+        // Fermer le popup lorsqu'on clique sur le bouton "OK"
+        document.getElementById('popup-close').addEventListener('click', function() {
+            document.getElementById('popup').style.display = "none";
         });
         
         // Fonction pour valider l'email
@@ -502,6 +539,7 @@
             return re.test(String(email).toLowerCase());
         }
         </script>
+        
         
         
 

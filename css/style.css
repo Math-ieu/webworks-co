@@ -24,6 +24,107 @@
 }
 
 
+
+
+
+/*******************      pop up css      *****************/
+.popup {
+    display: none; /* Caché par défaut */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+}
+
+
+
+
+.popup-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.popup-close {
+    background-color: #00BF63;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.popup-close:hover {
+    background-color: darkgreen;
+}
+
+#popup-message {
+    color: black;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+
+.popup1 {
+    display: none; /* Caché par défaut */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+}
+
+
+
+
+.popup1-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.popup1-close {
+    background-color: #00BF63;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.popup1-close:hover {
+    background-color: darkgreen;
+}
+
+#popup1-message {
+    color: black;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+
+
 /*** Spinner ***/
 #spinner {
     opacity: 0;
