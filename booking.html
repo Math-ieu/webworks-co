@@ -356,21 +356,21 @@
             } 
             else {
                 // Si l'email est valide, envoyer une requête au serveur pour l'enregistrer dans un fichier JSON
-                fetch('http://localhost:8000/subscribe', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ email: emailValue }),
-                })
-                .then(response => response.json())
-                .then(data => {
-                    showPopup(data.message);
-                })
-                .catch(error => {
-                    console.error('Erreur:', error);
-                    showPopup("Une erreur est survenue lors de l'enregistrement de l'email.");
-                });
+                Email.send({
+                    Host: "smtp.elasticemail.com",
+                    Port: 2525,
+                    Username: "consultingwebworks@gmail.com",
+                    Password: "C1C82EF1392FA310ACD85D9C3D4193064E3F",
+                    To: "consultingwebworks@gmail.com",
+                    From: "consultingwebworks@gmail.com",
+                    Subject: selection,
+                    Body: `Nom: ${nom}<br>Email: ${email}<br>Service: ${selection}<br>Message: ${message}`
+                }).then(
+                    response => showPopup("Abonnement de newletter enrégistré avec succès!"),
+                    error => showPopup("Une erreur est survenue lors de l'enrégistrement de l'email.")
+                );
+
+                
             }
         });
         
