@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "À Propos | Webworks & Consulting",
@@ -29,9 +30,15 @@ export default function About() {
       <section className="pb-16 md:pb-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-20">
-            <div className="lg:w-1/2 relative w-full">
-              <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl">
-                <img src="/img/web-design-header.jpg" alt="About" className="w-full h-auto" />
+            <div className="lg:w-1/2 relative w-full aspect-video lg:aspect-square h-[300px] md:h-[500px]">
+              <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl w-full h-full">
+                <Image 
+                  src="/img/web-design-header.jpg" 
+                  alt="Webworks Excellence" 
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
               <div className="absolute -bottom-10 -right-10 w-48 h-48 md:w-64 md:h-64 bg-primary/20 rounded-full blur-3xl -z-0" />
             </div>
@@ -56,7 +63,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* 3. Fact Section (From original about.html) */}
+      {/* 3. Fact Section */}
       <section className="py-16 md:py-24 bg-black text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -76,7 +83,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* 4. Team Section (From original about.html) */}
+      {/* 4. Team Section */}
       <section className="py-16 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 md:mb-24">
@@ -90,8 +97,14 @@ export default function About() {
               { name: "Mathieu AKAKPO-DJAKPATA", role: "Full-Stack Dev", img: "/img/Mathieu.jpg" }
             ].map((member, idx) => (
               <div key={idx} className="text-center group">
-                <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl mx-auto mb-8 md:mb-10 transition-transform group-hover:scale-105 duration-500">
-                  <img src={member.img} alt={member.name} className="w-full h-full object-cover" />
+                <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl mx-auto mb-8 md:mb-10 transition-transform group-hover:scale-105 duration-500 relative">
+                  <Image 
+                    src={member.img} 
+                    alt={member.name} 
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 300px"
+                  />
                 </div>
                 <h3 className="text-2xl md:text-3xl font-black mb-2 uppercase tracking-tighter">{member.name}</h3>
                 <p className="text-primary font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6">{member.role}</p>

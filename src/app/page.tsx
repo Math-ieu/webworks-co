@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -6,7 +7,14 @@ export default function Home() {
       {/* 1. Hero Section (Carousel Style) */}
       <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/img/hero-bg.png" className="w-full h-full object-cover" alt="Hero" />
+          <Image 
+            src="/img/hero-bg.png" 
+            fill 
+            className="object-cover" 
+            alt="Hero Background" 
+            priority
+            sizes="100vw"
+          />
           <div className="absolute inset-0 bg-black/60" />
         </div>
         <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -35,13 +43,20 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {[
-              { title: "Développement Web", icon: "code", color: "blue", img: "/img/web-dev.png" },
-              { title: "Applications Mobiles", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg" },
-              { title: "Logiciels Desktop", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg" },
+              { title: "Développement Web", icon: "code", color: "blue", img: "/img/web-dev.png", priority: true },
+              { title: "Applications Mobiles", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg", priority: false },
+              { title: "Logiciels Desktop", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
             ].map((item, idx) => (
               <div key={idx} className="group relative overflow-hidden rounded-[2.5rem] bg-white shadow-2xl hover:-translate-y-4 transition-all duration-500 border border-gray-100">
-                <div className="h-64 overflow-hidden">
-                  <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div className="h-64 relative overflow-hidden">
+                  <Image 
+                    src={item.img} 
+                    alt={item.title} 
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700" 
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
+                    priority={item.priority}
+                  />
                 </div>
                 <div className="p-8 flex items-center justify-between">
                   <h3 className="text-xl font-black uppercase tracking-tight">{item.title}</h3>
@@ -59,9 +74,15 @@ export default function Home() {
       <section className="py-16 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-20">
-            <div className="lg:w-1/2 relative w-full">
-              <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl">
-                <img src="/img/web-design-header.jpg" alt="About" className="w-full h-auto" />
+            <div className="lg:w-1/2 relative w-full aspect-video lg:aspect-auto h-[300px] md:h-[500px]">
+              <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl w-full h-full">
+                <Image 
+                  src="/img/web-design-header.jpg" 
+                  alt="About Webworks" 
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
               <div className="absolute -bottom-10 -right-10 w-48 h-48 md:w-64 md:h-64 bg-primary/20 rounded-full blur-3xl -z-0" />
             </div>
@@ -174,7 +195,7 @@ export default function Home() {
                   <input type="text" placeholder="Votre Nom" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
                   <input type="email" placeholder="Votre Email" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
                   <textarea rows={4} placeholder="Votre Projet..." className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold resize-none text-sm md:text-base"></textarea>
-                  <button className="w-full bg-primary text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/20 text-xs md:text-sm">
+                  <button className="w-full bg-primary text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/30 text-xs md:text-sm">
                     Envoyer
                   </button>
                 </form>
@@ -199,10 +220,16 @@ export default function Home() {
             ].map((member, idx) => (
               <div key={idx} className="group text-center">
                 <div className="relative mb-8 md:mb-10 inline-block">
-                  <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 mx-auto">
-                    <img src={member.img} alt={member.name} className="w-full h-full object-cover" />
+                  <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 mx-auto relative">
+                    <Image 
+                      src={member.img} 
+                      alt={member.name} 
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 300px"
+                    />
                   </div>
-                  <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-primary text-white p-4 md:p-5 rounded-2xl md:rounded-3xl shadow-xl">
+                  <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-primary text-white p-4 md:p-5 rounded-2xl md:rounded-3xl shadow-xl z-10">
                     <i className="fa fa-terminal text-xl md:text-2xl"></i>
                   </div>
                 </div>

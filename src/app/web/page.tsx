@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Développement Web | Webworks & Consulting",
@@ -61,9 +62,15 @@ export default function WebService() {
                 </div>
               </div>
             </div>
-            <div className="lg:w-1/2 w-full">
-              <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl">
-                <img src="/img/dev_web_mobile.jpg" alt="Web Development" className="w-full h-auto" />
+            <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative">
+              <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
+                <Image 
+                  src="/img/dev_web_mobile.jpg" 
+                  alt="Web Development" 
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Applications Mobiles | Webworks & Consulting",
@@ -40,9 +41,15 @@ export default function MobileService() {
       <section className="pb-16 md:pb-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-12 md:gap-20 items-center mb-16 md:mb-32">
-            <div className="lg:w-1/2 order-2 lg:order-1 w-full">
-              <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl">
-                <img src="/img/mobile.jpg" alt="Mobile Development" className="w-full h-auto" />
+            <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative order-2 lg:order-1">
+              <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
+                <Image 
+                  src="/img/mobile.jpg" 
+                  alt="Mobile Development" 
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
               </div>
             </div>
             <div className="lg:w-1/2 order-1 lg:order-2">
