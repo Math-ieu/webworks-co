@@ -1,0 +1,225 @@
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <div className="relative">
+      {/* 1. Hero Section (Carousel Style) */}
+      <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/img/hero-bg.png" className="w-full h-full object-cover" alt="Hero" />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl mx-auto">
+            <h5 className="text-primary font-black uppercase tracking-[0.3em] mb-6 animate-in fade-in slide-in-from-bottom duration-700">Expertise Digitale</h5>
+            <h1 className="text-5xl md:text-8xl font-black text-white mb-10 leading-none tracking-tighter animate-in fade-in slide-in-from-bottom duration-1000 delay-200">
+              CONCEVEZ L&apos;AVENIR <br /> <span className="gradient-text">MAINTENANT.</span>
+            </h1>
+            <p className="text-xl text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom duration-1000 delay-500">
+              Webworks & Co propulse votre vision avec des solutions technologiques de pointe et un design d&apos;exception.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700">
+              <Link href="/booking" className="bg-primary text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
+                Lancer un projet
+              </Link>
+              <Link href="/service" className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:bg-white/20 transition-all">
+                Nos Services
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Service Top Items (3 Cards) */}
+      <section className="relative z-20 -mt-24">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { title: "Développement Web", icon: "code", color: "blue", img: "/img/web-dev.png" },
+              { title: "Applications Mobiles", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg" },
+              { title: "Logiciels Desktop", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg" },
+            ].map((item, idx) => (
+              <div key={idx} className="group relative overflow-hidden rounded-[2.5rem] bg-white shadow-2xl hover:-translate-y-4 transition-all duration-500 border border-gray-100">
+                <div className="h-64 overflow-hidden">
+                  <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                </div>
+                <div className="p-8 flex items-center justify-between">
+                  <h3 className="text-xl font-black uppercase tracking-tight">{item.title}</h3>
+                  <Link href="/service" className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
+                    <i className="fa fa-arrow-right"></i>
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. About Section */}
+      <section className="py-32">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-20">
+            <div className="lg:w-1/2 relative">
+              <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl">
+                <img src="/img/web-design-header.jpg" alt="About" className="w-full" />
+              </div>
+              <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-primary/20 rounded-full blur-3xl -z-0" />
+            </div>
+            <div className="lg:w-1/2">
+              <h6 className="text-primary font-black uppercase tracking-[0.3em] mb-4">À Propos</h6>
+              <h2 className="text-4xl md:text-6xl font-black mb-8 leading-none tracking-tighter">VOUS POUVEZ COMPTER <br /> <span className="gradient-text">SUR NOUS.</span></h2>
+              <p className="text-xl text-foreground/80 mb-10 leading-relaxed">
+                3 étudiants en Génie Informatique passionnés, unis pour offrir des services digitaux de haute qualité. Nous transformons la complexité en simplicité.
+              </p>
+              <div className="space-y-6 mb-12">
+                {["Travail de qualité professionnel", "Service rendu dans les temps", "Disponibilité 24/7"].map((text, i) => (
+                  <div key={i} className="flex items-center space-x-4">
+                    <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
+                      <i className="fa fa-check text-primary text-xs"></i>
+                    </div>
+                    <span className="font-bold text-lg">{text}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-primary p-10 rounded-[2.5rem] flex items-center space-x-6 shadow-xl shadow-primary/30">
+                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-primary text-3xl">
+                  <i className="fa fa-phone-alt"></i>
+                </div>
+                <div>
+                  <p className="text-white/70 font-bold uppercase tracking-widest text-sm mb-1">Contact Rapide</p>
+                  <a href="tel:0669372603" className="text-white text-2xl font-black">06 69 37 26 03</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Facts Section */}
+      <section className="py-24 bg-black text-white overflow-hidden relative">
+        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
+            {[
+              { label: "Années d.Expérience", value: "5", icon: "check" },
+              { label: "Développeurs", value: "3", icon: "users-cog" },
+              { label: "Clients Satisfaits", value: "2", icon: "users" },
+              { label: "Projets Effectués", value: "5", icon: "wrench" }
+            ].map((fact, idx) => (
+              <div key={idx} className="text-center group">
+                <div className="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center text-primary text-2xl mx-auto mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                  <i className={`fa fa-${fact.icon}`}></i>
+                </div>
+                <div className="text-5xl font-black mb-2">{fact.value}</div>
+                <div className="text-sm font-bold uppercase tracking-widest text-white/50">{fact.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Our Services (More) */}
+      <section className="py-32 bg-gray-50">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <h6 className="text-primary font-black uppercase tracking-[0.3em] mb-4">Nos Services</h6>
+            <h2 className="text-4xl md:text-6xl font-black leading-none tracking-tighter">EXPLOREZ NOS <br /> <span className="gradient-text">EXPERTISES.</span></h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-20">
+            {[
+              { title: "Développement Web", desc: "Applications web sur mesure et performantes.", icon: "code", href: "/web" },
+              { title: "Applications Mobiles", desc: "Apps iOS & Android natives et hybrides.", icon: "mobile-alt", href: "/mobile" },
+              { title: "Logiciels Desktop", desc: "Logiciels de bureau Windows & macOS.", icon: "desktop", href: "/desktop" },
+              { title: "Installation de logiciel", desc: "Installation de logiciels professionnels.", icon: "cog", href: "/logiciel" }
+            ].map((service, idx) => (
+              <div key={idx} className="bg-white p-10 rounded-[3rem] shadow-xl hover:shadow-2xl transition-all group border border-gray-100">
+                <div className="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                  <i className={`fa fa-${service.icon} text-xl`}></i>
+                </div>
+                <h3 className="text-2xl font-black mb-4 uppercase tracking-tighter">{service.title}</h3>
+                <p className="text-foreground/80 mb-8 leading-relaxed">{service.desc}</p>
+                <Link href={service.href} className="text-primary font-black uppercase tracking-widest text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
+                  En savoir plus <i className="fa fa-arrow-right ml-2"></i>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Booking (Contact Form) */}
+      <section className="py-32">
+        <div className="container mx-auto px-6">
+          <div className="bg-black rounded-[4rem] p-12 md:p-24 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full -mr-48 -mt-48 blur-[100px]" />
+            <div className="flex flex-col lg:flex-row items-center gap-20 relative z-10">
+              <div className="lg:w-1/2">
+                <h2 className="text-white text-5xl md:text-7xl font-black leading-none tracking-tighter mb-8">PRÊT À <br /> <span className="text-primary">DÉCOLLER ?</span></h2>
+                <p className="text-white/60 text-xl leading-relaxed mb-10">
+                  Laissez-nous vos coordonnées et nous vous recontacterons pour discuter de votre prochain grand projet.
+                </p>
+                <div className="space-y-6">
+                  <div className="flex items-center space-x-4 text-white">
+                    <i className="fa fa-check text-primary"></i>
+                    <span className="font-bold">Consultation gratuite</span>
+                  </div>
+                  <div className="flex items-center space-x-4 text-white">
+                    <i className="fa fa-check text-primary"></i>
+                    <span className="font-bold">Analyse personnalisée</span>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:w-1/2 w-full">
+                <form className="bg-white p-10 rounded-[3rem] shadow-2xl space-y-6">
+                  <input type="text" placeholder="Votre Nom" className="w-full bg-gray-50 border-none rounded-2xl py-5 px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold" />
+                  <input type="email" placeholder="Votre Email" className="w-full bg-gray-50 border-none rounded-2xl py-5 px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold" />
+                  <textarea rows={4} placeholder="Votre Projet..." className="w-full bg-gray-50 border-none rounded-2xl py-5 px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold resize-none"></textarea>
+                  <button className="w-full bg-primary text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/20">
+                    Envoyer
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Team Section */}
+      <section className="py-32 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-24">
+            <h6 className="text-primary font-black uppercase tracking-[0.3em] mb-4">Notre Équipe</h6>
+            <h2 className="text-4xl md:text-6xl font-black leading-none tracking-tighter uppercase">Les Experts <br /> <span className="gradient-text">Webworks.</span></h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+            {[
+              { name: "Jacob Wilson", role: "Full-Stack Dev", img: "/img/Jacob.jpg" },
+              { name: "Komivi AGBEVIADE", role: "Full-Stack Dev", img: "/img/Jo.jpg" },
+              { name: "Mathieu AKAKPO-DJAKPATA", role: "Full-Stack Dev", img: "/img/Mathieu.jpg" }
+            ].map((member, idx) => (
+              <div key={idx} className="group text-center">
+                <div className="relative mb-10 inline-block">
+                  <div className="w-72 h-72 rounded-[4rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                    <img src={member.img} alt={member.name} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="absolute -bottom-6 -right-6 bg-primary text-white p-5 rounded-3xl shadow-xl">
+                    <i className="fa fa-terminal text-2xl"></i>
+                  </div>
+                </div>
+                <h3 className="text-3xl font-black mb-2 uppercase tracking-tighter">{member.name}</h3>
+                <p className="text-primary font-bold uppercase tracking-widest text-xs mb-6">{member.role}</p>
+                <div className="flex justify-center space-x-4">
+                  {["facebook-f", "linkedin-in", "instagram"].map((s) => (
+                    <a key={s} href="#" className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm">
+                      <i className={`fab fa-${s}`}></i>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
