@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     icon: "/img/favicon_io/favicon-w-white.png",
     apple: "/img/favicon_io/favicon-w-white.png",
   },
+  verification: {
+    google: "GWyKKDN5n6oihS72nGsVXU_uobt4ekkv4UwIf-Av4tw",
+  },
 };
 
 export default function RootLayout({
