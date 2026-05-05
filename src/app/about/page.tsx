@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "À Propos | Webworks & Consulting",
+  description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale depuis 5 ans.",
+  openGraph: {
+    title: "À Propos | Webworks & Consulting",
+    description: "Expertise, Innovation et Excellence Digitale.",
+  },
+};
 
 export default function About() {
   return (

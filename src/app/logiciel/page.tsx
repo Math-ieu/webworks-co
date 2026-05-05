@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Installation Logicielle | Webworks & Consulting",
+  description: "Support technique, installation de suites logicielles professionnelles et optimisation système.",
+  openGraph: {
+    title: "Installation Logicielle | Webworks & Consulting",
+    description: "Un système informatique prêt à l'emploi et sécurisé.",
+  },
+};
 
 export default function LogicielService() {
   const features = [

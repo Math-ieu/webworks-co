@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Développement Web | Webworks & Consulting",
+  description: "Sites vitrines, SaaS et E-commerce performants utilisant les dernières technologies comme Next.js.",
+  openGraph: {
+    title: "Développement Web | Webworks & Consulting",
+    description: "Des sites web qui convertissent et propulsent votre activité.",
+  },
+};
 
 export default function WebService() {
   const features = [

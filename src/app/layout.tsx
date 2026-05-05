@@ -13,7 +13,30 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Webworks & Consulting | Excellence Digitale",
-  description: "Expertise en Développement Web, Applications Mobiles, Logiciels Desktop et Installation de logiciel.",
+  description: "Expertise de 5 ans dans la transformation digitale. Développement Web, Applications Mobiles, Logiciels Desktop et Maintenance.",
+  metadataBase: new URL('https://webworks-co.dev'),
+  openGraph: {
+    title: "Webworks & Consulting | Votre Partenaire Digital",
+    description: "Nous transformons vos idées en solutions numériques performantes : Web, Mobile et Desktop.",
+    url: 'https://webworks-co.dev',
+    siteName: 'Webworks & Consulting',
+    images: [
+      {
+        url: '/img/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Webworks & Consulting - Digital Agency',
+      },
+    ],
+    locale: 'fr_FR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Webworks & Consulting | Excellence Digitale",
+    description: "Expertise en Développement Web, Mobile et Desktop.",
+    images: ['/img/og-image.png'],
+  },
   icons: {
     icon: "/img/favicon_io/favicon-w-white.png",
     apple: "/img/favicon_io/favicon-w-white.png",

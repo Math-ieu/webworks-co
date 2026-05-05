@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Logiciels Desktop | Webworks & Consulting",
+  description: "Développement de logiciels sur mesure pour Windows, macOS et Linux s'intégrant à votre matériel.",
+  openGraph: {
+    title: "Logiciels Desktop | Webworks & Consulting",
+    description: "Puissance et stabilité pour vos outils métiers.",
+  },
+};
 
 export default function DesktopService() {
   const features = [

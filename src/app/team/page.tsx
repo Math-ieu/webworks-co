@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Notre Équipe | Webworks & Consulting",
+  description: "Rencontrez nos experts passionnés : développeurs full-stack dédiés à la réussite de vos projets numériques.",
+  openGraph: {
+    title: "Notre Équipe | Webworks & Consulting",
+    description: "Des talents au service de votre innovation.",
+  },
+};
 
 export default function Team() {
   const team = [

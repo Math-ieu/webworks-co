@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Nos Services | Webworks & Consulting",
+  description: "Découvrez nos solutions digitales : Développement Web, Mobile, Desktop et Installation de logiciel.",
+  openGraph: {
+    title: "Nos Services | Webworks & Consulting",
+    description: "Des solutions sur mesure pour votre croissance digitale.",
+  },
+};
 
 export default function Service() {
   const services = [

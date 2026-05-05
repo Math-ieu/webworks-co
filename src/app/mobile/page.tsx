@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Applications Mobiles | Webworks & Consulting",
+  description: "Développement d'applications iOS et Android natives ou hybrides avec React Native et Flutter.",
+  openGraph: {
+    title: "Applications Mobiles | Webworks & Consulting",
+    description: "Le monde dans la poche de vos utilisateurs.",
+  },
+};
 
 export default function MobileService() {
   const features = [
