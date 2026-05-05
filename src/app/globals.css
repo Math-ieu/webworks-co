@@ -30,6 +30,16 @@ body {
   overflow-x: hidden;
 }
 
+@layer utilities {
+  .section-padding {
+    @apply py-16 md:py-32;
+  }
+  
+  .container-padding {
+    @apply px-4 md:px-6;
+  }
+}
+
 .glass {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(10px);

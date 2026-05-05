@@ -19,26 +19,26 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-foreground text-background pt-32 pb-12 relative overflow-hidden">
+    <footer className="bg-foreground text-background pt-20 md:pt-32 pb-12 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -mr-48 -mt-48 blur-[100px]" />
       
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-16 md:mb-24">
           {/* Brand Column */}
-          <div className="space-y-8">
-            <h3 className="text-3xl font-black tracking-tighter">WEBWORKS<span className="text-primary">&</span>CO</h3>
-            <p className="text-background/60 leading-relaxed text-lg">
+          <div className="space-y-6 md:space-y-8">
+            <h3 className="text-2xl md:text-3xl font-black tracking-tighter">WEBWORKS<span className="text-primary">&</span>CO</h3>
+            <p className="text-background/60 leading-relaxed text-base md:text-lg">
               Expertise de 5 ans dans la transformation digitale. Nous concevons des solutions sur mesure qui propulsent votre croissance.
             </p>
-            <div className="flex space-x-5">
+            <div className="flex space-x-4 md:space-x-5">
               {["instagram", "facebook", "youtube", "linkedin"].map((social) => (
                 <a
                   key={social}
                   href="#"
-                  className="w-12 h-12 rounded-2xl border border-background/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group bg-background/5"
+                  className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl border border-background/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group bg-background/5"
                 >
-                  <i className={`fab fa-${social} text-background group-hover:scale-110 transition-transform`}></i>
+                  <i className={`fab fa-${social} text-background group-hover:scale-110 transition-transform text-sm md:text-base`}></i>
                 </a>
               ))}
             </div>
@@ -101,9 +101,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-background/10 pt-12 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-[0.2em] text-background/40">
+        <div className="border-t border-background/10 pt-12 flex flex-col md:flex-row justify-between items-center text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-background/40 text-center md:text-left">
           <p>&copy; {currentYear} WEBWORKS & CONSULTING. TOUS DROITS RÉSERVÉS.</p>
-          <div className="flex space-x-8 mt-6 md:mt-0">
+          <div className="flex space-x-6 md:space-x-8 mt-6 md:mt-0">
             <Link href="/privacy" className="hover:text-primary transition-colors">Confidentialité</Link>
             <Link href="/terms" className="hover:text-primary transition-colors">Conditions Générales</Link>
           </div>

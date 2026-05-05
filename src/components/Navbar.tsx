@@ -46,9 +46,9 @@ export default function Navbar() {
             : (isHomeHero ? "py-5 bg-transparent" : "py-5 bg-white shadow-sm border-b border-gray-100")
         }`}
       >
-        <div className="container mx-auto px-6 flex justify-between items-center">
+        <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
           <Link href="/" className="flex items-center space-x-2 group">
-            <span className={`text-2xl font-black tracking-tighter transition-colors duration-300 ${
+            <span className={`text-xl md:text-2xl font-black tracking-tighter transition-colors duration-300 ${
               isHomeHero ? "text-white" : "text-black"
             }`}>
               WEBWORKS<span className="text-primary">&</span>CO
@@ -56,7 +56,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-10">
+          <div className="hidden lg:flex items-center space-x-10">
             {navLinks.map((link) => (
               <div 
                 key={link.name}
@@ -113,43 +113,50 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
           <button
-            className={`md:hidden p-2 rounded-lg ${isHomeHero ? "text-white" : "text-black"}`}
+            className={`lg:hidden p-2 rounded-xl transition-colors ${
+              isHomeHero ? "text-white hover:bg-white/10" : "text-black hover:bg-gray-100"
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle Menu"
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {isMobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            <div className="w-6 h-5 relative flex flex-col justify-between">
+              <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${isMobileMenuOpen ? "rotate-45 translate-y-2.5" : ""}`} />
+              <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${isMobileMenuOpen ? "opacity-0" : ""}`} />
+              <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+            </div>
           </button>
         </div>
 
         {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-2xl py-8 px-6 border-t border-gray-100 flex flex-col space-y-6 animate-in slide-in-from-top duration-300 max-h-[80vh] overflow-y-auto">
+        <div className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl transition-all duration-500 origin-top ${
+          isMobileMenuOpen ? "opacity-100 scale-y-100 visible" : "opacity-0 scale-y-95 invisible"
+        }`}>
+          <div className="container mx-auto px-6 py-10 flex flex-col space-y-8 max-h-[85vh] overflow-y-auto">
             {navLinks.map((link) => (
-              <div key={link.name}>
+              <div key={link.name} className="border-b border-gray-50 pb-6 last:border-0 last:pb-0">
                 <Link
                   href={link.href}
-                  className={`text-sm font-black uppercase tracking-widest ${
-                    pathname === link.href ? "text-primary" : "text-black/70"
+                  className={`text-lg font-black uppercase tracking-widest flex justify-between items-center ${
+                    pathname === link.href ? "text-primary" : "text-black"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
+                  {pathname === link.href && <div className="w-2 h-2 bg-primary rounded-full" />}
                 </Link>
                 {link.hasMega && (
-                  <div className="mt-4 ml-4 flex flex-col space-y-3 border-l-2 border-gray-50 pl-4">
+                  <div className="mt-6 grid grid-cols-1 gap-4">
                     {services.map((s) => (
                       <Link 
                         key={s.href} 
                         href={s.href}
-                        className="text-[12px] font-bold text-black/50 hover:text-primary uppercase tracking-wider"
+                        className="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl active:bg-gray-100 transition-colors"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
-                        {s.title}
+                        <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm">
+                          <i className={`fa fa-${s.icon}`}></i>
+                        </div>
+                        <span className="text-xs font-black uppercase tracking-tight text-black/70">{s.title}</span>
                       </Link>
                     ))}
                   </div>
@@ -158,13 +165,13 @@ export default function Navbar() {
             ))}
             <Link
               href="/booking"
-              className="bg-primary text-white px-6 py-4 rounded-2xl text-center font-black uppercase tracking-widest shadow-lg shadow-primary/20"
+              className="bg-primary text-white px-6 py-5 rounded-2xl text-center font-black uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-95 transition-transform"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Réserver
+              Réserver un projet
             </Link>
           </div>
-        )}
+        </div>
       </nav>
     </header>
   );
