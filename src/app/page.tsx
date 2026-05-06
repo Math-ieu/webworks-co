@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import HomeBookingForm from "@/components/HomeBookingForm";
 
 export default function Home() {
   return (
@@ -191,14 +192,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="lg:w-1/2 w-full">
-                <form className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-2xl space-y-4 md:space-y-6">
-                  <input type="text" placeholder="Votre Nom" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
-                  <input type="email" placeholder="Votre Email" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
-                  <textarea rows={4} placeholder="Votre Projet..." className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold resize-none text-sm md:text-base"></textarea>
-                  <button className="w-full bg-primary text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/30 text-xs md:text-sm">
-                    Envoyer
-                  </button>
-                </form>
+                <HomeBookingForm />
               </div>
             </div>
           </div>
