@@ -17,6 +17,7 @@ export default function ContactClient() {
     const data = {
       name: formData.get("name"),
       email: formData.get("email"),
+      subject: formData.get("subject"),
       message: formData.get("message"),
       type: "Contact Général",
     };
@@ -28,7 +29,10 @@ export default function ContactClient() {
         headers: { "Content-Type": "application/json" },
       });
 
-      if (!res.ok) throw new Error("Erreur lors de l'envoi");
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || "Erreur lors de l'envoi");
+      }
       setSent(true);
     } catch (err: any) {
       setError(err.message);

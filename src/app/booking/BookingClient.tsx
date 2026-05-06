@@ -17,6 +17,7 @@ export default function BookingClient() {
     const data = {
       name: formData.get("name"),
       email: formData.get("email"),
+      subject: formData.get("subject"),
       type: formData.get("service"),
       message: formData.get("message"),
     };
@@ -28,7 +29,10 @@ export default function BookingClient() {
         headers: { "Content-Type": "application/json" },
       });
 
-      if (!res.ok) throw new Error("Erreur lors de l'envoi");
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || "Erreur lors de l'envoi");
+      }
       setSent(true);
     } catch (err: any) {
       setError(err.message);
@@ -89,6 +93,7 @@ export default function BookingClient() {
                         <input name="name" required type="text" placeholder="Nom" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
                         <input name="email" required type="email" placeholder="Email" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
                       </div>
+                      <input name="subject" required type="text" placeholder="Objet de votre demande" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
                       <select name="service" required className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold appearance-none text-sm md:text-base">
                         <option value="">Type de Service</option>
                         <option value="Web">Développement Web</option>
