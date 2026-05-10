@@ -38,15 +38,8 @@ export const metadata: Metadata = {
     images: ['/img/og-image.png'],
   },
   icons: {
-    icon: [
-      { url: '/img/favicon_io/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/img/favicon_io/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/img/favicon_io/favicon.ico', sizes: 'any' },
-    ],
-    apple: { url: '/img/favicon_io/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    other: [
-      { rel: 'manifest', url: '/img/favicon_io/site.webmanifest' },
-    ],
+    icon: "/img/favicon_io/favicon-w-white.png",
+    apple: "/img/favicon_io/favicon-w-white.png",
   },
   verification: {
     google: "GWyKKDN5n6oihS72nGsVXU_uobt4ekkv4UwIf-Av4tw",
