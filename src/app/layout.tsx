@@ -22,20 +22,22 @@ export const metadata: Metadata = {
     siteName: 'Webworks & Consulting',
     images: [
       {
-        url: '/img/favicon_io/favicon-w-white.png',
+        url: 'https://webworks-co.dev/img/favicon_io/favicon-w-white.png',
+        secureUrl: 'https://webworks-co.dev/img/favicon_io/favicon-w-white.png',
         width: 1024,
         height: 1024,
         alt: 'Webworks & Consulting - Digital Consulting Agency',
+        type: 'image/png',
       },
     ],
     locale: 'fr_FR',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: "Webworks & Consulting | Excellence Digitale",
     description: "Expertise en Développement Web, Mobile et Desktop.",
-    images: ['/img/favicon_io/favicon-w-white.png'],
+    images: ['https://webworks-co.dev/img/favicon_io/favicon-w-white.png'],
   },
   icons: {
     icon: "/img/favicon_io/favicon-w-white.png",
@@ -56,6 +58,13 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+        {/* Explicit OG tags for maximum WhatsApp & Instagram compatibility */}
+        <meta property="og:image" content="https://webworks-co.dev/img/favicon_io/favicon-w-white.png" />
+        <meta property="og:image:secure_url" content="https://webworks-co.dev/img/favicon_io/favicon-w-white.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1024" />
+        <meta property="og:image:height" content="1024" />
+        <meta property="og:image:alt" content="Webworks & Consulting" />
       </head>
       <body className="antialiased selection:bg-primary/30" suppressHydrationWarning>
         <Navbar />
@@ -66,3 +75,4 @@ export default function RootLayout({
     </html>
   );
 }
+
