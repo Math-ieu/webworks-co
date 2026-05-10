@@ -103,10 +103,6 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-background/10 pt-12 flex flex-col md:flex-row justify-between items-center text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-background/40 text-center md:text-left">
           <p>&copy; {currentYear} WEBWORKS & CONSULTING. TOUS DROITS RÉSERVÉS.</p>
-          <div className="flex space-x-6 md:space-x-8 mt-6 md:mt-0">
-            <Link href="/privacy" className="hover:text-primary transition-colors">Confidentialité</Link>
-            <Link href="/terms" className="hover:text-primary transition-colors">Conditions Générales</Link>
-          </div>
         </div>
       </div>
     </footer>
