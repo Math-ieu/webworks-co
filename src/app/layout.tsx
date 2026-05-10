@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     siteName: 'Webworks & Consulting',
     images: [
       {
-        url: '/img/og-image.png',
-        width: 1200,
-        height: 630,
+        url: '/img/favicon_io/favicon-w-white.png',
+        width: 1024,
+        height: 1024,
         alt: 'Webworks & Consulting - Digital Consulting Agency',
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Webworks & Consulting | Excellence Digitale",
     description: "Expertise en Développement Web, Mobile et Desktop.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
   icons: {
     icon: "/img/favicon_io/favicon-w-white.png",

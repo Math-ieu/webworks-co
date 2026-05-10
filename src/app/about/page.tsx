@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "Expertise, Innovation et Excellence Digitale.",
     url: 'https://webworks-co.dev/about',
     siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'À Propos - Webworks & Consulting' }],
+    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'À Propos - Webworks & Consulting' }],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "À Propos | Webworks & Consulting",
     description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
 };
 

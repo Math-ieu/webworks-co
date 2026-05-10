@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "Un système informatique prêt à l'emploi et sécurisé.",
     url: 'https://webworks-co.dev/logiciel',
     siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Installation Logicielle - Webworks & Consulting' }],
+    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Installation Logicielle - Webworks & Consulting' }],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Installation Logicielle | Webworks & Consulting",
     description: "Support technique et installation de suites logicielles professionnelles.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
 };
 

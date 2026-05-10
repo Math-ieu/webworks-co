@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation.",
     url: 'https://webworks-co.dev/team',
     siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Notre Équipe - Webworks & Consulting' }],
+    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Notre Équipe - Webworks & Consulting' }],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Notre Équipe | Webworks & Consulting",
     description: "Rencontrez nos experts passionés en développement et cybersécurité.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
 };
 

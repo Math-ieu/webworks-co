@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: "Lancez votre transformation digitale dès aujourd'hui.",
     url: 'https://webworks-co.dev/booking',
     siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Réserver un projet - Webworks & Consulting' }],
+    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Réserver un projet - Webworks & Consulting' }],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Réserver un Projet | Webworks & Consulting",
     description: "Planifiez votre prochaine solution digitale. Consultation gratuite en moins de 24h.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
 };
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     description: "Des sites web qui convertissent et propulsent votre activité.",
     url: 'https://webworks-co.dev/web',
     siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Développement Web - Webworks & Consulting' }],
+    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Développement Web - Webworks & Consulting' }],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Développement Web | Webworks & Consulting",
     description: "Sites vitrines, SaaS et E-commerce performants avec Next.js.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
 };
 

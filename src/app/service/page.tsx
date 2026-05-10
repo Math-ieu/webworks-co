@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description: "Des solutions sur mesure pour votre croissance digitale.",
     url: 'https://webworks-co.dev/service',
     siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Nos Services - Webworks & Consulting' }],
+    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Nos Services - Webworks & Consulting' }],
     locale: 'fr_FR',
     type: 'website',
   },
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Nos Services | Webworks & Consulting",
     description: "Développement Web, Mobile, Desktop et Installation de logiciel.",
-    images: ['/img/og-image.png'],
+    images: ['/img/favicon_io/favicon-w-white.png'],
   },
 };
 
