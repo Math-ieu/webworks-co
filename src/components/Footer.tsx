@@ -88,7 +88,7 @@ export default function Footer() {
                 <div className="w-10 h-10 bg-background/5 rounded-xl flex items-center justify-center text-primary flex-shrink-0">
                   <i className="fa fa-phone-alt"></i>
                 </div>
-                <span className="text-background/70 font-medium">06 69 37 26 03</span>
+                <span className="text-background/70 font-medium">+212 6 69 37 26 03</span>
               </li>
               <li className="flex items-start space-x-4">
                 <div className="w-10 h-10 bg-background/5 rounded-xl flex items-center justify-center text-primary flex-shrink-0">

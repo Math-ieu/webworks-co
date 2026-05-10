@@ -65,7 +65,7 @@ export default function ContactClient() {
                 <div className="space-y-6 md:space-y-8">
                   {[
                     { icon: "map-marker-alt", label: "Bureau", value: "Maarif, Casablanca, Maroc" },
-                    { icon: "phone-alt", label: "Téléphone", value: "06 69 37 26 03" },
+                    { icon: "phone-alt", label: "Téléphone", value: "+212 6 69 37 26 03" },
                     { icon: "envelope", label: "Email", value: "contact@webworks-co.dev" }
                   ].map((item, idx) => (
                     <div key={idx} className="flex items-start space-x-4 md:space-x-6">

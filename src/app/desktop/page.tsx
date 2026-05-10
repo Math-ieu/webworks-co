@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Logiciels Desktop | Webworks & Consulting",
     description: "Puissance et stabilité pour vos outils métiers.",
+    url: 'https://webworks-co.dev/desktop',
+    siteName: 'Webworks & Consulting',
+    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Logiciels Desktop - Webworks & Consulting' }],
+    locale: 'fr_FR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Logiciels Desktop | Webworks & Consulting",
+    description: "Logiciels sur mesure pour Windows, macOS et Linux.",
+    images: ['/img/og-image.png'],
   },
 };
 

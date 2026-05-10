@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { teamMembers } from "@/data/team";
 
 export const metadata: Metadata = {
   title: "À Propos | Webworks & Consulting",
@@ -8,6 +9,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "À Propos | Webworks & Consulting",
     description: "Expertise, Innovation et Excellence Digitale.",
+    url: 'https://webworks-co.dev/about',
+    siteName: 'Webworks & Consulting',
+    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'À Propos - Webworks & Consulting' }],
+    locale: 'fr_FR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "À Propos | Webworks & Consulting",
+    description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale.",
+    images: ['/img/og-image.png'],
   },
 };
 
@@ -91,29 +103,41 @@ export default function About() {
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Nos <span className="gradient-text">Développeurs.</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
-            {[
-              { name: "Jacob Wilson", role: "Full-Stack Dev", img: "/img/Jacob.jpg" },
-              { name: "Komivi AGBEVIADE", role: "Full-Stack Dev", img: "/img/Jo.jpg" },
-              { name: "Mathieu AKAKPO-DJAKPATA", role: "Full-Stack Dev", img: "/img/Mathieu.jpg" }
-            ].map((member, idx) => (
+            {teamMembers.map((member, idx) => (
               <div key={idx} className="text-center group">
-                <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl mx-auto mb-8 md:mb-10 transition-transform group-hover:scale-105 duration-500 relative">
-                  <Image 
-                    src={member.img} 
-                    alt={member.name} 
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 300px"
-                  />
-                </div>
-                <h3 className="text-2xl md:text-3xl font-black mb-2 uppercase tracking-tighter">{member.name}</h3>
+                <Link href={`/team/${member.slug}`} className="block">
+                  <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl mx-auto mb-8 md:mb-10 transition-transform group-hover:scale-105 duration-500 relative">
+                    <Image 
+                      src={member.img} 
+                      alt={member.name} 
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 300px"
+                    />
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-black mb-2 uppercase tracking-tighter transition-colors group-hover:text-primary">{member.name}</h3>
+                </Link>
                 <p className="text-primary font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6">{member.role}</p>
-                <div className="flex justify-center space-x-3 md:space-x-4">
-                  {["facebook-f", "linkedin-in", "instagram"].map((s) => (
-                    <a key={s} href="#" className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm">
-                      <i className={`fab fa-${s} text-sm md:text-base`}></i>
-                    </a>
-                  ))}
+                <div className="flex flex-col items-center space-y-6">
+                  <div className="flex justify-center space-x-3 md:space-x-4">
+                    {["linkedin-in", "instagram"].map((s) => (
+                      <a 
+                        key={s} 
+                        href={s === "linkedin-in" ? member.linkedin : "#"} 
+                        target={s === "linkedin-in" ? "_blank" : undefined}
+                        rel={s === "linkedin-in" ? "noopener noreferrer" : undefined}
+                        className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                      >
+                        <i className={`fab fa-${s} text-sm md:text-base`}></i>
+                      </a>
+                    ))}
+                  </div>
+                  <Link 
+                    href={`/team/${member.slug}`}
+                    className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
+                  >
+                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                  </Link>
                 </div>
               </div>
             ))}

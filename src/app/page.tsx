@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import HomeBookingForm from "@/components/HomeBookingForm";
+import { teamMembers } from "@/data/team";
 
 export default function Home() {
   return (
@@ -25,7 +26,7 @@ export default function Home() {
               CONCEVEZ L&apos;AVENIR <br /> <span className="gradient-text">MAINTENANT.</span>
             </h1>
             <p className="text-lg md:text-xl text-white/70 mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom duration-1000 delay-500">
-              Webworks & Co propulse votre vision avec des solutions technologiques de pointe et un design d&apos;exception.
+              Webworks & Co propulse votre vision with des solutions technologiques de pointe et un design d&apos;exception.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700 w-full sm:w-auto">
               <Link href="/booking" className="w-full sm:w-auto bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40 text-center text-xs md:text-base">
@@ -109,7 +110,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="text-white/70 font-bold uppercase tracking-widest text-[10px] md:text-sm mb-1">Contact Rapide</p>
-                  <a href="tel:0669372603" className="text-white text-xl md:text-2xl font-black">06 69 37 26 03</a>
+                  <a href="tel:+21269372603" className="text-white text-xl md:text-2xl font-black">+212 6 69 37 26 03</a>
                 </div>
               </div>
             </div>
@@ -207,34 +208,47 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Les Experts <br /> <span className="gradient-text">Webworks.</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
-            {[
-              { name: "Jacob Wilson", role: "Full-Stack Dev", img: "/img/Jacob.jpg" },
-              { name: "Komivi AGBEVIADE", role: "Full-Stack Dev", img: "/img/Jo.jpg" },
-              { name: "Mathieu AKAKPO-DJAKPATA", role: "Full-Stack Dev", img: "/img/Mathieu.jpg" }
-            ].map((member, idx) => (
+            {teamMembers.map((member, idx) => (
               <div key={idx} className="group text-center">
-                <div className="relative mb-8 md:mb-10 inline-block">
-                  <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 mx-auto relative">
-                    <Image 
-                      src={member.img} 
-                      alt={member.name} 
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 300px"
-                    />
+                <Link href={`/team/${member.slug}`} className="block">
+                  <div className="relative mb-8 md:mb-10 inline-block">
+                    <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 mx-auto relative">
+                      <Image 
+                        src={member.img} 
+                        alt={member.name} 
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 300px"
+                        priority={idx === 0}
+                      />
+                    </div>
+                    <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-primary text-white p-4 md:p-5 rounded-2xl md:rounded-3xl shadow-xl z-10">
+                      <i className="fa fa-terminal text-xl md:text-2xl"></i>
+                    </div>
                   </div>
-                  <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-primary text-white p-4 md:p-5 rounded-2xl md:rounded-3xl shadow-xl z-10">
-                    <i className="fa fa-terminal text-xl md:text-2xl"></i>
-                  </div>
-                </div>
-                <h3 className="text-2xl md:text-3xl font-black mb-2 uppercase tracking-tighter">{member.name}</h3>
+                  <h3 className="text-2xl md:text-3xl font-black mb-2 uppercase tracking-tighter transition-colors group-hover:text-primary">{member.name}</h3>
+                </Link>
                 <p className="text-primary font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6">{member.role}</p>
-                <div className="flex justify-center space-x-3 md:space-x-4">
-                  {["facebook-f", "linkedin-in", "instagram"].map((s) => (
-                    <a key={s} href="#" className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm">
-                      <i className={`fab fa-${s} text-sm md:text-base`}></i>
-                    </a>
-                  ))}
+                <div className="flex flex-col items-center space-y-6">
+                  <div className="flex justify-center space-x-3 md:space-x-4">
+                    {["linkedin-in", "instagram"].map((s) => (
+                      <a 
+                        key={s} 
+                        href={s === "linkedin-in" ? member.linkedin : "#"} 
+                        target={s === "linkedin-in" ? "_blank" : undefined}
+                        rel={s === "linkedin-in" ? "noopener noreferrer" : undefined}
+                        className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                      >
+                        <i className={`fab fa-${s} text-sm md:text-base`}></i>
+                      </a>
+                    ))}
+                  </div>
+                  <Link 
+                    href={`/team/${member.slug}`}
+                    className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
+                  >
+                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                  </Link>
                 </div>
               </div>
             ))}

@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nos Services | Webworks & Consulting",
     description: "Des solutions sur mesure pour votre croissance digitale.",
+    url: 'https://webworks-co.dev/service',
+    siteName: 'Webworks & Consulting',
+    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Nos Services - Webworks & Consulting' }],
+    locale: 'fr_FR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Nos Services | Webworks & Consulting",
+    description: "Développement Web, Mobile, Desktop et Installation de logiciel.",
+    images: ['/img/og-image.png'],
   },
 };
 

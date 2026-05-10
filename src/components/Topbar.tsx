@@ -11,7 +11,7 @@ export default function Topbar() {
           </span>
           <span className="flex items-center">
             <i className="fa fa-phone text-primary mr-2"></i>
-            06 69 37 26 03
+            +212 6 69 37 26 03
           </span>
           <span className="flex items-center">
             <i className="fa fa-award text-primary mr-2"></i>

@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Applications Mobiles | Webworks & Consulting",
     description: "Le monde dans la poche de vos utilisateurs.",
+    url: 'https://webworks-co.dev/mobile',
+    siteName: 'Webworks & Consulting',
+    images: [{ url: '/img/og-image.png', width: 1200, height: 630, alt: 'Applications Mobiles - Webworks & Consulting' }],
+    locale: 'fr_FR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Applications Mobiles | Webworks & Consulting",
+    description: "Applications iOS & Android natives et hybrides avec React Native.",
+    images: ['/img/og-image.png'],
   },
 };
 

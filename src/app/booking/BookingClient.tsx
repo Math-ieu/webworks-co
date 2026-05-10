@@ -72,7 +72,7 @@ export default function BookingClient() {
                   </div>
                   <div className="text-white">
                     <div className="text-[10px] md:text-xs font-black uppercase tracking-widest text-white/40 mb-1">Appel Direct</div>
-                    <div className="text-xl md:text-2xl font-black">06 69 37 26 03</div>
+                    <div className="text-xl md:text-2xl font-black">+212 6 69 37 26 03</div>
                   </div>
                 </div>
               </div>
