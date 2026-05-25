@@ -1,44 +1,104 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
 
-export const metadata: Metadata = {
-  title: "Nos Services | Webworks & Consulting",
-  description: "Découvrez nos solutions digitales : Développement Web, Mobile, Desktop et Installation de logiciel.",
-  openGraph: {
+const metadataByLocale: Record<Locale, Metadata> = {
+  fr: {
     title: "Nos Services | Webworks & Consulting",
-    description: "Des solutions sur mesure pour votre croissance digitale.",
-    url: 'https://webworks-co.dev/service',
-    siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Nos Services - Webworks & Consulting' }],
-    locale: 'fr_FR',
-    type: 'website',
+    description: "Découvrez nos solutions digitales : Développement Web, Mobile, Desktop et Installation de logiciel.",
+    openGraph: {
+      title: "Nos Services | Webworks & Consulting",
+      description: "Des solutions sur mesure pour votre croissance digitale.",
+      url: "https://webworks-co.dev/service",
+      siteName: "Webworks & Consulting",
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Nos Services - Webworks & Consulting" }],
+      locale: "fr_FR",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Nos Services | Webworks & Consulting",
+      description: "Développement Web, Mobile, Desktop et Installation de logiciel.",
+      images: ["/img/favicon_io/favicon-w-white.png"],
+    },
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: "Nos Services | Webworks & Consulting",
-    description: "Développement Web, Mobile, Desktop et Installation de logiciel.",
-    images: ['/img/favicon_io/favicon-w-white.png'],
+  en: {
+    title: "Our Services | Webworks & Consulting",
+    description: "Discover our digital solutions: Web, Mobile, Desktop and Software Installation.",
+    openGraph: {
+      title: "Our Services | Webworks & Consulting",
+      description: "Tailor-made solutions to grow your digital business.",
+      url: "https://webworks-co.dev/service",
+      siteName: "Webworks & Consulting",
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Our Services - Webworks & Consulting" }],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Our Services | Webworks & Consulting",
+      description: "Web, Mobile, Desktop and Software Installation services.",
+      images: ["/img/favicon_io/favicon-w-white.png"],
+    },
   },
 };
 
-export default function Service() {
-  const services = [
-    { title: "Développement Web", icon: "code", href: "/web", desc: "Applications web sur mesure et performantes." },
-    { title: "Applications Mobiles", icon: "mobile-alt", href: "/mobile", desc: "Apps iOS & Android natives et hybrides." },
-    { title: "Logiciels Desktop", icon: "desktop", href: "/desktop", desc: "Logiciels de bureau Windows & macOS." },
-    { title: "Installation de logiciel", icon: "cog", href: "/logiciel", desc: "Installation de logiciels professionnels." },
-  ];
+const copy = {
+  fr: {
+    title: "Nos",
+    titleAccent: "Services.",
+    home: "Accueil",
+    services: "Services",
+    learnMore: "En savoir plus",
+    ctaTitle: "PRÊT À LANCER",
+    ctaAccent: "VOTRE PROJET ?",
+    ctaButton: "Réserver Maintenant",
+    items: [
+      { title: "Développement Web", icon: "code", href: "/web", desc: "Applications web sur mesure et performantes." },
+      { title: "Applications Mobiles", icon: "mobile-alt", href: "/mobile", desc: "Apps iOS & Android natives et hybrides." },
+      { title: "Logiciels Desktop", icon: "desktop", href: "/desktop", desc: "Logiciels de bureau Windows & macOS." },
+      { title: "Installation de logiciel", icon: "cog", href: "/logiciel", desc: "Installation de logiciels professionnels." },
+    ],
+  },
+  en: {
+    title: "Our",
+    titleAccent: "Services.",
+    home: "Home",
+    services: "Services",
+    learnMore: "Learn more",
+    ctaTitle: "READY TO LAUNCH",
+    ctaAccent: "YOUR PROJECT?",
+    ctaButton: "Book Now",
+    items: [
+      { title: "Web Development", icon: "code", href: "/web", desc: "Custom and high-performance web applications." },
+      { title: "Mobile Apps", icon: "mobile-alt", href: "/mobile", desc: "Native and hybrid iOS & Android apps." },
+      { title: "Desktop Software", icon: "desktop", href: "/desktop", desc: "Windows & macOS desktop software." },
+      { title: "Software Installation", icon: "cog", href: "/logiciel", desc: "Professional software installation." },
+    ],
+  },
+} as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return metadataByLocale[locale];
+}
+
+export default async function Service() {
+  const locale = await getLocale();
+  const t = copy[locale];
+  const services = t.items;
 
   return (
     <div className="pt-40">
       {/* 1. Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">Nos <br /> <span className="gradient-text">Services.</span></h1>
+          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
-            <span className="text-primary">Services</span>
+            <span className="text-primary">{t.services}</span>
           </nav>
         </div>
       </section>
@@ -55,7 +115,7 @@ export default function Service() {
                 <h3 className="text-2xl md:text-3xl font-black mb-4 uppercase tracking-tighter">{service.title}</h3>
                 <p className="text-base md:text-lg text-foreground/80 mb-8 md:mb-10 leading-relaxed">{service.desc}</p>
                 <Link href={service.href} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
-                  En savoir plus <i className="fa fa-arrow-right ml-2"></i>
+                  {t.learnMore} <i className="fa fa-arrow-right ml-2"></i>
                 </Link>
               </div>
             ))}
@@ -67,9 +127,9 @@ export default function Service() {
       <section className="py-16 md:py-32 bg-black text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">PRÊT À LANCER <br /> <span className="text-primary">VOTRE PROJET ?</span></h2>
+          <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">{t.ctaTitle} <br /> <span className="text-primary">{t.ctaAccent}</span></h2>
           <Link href="/booking" className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
-            Réserver Maintenant
+            {t.ctaButton}
           </Link>
         </div>
       </section>

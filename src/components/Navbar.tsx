@@ -4,12 +4,63 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Topbar from "./Topbar";
+import LanguageSwitcher from "./LanguageSwitcher";
+import type { Locale } from "@/i18n/config";
 
-export default function Navbar() {
+const copy = {
+  fr: {
+    navLinks: [
+      { name: "Accueil", href: "/", hasMega: false },
+      { name: "À propos", href: "/about", hasMega: false },
+      { name: "Services", href: "/service", hasMega: true },
+      { name: "Équipe", href: "/team", hasMega: false },
+      { name: "Contact", href: "/contact", hasMega: false },
+    ],
+    services: [
+      { title: "Développement Web", desc: "Sites vitrines, SaaS et E-commerce.", href: "/web", icon: "code" },
+      { title: "Applications Mobiles", desc: "iOS & Android (Natif/Hybride).", href: "/mobile", icon: "mobile-alt" },
+      { title: "Logiciels Desktop", desc: "Windows, macOS & Linux.", href: "/desktop", icon: "desktop" },
+      { title: "Installation de logiciel", desc: "Solutions logicielles professionnelles.", href: "/logiciel", icon: "cog" },
+    ],
+    allServices: "Tous les services",
+    book: "Réserver",
+    bookProject: "Réserver un projet",
+    toggleLabel: "Ouvrir le menu",
+  },
+  en: {
+    navLinks: [
+      { name: "Home", href: "/", hasMega: false },
+      { name: "About", href: "/about", hasMega: false },
+      { name: "Services", href: "/service", hasMega: true },
+      { name: "Team", href: "/team", hasMega: false },
+      { name: "Contact", href: "/contact", hasMega: false },
+    ],
+    services: [
+      { title: "Web Development", desc: "Showcase sites, SaaS and E-commerce.", href: "/web", icon: "code" },
+      { title: "Mobile Apps", desc: "iOS & Android (Native/Hybrid).", href: "/mobile", icon: "mobile-alt" },
+      { title: "Desktop Software", desc: "Windows, macOS & Linux.", href: "/desktop", icon: "desktop" },
+      { title: "Software Installation", desc: "Professional software solutions.", href: "/logiciel", icon: "cog" },
+    ],
+    allServices: "All services",
+    book: "Book",
+    bookProject: "Book a project",
+    toggleLabel: "Toggle menu",
+  },
+} as const;
+
+interface NavbarProps {
+  locale: Locale;
+}
+
+export default function Navbar({ locale }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  const t = copy[locale];
+  const navLinks = t.navLinks;
+  const services = t.services;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,38 +70,27 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Accueil", href: "/" },
-    { name: "À propos", href: "/about" },
-    { name: "Services", href: "/service", hasMega: true },
-    { name: "Équipe", href: "/team" },
-    { name: "Contact", href: "/contact" },
-  ];
-
-  const services = [
-    { title: "Développement Web", desc: "Sites vitrines, SaaS et E-commerce.", href: "/web", icon: "code" },
-    { title: "Applications Mobiles", desc: "iOS & Android (Natif/Hybride).", href: "/mobile", icon: "mobile-alt" },
-    { title: "Logiciels Desktop", desc: "Windows, macOS & Linux.", href: "/desktop", icon: "desktop" },
-    { title: "Installation de logiciel", desc: "Solutions logicielles professionnelles.", href: "/logiciel", icon: "cog" },
-  ];
-
   const isHomeHero = pathname === "/" && !isScrolled;
 
   return (
     <header className="fixed top-0 w-full z-50 transition-all duration-300">
-      <Topbar />
+      <Topbar locale={locale} />
       <nav
         className={`transition-all duration-300 ${
-          isScrolled 
-            ? "py-3 glass shadow-lg border-b border-gray-100" 
-            : (isHomeHero ? "py-5 bg-transparent" : "py-5 bg-white shadow-sm border-b border-gray-100")
+          isScrolled
+            ? "py-3 glass shadow-lg border-b border-gray-100"
+            : isHomeHero
+              ? "py-5 bg-transparent"
+              : "py-5 bg-white shadow-sm border-b border-gray-100"
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
           <Link href="/" className="flex items-center space-x-2 group">
-            <span className={`text-xl md:text-2xl font-black tracking-tighter transition-colors duration-300 ${
-              isHomeHero ? "text-white" : "text-black"
-            }`}>
+            <span
+              className={`text-xl md:text-2xl font-black tracking-tighter transition-colors duration-300 ${
+                isHomeHero ? "text-white" : "text-black"
+              }`}
+            >
               WEBWORKS<span className="text-primary">&</span>CO
             </span>
           </Link>
@@ -58,7 +98,7 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center space-x-10">
             {navLinks.map((link) => (
-              <div 
+              <div
                 key={link.name}
                 className="relative group py-2"
                 onMouseEnter={() => link.hasMega && setIsMegaMenuOpen(true)}
@@ -67,21 +107,25 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={`text-[13px] font-bold uppercase tracking-widest transition-all hover:text-primary flex items-center ${
-                    pathname === link.href || (link.hasMega && pathname.startsWith('/service'))
-                      ? "text-primary" 
-                      : (isHomeHero ? "text-white/90" : "text-black/70")
+                    pathname === link.href || (link.hasMega && pathname.startsWith("/service"))
+                      ? "text-primary"
+                      : isHomeHero
+                        ? "text-white/90"
+                        : "text-black/70"
                   }`}
                 >
                   {link.name}
-                  {link.hasMega && <i className="fa fa-chevron-down ml-2 text-[10px] opacity-50 group-hover:rotate-180 transition-transform"></i>}
+                  {link.hasMega && (
+                    <i className="fa fa-chevron-down ml-2 text-[10px] opacity-50 group-hover:rotate-180 transition-transform"></i>
+                  )}
                 </Link>
 
                 {/* Mega Menu Dropdown */}
                 {link.hasMega && isMegaMenuOpen && (
                   <div className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] bg-white shadow-2xl rounded-3xl p-8 grid grid-cols-2 gap-6 animate-in fade-in zoom-in-95 duration-200 border border-gray-100">
                     {services.map((s) => (
-                      <Link 
-                        key={s.href} 
+                      <Link
+                        key={s.href}
                         href={s.href}
                         className="flex items-start space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors group/item"
                       >
@@ -96,7 +140,7 @@ export default function Navbar() {
                     ))}
                     <div className="col-span-2 pt-4 border-t border-gray-50">
                       <Link href="/service" className="text-[11px] font-black uppercase tracking-[0.2em] text-primary hover:underline">
-                        Tous les services <i className="fa fa-arrow-right ml-2"></i>
+                        {t.allServices} <i className="fa fa-arrow-right ml-2"></i>
                       </Link>
                     </div>
                   </div>
@@ -107,30 +151,47 @@ export default function Navbar() {
               href="/booking"
               className="bg-primary text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-xl shadow-primary/20"
             >
-              Réserver
+              {t.book}
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            className={`lg:hidden p-2 rounded-xl transition-colors ${
-              isHomeHero ? "text-white hover:bg-white/10" : "text-black hover:bg-gray-100"
-            }`}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle Menu"
-          >
-            <div className="w-6 h-5 relative flex flex-col justify-between">
-              <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${isMobileMenuOpen ? "rotate-45 translate-y-2.5" : ""}`} />
-              <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${isMobileMenuOpen ? "opacity-0" : ""}`} />
-              <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-            </div>
-          </button>
+          {/* Mobile Controls */}
+          <div className="lg:hidden flex items-center space-x-3">
+            <LanguageSwitcher locale={locale} size="sm" tone={isHomeHero ? "dark" : "light"} />
+            <button
+              className={`p-2 rounded-xl transition-colors ${
+                isHomeHero ? "text-white hover:bg-white/10" : "text-black hover:bg-gray-100"
+              }`}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={t.toggleLabel}
+            >
+              <div className="w-6 h-5 relative flex flex-col justify-between">
+                <span
+                  className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
+                    isMobileMenuOpen ? "rotate-45 translate-y-2.5" : ""
+                  }`}
+                />
+                <span
+                  className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
+                    isMobileMenuOpen ? "opacity-0" : ""
+                  }`}
+                />
+                <span
+                  className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
+                    isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+                  }`}
+                />
+              </div>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
-        <div className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl transition-all duration-500 origin-top ${
-          isMobileMenuOpen ? "opacity-100 scale-y-100 visible" : "opacity-0 scale-y-95 invisible"
-        }`}>
+        <div
+          className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl transition-all duration-500 origin-top ${
+            isMobileMenuOpen ? "opacity-100 scale-y-100 visible" : "opacity-0 scale-y-95 invisible"
+          }`}
+        >
           <div className="container mx-auto px-6 py-10 flex flex-col space-y-8 max-h-[85vh] overflow-y-auto">
             {navLinks.map((link) => (
               <div key={link.name} className="border-b border-gray-50 pb-6 last:border-0 last:pb-0">
@@ -147,8 +208,8 @@ export default function Navbar() {
                 {link.hasMega && (
                   <div className="mt-6 grid grid-cols-1 gap-4">
                     {services.map((s) => (
-                      <Link 
-                        key={s.href} 
+                      <Link
+                        key={s.href}
                         href={s.href}
                         className="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl active:bg-gray-100 transition-colors"
                         onClick={() => setIsMobileMenuOpen(false)}
@@ -168,7 +229,7 @@ export default function Navbar() {
               className="bg-primary text-white px-6 py-5 rounded-2xl text-center font-black uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-95 transition-transform"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Réserver un projet
+              {t.bookProject}
             </Link>
           </div>
         </div>

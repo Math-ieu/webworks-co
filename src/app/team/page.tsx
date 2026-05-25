@@ -1,37 +1,82 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { teamMembers } from "@/data/team";
+import { getTeamMembers } from "@/data/team";
+import { getLocale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
 
-export const metadata: Metadata = {
-  title: "Notre Équipe | Webworks & Consulting",
-  description: "Rencontrez nos experts passionés : développeurs full-stack dédiés à la réussite de vos projets numériques.",
-  openGraph: {
+const metadataByLocale: Record<Locale, Metadata> = {
+  fr: {
     title: "Notre Équipe | Webworks & Consulting",
-    description: "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation.",
-    url: 'https://webworks-co.dev/team',
-    siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'Notre Équipe - Webworks & Consulting' }],
-    locale: 'fr_FR',
-    type: 'website',
+    description: "Rencontrez nos experts passionés : développeurs full-stack dédiés à la réussite de vos projets numériques.",
+    openGraph: {
+      title: "Notre Équipe | Webworks & Consulting",
+      description: "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation.",
+      url: "https://webworks-co.dev/team",
+      siteName: "Webworks & Consulting",
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Notre Équipe - Webworks & Consulting" }],
+      locale: "fr_FR",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Notre Équipe | Webworks & Consulting",
+      description: "Rencontrez nos experts passionés en développement et cybersécurité.",
+      images: ["/img/favicon_io/favicon-w-white.png"],
+    },
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: "Notre Équipe | Webworks & Consulting",
-    description: "Rencontrez nos experts passionés en développement et cybersécurité.",
-    images: ['/img/favicon_io/favicon-w-white.png'],
+  en: {
+    title: "Our Team | Webworks & Consulting",
+    description: "Meet our passionate experts: full-stack developers dedicated to your digital success.",
+    openGraph: {
+      title: "Our Team | Webworks & Consulting",
+      description: "Certified engineers (AI, Big Data, Cyber Defense) serving your innovation.",
+      url: "https://webworks-co.dev/team",
+      siteName: "Webworks & Consulting",
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Our Team - Webworks & Consulting" }],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Our Team | Webworks & Consulting",
+      description: "Meet our experts in development and cybersecurity.",
+      images: ["/img/favicon_io/favicon-w-white.png"],
+    },
   },
 };
 
-export default function Team() {
+const copy = {
+  fr: {
+    title: "L'équipe",
+    titleAccent: "Webworks.",
+    subtitle: "Des experts passionnés par le code et l'innovation, unis pour la réussite de vos projets.",
+    viewProfile: "Voir le profil",
+  },
+  en: {
+    title: "The Webworks",
+    titleAccent: "Team.",
+    subtitle: "Passionate experts in code and innovation, united for the success of your projects.",
+    viewProfile: "View profile",
+  },
+} as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return metadataByLocale[locale];
+}
+
+export default async function Team() {
+  const locale = await getLocale();
+  const t = copy[locale];
+  const teamMembers = getTeamMembers(locale);
+
   return (
     <div className="pt-32 md:pt-40 pb-16 md:pb-32">
       <section className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
-          <h1 className="text-4xl md:text-6xl font-black mb-4 md:mb-6 uppercase tracking-tighter">L&apos;équipe <br className="md:hidden" /> <span className="gradient-text">Webworks.</span></h1>
-          <p className="text-base md:text-xl text-foreground/60 leading-relaxed font-bold">
-            Des experts passionnés par le code et l&apos;innovation, unis pour la réussite de vos projets.
-          </p>
+          <h1 className="text-4xl md:text-6xl font-black mb-4 md:mb-6 uppercase tracking-tighter">{t.title} <br className="md:hidden" /> <span className="gradient-text">{t.titleAccent}</span></h1>
+          <p className="text-base md:text-xl text-foreground/60 leading-relaxed font-bold">{t.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16">
@@ -74,7 +119,7 @@ export default function Team() {
                   href={`/team/${member.slug}`}
                   className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                 >
-                  Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                  {t.viewProfile} <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
                 </Link>
               </div>
             </div>

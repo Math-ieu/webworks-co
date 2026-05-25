@@ -1,9 +1,135 @@
 import Link from "next/link";
 import Image from "next/image";
 import HomeBookingForm from "@/components/HomeBookingForm";
-import { teamMembers } from "@/data/team";
+import { getTeamMembers } from "@/data/team";
+import { getLocale } from "@/i18n/locale";
 
-export default function Home() {
+const copy = {
+  fr: {
+    hero: {
+      tag: "Expertise Digitale",
+      title: "CONCEVEZ L'AVENIR",
+      titleAccent: "MAINTENANT.",
+      subtitle:
+        "Webworks & Co propulse votre vision avec des solutions technologiques de pointe et un design d'exception.",
+      primaryCta: "Lancer un projet",
+      secondaryCta: "Nos Services",
+    },
+    serviceTop: {
+      items: [
+        { title: "Développement Web", icon: "code", color: "blue", img: "/img/web-dev.png", priority: true },
+        { title: "Applications Mobiles", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg", priority: false },
+        { title: "Logiciels Desktop", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
+      ],
+    },
+    about: {
+      label: "À Propos",
+      title: "VOUS POUVEZ COMPTER",
+      titleAccent: "SUR NOUS.",
+      text:
+        "3 étudiants en Génie Informatique passionnés, unis pour offrir des services digitaux de haute qualité. Nous transformons la complexité en simplicité.",
+      bullets: ["Travail de qualité professionnel", "Service rendu dans les temps", "Disponibilité 24/7"],
+      quickContact: "Contact Rapide",
+    },
+    facts: {
+      items: [
+        { label: "Années d'Expérience", value: "5", icon: "check" },
+        { label: "Développeurs", value: "3", icon: "users-cog" },
+        { label: "Clients Satisfaits", value: "2", icon: "users" },
+        { label: "Projets Effectués", value: "5", icon: "wrench" },
+      ],
+    },
+    services: {
+      label: "Nos Services",
+      title: "EXPLOREZ NOS",
+      titleAccent: "EXPERTISES.",
+      learnMore: "En savoir plus",
+      items: [
+        { title: "Développement Web", desc: "Applications web sur mesure et performantes.", icon: "code", href: "/web" },
+        { title: "Applications Mobiles", desc: "Apps iOS & Android natives et hybrides.", icon: "mobile-alt", href: "/mobile" },
+        { title: "Logiciels Desktop", desc: "Logiciels de bureau Windows & macOS.", icon: "desktop", href: "/desktop" },
+        { title: "Installation de logiciel", desc: "Installation de logiciels professionnels.", icon: "cog", href: "/logiciel" },
+      ],
+    },
+    booking: {
+      title: "PRÊT À",
+      titleAccent: "DÉCOLLER ?",
+      body: "Laissez-nous vos coordonnées et nous vous recontacterons pour discuter de votre prochain grand projet.",
+      perks: ["Consultation gratuite", "Analyse personnalisée"],
+    },
+    team: {
+      label: "Notre Équipe",
+      title: "Les Experts",
+      titleAccent: "Webworks.",
+      viewProfile: "Voir le profil",
+    },
+  },
+  en: {
+    hero: {
+      tag: "Digital Expertise",
+      title: "DESIGN THE FUTURE",
+      titleAccent: "NOW.",
+      subtitle:
+        "Webworks & Co accelerates your vision with cutting-edge technology and exceptional design.",
+      primaryCta: "Start a project",
+      secondaryCta: "Our Services",
+    },
+    serviceTop: {
+      items: [
+        { title: "Web Development", icon: "code", color: "blue", img: "/img/web-dev.png", priority: true },
+        { title: "Mobile Apps", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg", priority: false },
+        { title: "Desktop Software", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
+      ],
+    },
+    about: {
+      label: "About",
+      title: "YOU CAN COUNT",
+      titleAccent: "ON US.",
+      text:
+        "Three computer engineering students, united to deliver high-quality digital services. We turn complexity into simplicity.",
+      bullets: ["Professional-quality work", "On-time delivery", "24/7 availability"],
+      quickContact: "Quick Contact",
+    },
+    facts: {
+      items: [
+        { label: "Years of Experience", value: "5", icon: "check" },
+        { label: "Developers", value: "3", icon: "users-cog" },
+        { label: "Happy Clients", value: "2", icon: "users" },
+        { label: "Projects Delivered", value: "5", icon: "wrench" },
+      ],
+    },
+    services: {
+      label: "Our Services",
+      title: "EXPLORE OUR",
+      titleAccent: "EXPERTISE.",
+      learnMore: "Learn more",
+      items: [
+        { title: "Web Development", desc: "Custom and high-performance web applications.", icon: "code", href: "/web" },
+        { title: "Mobile Apps", desc: "Native and hybrid iOS & Android apps.", icon: "mobile-alt", href: "/mobile" },
+        { title: "Desktop Software", desc: "Windows & macOS desktop software.", icon: "desktop", href: "/desktop" },
+        { title: "Software Installation", desc: "Professional software installation.", icon: "cog", href: "/logiciel" },
+      ],
+    },
+    booking: {
+      title: "READY TO",
+      titleAccent: "TAKE OFF?",
+      body: "Leave your details and we will contact you to discuss your next big project.",
+      perks: ["Free consultation", "Tailored analysis"],
+    },
+    team: {
+      label: "Our Team",
+      title: "The Webworks",
+      titleAccent: "Experts.",
+      viewProfile: "View profile",
+    },
+  },
+} as const;
+
+export default async function Home() {
+  const locale = await getLocale();
+  const t = copy[locale];
+  const teamMembers = getTeamMembers(locale);
+
   return (
     <div className="relative">
       {/* 1. Hero Section (Carousel Style) */}
@@ -21,19 +147,19 @@ export default function Home() {
         </div>
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-4xl mx-auto">
-            <h5 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 animate-in fade-in slide-in-from-bottom duration-700 text-xs md:text-sm">Expertise Digitale</h5>
+            <h5 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 animate-in fade-in slide-in-from-bottom duration-700 text-xs md:text-sm">{t.hero.tag}</h5>
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-8 md:mb-10 leading-[1.1] tracking-tighter animate-in fade-in slide-in-from-bottom duration-1000 delay-200">
-              CONCEVEZ L&apos;AVENIR <br /> <span className="gradient-text">MAINTENANT.</span>
+              {t.hero.title} <br /> <span className="gradient-text">{t.hero.titleAccent}</span>
             </h1>
             <p className="text-lg md:text-xl text-white/70 mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom duration-1000 delay-500">
-              Webworks & Co propulse votre vision with des solutions technologiques de pointe et un design d&apos;exception.
+              {t.hero.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700 w-full sm:w-auto">
               <Link href="/booking" className="w-full sm:w-auto bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40 text-center text-xs md:text-base">
-                Lancer un projet
+                {t.hero.primaryCta}
               </Link>
               <Link href="/service" className="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:bg-white/20 transition-all text-center text-xs md:text-base">
-                Nos Services
+                {t.hero.secondaryCta}
               </Link>
             </div>
           </div>
@@ -44,11 +170,7 @@ export default function Home() {
       <section className="relative z-20 -mt-16 md:-mt-24">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {[
-              { title: "Développement Web", icon: "code", color: "blue", img: "/img/web-dev.png", priority: true },
-              { title: "Applications Mobiles", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg", priority: false },
-              { title: "Logiciels Desktop", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
-            ].map((item, idx) => (
+            {t.serviceTop.items.map((item, idx) => (
               <div key={idx} className="group relative overflow-hidden rounded-[2.5rem] bg-white shadow-2xl hover:-translate-y-4 transition-all duration-500 border border-gray-100">
                 <div className="h-64 relative overflow-hidden">
                   <Image 
@@ -89,13 +211,11 @@ export default function Home() {
               <div className="absolute -bottom-10 -right-10 w-48 h-48 md:w-64 md:h-64 bg-primary/20 rounded-full blur-3xl -z-0" />
             </div>
             <div className="lg:w-1/2">
-              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">À Propos</h6>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter">VOUS POUVEZ COMPTER <br /> <span className="gradient-text">SUR NOUS.</span></h2>
-              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">
-                3 étudiants en Génie Informatique passionnés, unis pour offrir des services digitaux de haute qualité. Nous transformons la complexité en simplicité.
-              </p>
+              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.about.label}</h6>
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter">{t.about.title} <br /> <span className="gradient-text">{t.about.titleAccent}</span></h2>
+              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">{t.about.text}</p>
               <div className="space-y-6 mb-12">
-                {["Travail de qualité professionnel", "Service rendu dans les temps", "Disponibilité 24/7"].map((text, i) => (
+                {t.about.bullets.map((text, i) => (
                   <div key={i} className="flex items-center space-x-4">
                     <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
                       <i className="fa fa-check text-primary text-xs"></i>
@@ -109,7 +229,7 @@ export default function Home() {
                   <i className="fa fa-phone-alt"></i>
                 </div>
                 <div>
-                  <p className="text-white/70 font-bold uppercase tracking-widest text-[10px] md:text-sm mb-1">Contact Rapide</p>
+                  <p className="text-white/70 font-bold uppercase tracking-widest text-[10px] md:text-sm mb-1">{t.about.quickContact}</p>
                   <a href="tel:+21269372603" className="text-white text-xl md:text-2xl font-black">+212 6 69 37 26 03</a>
                 </div>
               </div>
@@ -123,12 +243,7 @@ export default function Home() {
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            {[
-              { label: "Années d.Expérience", value: "5", icon: "check" },
-              { label: "Développeurs", value: "3", icon: "users-cog" },
-              { label: "Clients Satisfaits", value: "2", icon: "users" },
-              { label: "Projets Effectués", value: "5", icon: "wrench" }
-            ].map((fact, idx) => (
+            {t.facts.items.map((fact, idx) => (
               <div key={idx} className="text-center group">
                 <div className="w-12 h-12 md:w-16 md:h-16 bg-primary/20 rounded-xl md:rounded-2xl flex items-center justify-center text-primary text-xl md:text-2xl mx-auto mb-4 md:mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-500">
                   <i className={`fa fa-${fact.icon}`}></i>
@@ -145,16 +260,11 @@ export default function Home() {
       <section className="py-16 md:py-32 bg-gray-50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-12 md:mb-20">
-            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Nos Services</h6>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter">EXPLOREZ NOS <br /> <span className="gradient-text">EXPERTISES.</span></h2>
+            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.services.label}</h6>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter">{t.services.title} <br /> <span className="gradient-text">{t.services.titleAccent}</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 mb-12 md:mb-20">
-            {[
-              { title: "Développement Web", desc: "Applications web sur mesure et performantes.", icon: "code", href: "/web" },
-              { title: "Applications Mobiles", desc: "Apps iOS & Android natives et hybrides.", icon: "mobile-alt", href: "/mobile" },
-              { title: "Logiciels Desktop", desc: "Logiciels de bureau Windows & macOS.", icon: "desktop", href: "/desktop" },
-              { title: "Installation de logiciel", desc: "Installation de logiciels professionnels.", icon: "cog", href: "/logiciel" }
-            ].map((service, idx) => (
+            {t.services.items.map((service, idx) => (
               <div key={idx} className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all group border border-gray-100">
                 <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-50 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary group-hover:text-white transition-all">
                   <i className={`fa fa-${service.icon} text-lg md:text-xl`}></i>
@@ -162,7 +272,7 @@ export default function Home() {
                 <h3 className="text-xl md:text-2xl font-black mb-4 uppercase tracking-tighter">{service.title}</h3>
                 <p className="text-sm md:text-base text-foreground/80 mb-6 md:mb-8 leading-relaxed">{service.desc}</p>
                 <Link href={service.href} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
-                  En savoir plus <i className="fa fa-arrow-right ml-2"></i>
+                  {t.services.learnMore} <i className="fa fa-arrow-right ml-2"></i>
                 </Link>
               </div>
             ))}
@@ -177,23 +287,19 @@ export default function Home() {
             <div className="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-primary/20 rounded-full -mr-32 -mt-32 md:-mr-48 md:-mt-48 blur-[80px] md:blur-[100px]" />
             <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-20 relative z-10">
               <div className="lg:w-1/2 w-full text-center lg:text-left">
-                <h2 className="text-white text-4xl md:text-7xl font-black leading-tight md:leading-none tracking-tighter mb-6 md:mb-8 uppercase">PRÊT À <br /> <span className="text-primary">DÉCOLLER ?</span></h2>
-                <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-8 md:mb-10">
-                  Laissez-nous vos coordonnées et nous vous recontacterons pour discuter de votre prochain grand projet.
-                </p>
+                <h2 className="text-white text-4xl md:text-7xl font-black leading-tight md:leading-none tracking-tighter mb-6 md:mb-8 uppercase">{t.booking.title} <br /> <span className="text-primary">{t.booking.titleAccent}</span></h2>
+                <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-8 md:mb-10">{t.booking.body}</p>
                 <div className="space-y-4 md:space-y-6 flex flex-col items-center lg:items-start">
-                  <div className="flex items-center space-x-4 text-white text-sm md:text-base">
-                    <i className="fa fa-check text-primary"></i>
-                    <span className="font-bold">Consultation gratuite</span>
-                  </div>
-                  <div className="flex items-center space-x-4 text-white text-sm md:text-base">
-                    <i className="fa fa-check text-primary"></i>
-                    <span className="font-bold">Analyse personnalisée</span>
-                  </div>
+                  {t.booking.perks.map((perk) => (
+                    <div key={perk} className="flex items-center space-x-4 text-white text-sm md:text-base">
+                      <i className="fa fa-check text-primary"></i>
+                      <span className="font-bold">{perk}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="lg:w-1/2 w-full">
-                <HomeBookingForm />
+                <HomeBookingForm locale={locale} />
               </div>
             </div>
           </div>
@@ -204,8 +310,8 @@ export default function Home() {
       <section className="py-16 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 md:mb-24">
-            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Équipe</h6>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Les Experts <br /> <span className="gradient-text">Webworks.</span></h2>
+            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.team.label}</h6>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">{t.team.title} <br /> <span className="gradient-text">{t.team.titleAccent}</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
             {teamMembers.map((member, idx) => (
@@ -247,7 +353,7 @@ export default function Home() {
                     href={`/team/${member.slug}`}
                     className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                   >
-                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                    {t.team.viewProfile} <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
                   </Link>
                 </div>
               </div>

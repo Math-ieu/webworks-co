@@ -1,39 +1,118 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { teamMembers } from "@/data/team";
+import { getTeamMembers } from "@/data/team";
+import { getLocale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
 
-export const metadata: Metadata = {
-  title: "À Propos | Webworks & Consulting",
-  description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale depuis 5 ans.",
-  openGraph: {
+const metadataByLocale: Record<Locale, Metadata> = {
+  fr: {
     title: "À Propos | Webworks & Consulting",
-    description: "Expertise, Innovation et Excellence Digitale.",
-    url: 'https://webworks-co.dev/about',
-    siteName: 'Webworks & Consulting',
-    images: [{ url: '/img/favicon_io/favicon-w-white.png', width: 1024, height: 1024, alt: 'À Propos - Webworks & Consulting' }],
-    locale: 'fr_FR',
-    type: 'website',
+    description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale depuis 5 ans.",
+    openGraph: {
+      title: "À Propos | Webworks & Consulting",
+      description: "Expertise, Innovation et Excellence Digitale.",
+      url: "https://webworks-co.dev/about",
+      siteName: "Webworks & Consulting",
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "À Propos - Webworks & Consulting" }],
+      locale: "fr_FR",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "À Propos | Webworks & Consulting",
+      description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale.",
+      images: ["/img/favicon_io/favicon-w-white.png"],
+    },
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: "À Propos | Webworks & Consulting",
-    description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale.",
-    images: ['/img/favicon_io/favicon-w-white.png'],
+  en: {
+    title: "About Us | Webworks & Consulting",
+    description: "Discover our story, vision and commitment to digital excellence over the last 5 years.",
+    openGraph: {
+      title: "About Us | Webworks & Consulting",
+      description: "Expertise, innovation and digital excellence.",
+      url: "https://webworks-co.dev/about",
+      siteName: "Webworks & Consulting",
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "About - Webworks & Consulting" }],
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "About Us | Webworks & Consulting",
+      description: "Discover our story, vision and commitment to digital excellence.",
+      images: ["/img/favicon_io/favicon-w-white.png"],
+    },
   },
 };
 
-export default function About() {
+const copy = {
+  fr: {
+    title: "À Propos",
+    titleAccent: "De Nous.",
+    home: "Accueil",
+    about: "À Propos",
+    storyLabel: "Notre Histoire",
+    storyTitle: "L'excellence",
+    storyTitleAccent: "En Devenir.",
+    storyText:
+      "3 étudiants en Génie Informatique passionnés par les nouvelles technologies, nous avons décidé de partager notre passion et de vous en faire bénéficier en vous offrant des services de qualité faits avec rigueur.",
+    highlights: ["Travail Professionnel", "Délais Respectés", "Support 24/7", "Qualité Garantie"],
+    facts: [
+      { label: "Années d'Expérience", value: "5", icon: "check" },
+      { label: "Développeurs", value: "3", icon: "users-cog" },
+      { label: "Clients Satisfaits", value: "2", icon: "users" },
+      { label: "Projets Effectués", value: "5", icon: "wrench" },
+    ],
+    teamLabel: "Notre Équipe",
+    teamTitle: "Nos",
+    teamTitleAccent: "Développeurs.",
+    viewProfile: "Voir le profil",
+  },
+  en: {
+    title: "About",
+    titleAccent: "Us.",
+    home: "Home",
+    about: "About",
+    storyLabel: "Our Story",
+    storyTitle: "Excellence",
+    storyTitleAccent: "In the Making.",
+    storyText:
+      "Three computer engineering students passionate about new technologies, we decided to share our passion and deliver high-quality services with rigor.",
+    highlights: ["Professional Work", "On-time Delivery", "24/7 Support", "Quality Guaranteed"],
+    facts: [
+      { label: "Years of Experience", value: "5", icon: "check" },
+      { label: "Developers", value: "3", icon: "users-cog" },
+      { label: "Happy Clients", value: "2", icon: "users" },
+      { label: "Projects Delivered", value: "5", icon: "wrench" },
+    ],
+    teamLabel: "Our Team",
+    teamTitle: "Our",
+    teamTitleAccent: "Developers.",
+    viewProfile: "View profile",
+  },
+} as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return metadataByLocale[locale];
+}
+
+export default async function About() {
+  const locale = await getLocale();
+  const t = copy[locale];
+  const teamMembers = getTeamMembers(locale);
+
   return (
     <div className="pt-40">
       {/* 1. Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">À Propos <br /> <span className="gradient-text">De Nous.</span></h1>
+          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
-            <span className="text-primary">À Propos</span>
+            <span className="text-primary">{t.about}</span>
           </nav>
         </div>
       </section>
@@ -55,13 +134,11 @@ export default function About() {
               <div className="absolute -bottom-10 -right-10 w-48 h-48 md:w-64 md:h-64 bg-primary/20 rounded-full blur-3xl -z-0" />
             </div>
             <div className="lg:w-1/2">
-              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Histoire</h6>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">L&apos;excellence <br /> <span className="gradient-text">En Devenir.</span></h2>
-              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">
-                3 étudiants en Génie Informatique passionnés par les nouvelles technologies, nous avons décidé de partager notre passion et de vous en faire bénéficier en vous offrant des services de qualité faits avec rigueur.
-              </p>
+              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.storyLabel}</h6>
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">{t.storyTitle} <br /> <span className="gradient-text">{t.storyTitleAccent}</span></h2>
+              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">{t.storyText}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
-                {["Travail Professionnel", "Délais Respectés", "Support 24/7", "Qualité Garantie"].map((text, i) => (
+                {t.highlights.map((text, i) => (
                   <div key={i} className="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl md:rounded-2xl">
                     <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
                       <i className="fa fa-check text-primary text-[10px]"></i>
@@ -80,12 +157,7 @@ export default function About() {
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-center">
-            {[
-              { label: "Années d.Expérience", value: "5", icon: "check" },
-              { label: "Développeurs", value: "3", icon: "users-cog" },
-              { label: "Clients Satisfaits", value: "2", icon: "users" },
-              { label: "Projets Effectués", value: "5", icon: "wrench" }
-            ].map((fact, idx) => (
+            {t.facts.map((fact, idx) => (
               <div key={idx}>
                 <div className="text-3xl md:text-5xl font-black text-primary mb-1 md:mb-2">{fact.value}</div>
                 <div className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-white/40">{fact.label}</div>
@@ -99,8 +171,8 @@ export default function About() {
       <section className="py-16 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 md:mb-24">
-            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Équipe</h6>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Nos <span className="gradient-text">Développeurs.</span></h2>
+            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.teamLabel}</h6>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">{t.teamTitle} <span className="gradient-text">{t.teamTitleAccent}</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
             {teamMembers.map((member, idx) => (
@@ -136,7 +208,7 @@ export default function About() {
                     href={`/team/${member.slug}`}
                     className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                   >
-                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                    {t.viewProfile} <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
                   </Link>
                 </div>
               </div>
