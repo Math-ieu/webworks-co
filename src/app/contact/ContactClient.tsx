@@ -102,7 +102,7 @@ export default function ContactClient({ locale }: ContactClientProps) {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
+            <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
             <span className="text-primary">{t.contact}</span>
           </nav>

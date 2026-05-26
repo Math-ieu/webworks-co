@@ -23,33 +23,33 @@ interface LocalizedMeta {
 
 const metadataByLocale: Record<Locale, LocalizedMeta> = {
   fr: {
-    title: "Webworks & Consulting | Excellence Digitale",
+    title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
     description:
-      "Expertise de 5 ans dans la transformation digitale. Développement Web, Applications Mobiles, Logiciels Desktop et Maintenance.",
+      "Expertise d'ingénieurs d'élite spécialisés dans la transformation digitale sécurisée (Secure by Design), l'Intelligence Artificielle et le développement Web & Mobile.",
     openGraph: {
-      title: "Webworks & Consulting | Votre Partenaire Digital",
-      description: "Nous transformons vos idées en solutions numériques performantes : Web, Mobile et Desktop.",
+      title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
+      description: "Nous concevons vos applications Web, Mobiles et IA de pointe, sécurisées par conception.",
       locale: "fr_FR",
     },
     twitter: {
       card: "summary",
-      title: "Webworks & Consulting | Excellence Digitale",
-      description: "Expertise en Développement Web, Mobile et Desktop.",
+      title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
+      description: "Expertise d'élite en Ingénierie Logicielle, IA & Cybersécurité.",
     },
   },
   en: {
-    title: "Webworks & Consulting | Digital Excellence",
+    title: "Webworks & Consulting | Engineering, AI & Cybersecurity Agency",
     description:
-      "5 years of expertise in digital transformation. Web development, mobile apps, desktop software and maintenance.",
+      "Elite engineering agency specializing in secure-by-design digital transformation, Artificial Intelligence, and high-performance Web & Mobile development.",
     openGraph: {
-      title: "Webworks & Consulting | Your Digital Partner",
-      description: "We turn your ideas into high-performance digital solutions: Web, Mobile and Desktop.",
+      title: "Webworks & Consulting | Engineering, AI & Cybersecurity Agency",
+      description: "We build cutting-edge secure-by-design Web, Mobile, and AI applications.",
       locale: "en_US",
     },
     twitter: {
       card: "summary",
-      title: "Webworks & Consulting | Digital Excellence",
-      description: "Expertise in Web, Mobile and Desktop development.",
+      title: "Webworks & Consulting | Engineering, AI & Cybersecurity Agency",
+      description: "Expertise in Software Engineering, AI, and Cybersecurity.",
     },
   },
 };
@@ -62,10 +62,17 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta.title,
     description: meta.description,
     metadataBase: new URL("https://webworks-co.dev"),
+    alternates: {
+      canonical: `https://webworks-co.dev/${locale}`,
+      languages: {
+        fr: "https://webworks-co.dev/fr",
+        en: "https://webworks-co.dev/en",
+      },
+    },
     openGraph: {
       title: meta.openGraph?.title,
       description: meta.openGraph?.description,
-      url: "https://webworks-co.dev",
+      url: `https://webworks-co.dev/${locale}`,
       siteName: "Webworks & Consulting",
       images: [
         {

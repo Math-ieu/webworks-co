@@ -8,10 +8,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Applications Mobiles | Webworks & Consulting",
     description: "Développement d'applications iOS et Android natives ou hybrides avec React Native et Flutter.",
+    alternates: {
+      canonical: "https://webworks-co.dev/fr/mobile",
+      languages: {
+        fr: "https://webworks-co.dev/fr/mobile",
+        en: "https://webworks-co.dev/en/mobile",
+      },
+    },
     openGraph: {
       title: "Applications Mobiles | Webworks & Consulting",
       description: "Le monde dans la poche de vos utilisateurs.",
-      url: "https://webworks-co.dev/mobile",
+      url: "https://webworks-co.dev/fr/mobile",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Applications Mobiles - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -27,10 +34,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   en: {
     title: "Mobile Apps | Webworks & Consulting",
     description: "iOS and Android app development, native or hybrid with React Native and Flutter.",
+    alternates: {
+      canonical: "https://webworks-co.dev/en/mobile",
+      languages: {
+        fr: "https://webworks-co.dev/fr/mobile",
+        en: "https://webworks-co.dev/en/mobile",
+      },
+    },
     openGraph: {
       title: "Mobile Apps | Webworks & Consulting",
       description: "The world in your users' pockets.",
-      url: "https://webworks-co.dev/mobile",
+      url: "https://webworks-co.dev/en/mobile",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Mobile Apps - Webworks & Consulting" }],
       locale: "en_US",
@@ -137,9 +151,9 @@ export default async function MobileService() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
+            <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
-            <Link href="/service" className="hover:text-primary transition-colors">{t.services}</Link>
+            <Link href={`/${locale}/service`} className="hover:text-primary transition-colors">{t.services}</Link>
             <span>/</span>
             <span className="text-primary">{t.page}</span>
           </nav>
@@ -214,7 +228,7 @@ export default async function MobileService() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/booking" className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
+                <Link href={`/${locale}/booking`} className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
                   {t.launchApp}
                 </Link>
               </div>
@@ -225,7 +239,7 @@ export default async function MobileService() {
       <section className="py-16 md:py-32 bg-primary text-white relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
           <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">{t.ctaTitle} <br /> {t.ctaAccent}</h2>
-          <Link href="/booking" className="bg-black text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl text-xs md:text-base">
+          <Link href={`/${locale}/booking`} className="bg-black text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl text-xs md:text-base">
             {t.ctaButton}
           </Link>
         </div>

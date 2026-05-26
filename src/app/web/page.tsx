@@ -8,10 +8,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Développement Web | Webworks & Consulting",
     description: "Sites vitrines, SaaS et E-commerce performants utilisant les dernières technologies comme Next.js.",
+    alternates: {
+      canonical: "https://webworks-co.dev/fr/web",
+      languages: {
+        fr: "https://webworks-co.dev/fr/web",
+        en: "https://webworks-co.dev/en/web",
+      },
+    },
     openGraph: {
       title: "Développement Web | Webworks & Consulting",
       description: "Des sites web qui convertissent et propulsent votre activité.",
-      url: "https://webworks-co.dev/web",
+      url: "https://webworks-co.dev/fr/web",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Développement Web - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -27,10 +34,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   en: {
     title: "Web Development | Webworks & Consulting",
     description: "High-performance showcase, SaaS and e-commerce sites built with the latest tech like Next.js.",
+    alternates: {
+      canonical: "https://webworks-co.dev/en/web",
+      languages: {
+        fr: "https://webworks-co.dev/fr/web",
+        en: "https://webworks-co.dev/en/web",
+      },
+    },
     openGraph: {
       title: "Web Development | Webworks & Consulting",
       description: "Websites that convert and accelerate your business.",
-      url: "https://webworks-co.dev/web",
+      url: "https://webworks-co.dev/en/web",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Web Development - Webworks & Consulting" }],
       locale: "en_US",
@@ -137,9 +151,9 @@ export default async function WebService() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
+            <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
-            <Link href="/service" className="hover:text-primary transition-colors">{t.services}</Link>
+            <Link href={`/${locale}/service`} className="hover:text-primary transition-colors">{t.services}</Link>
             <span>/</span>
             <span className="text-primary">{t.page}</span>
           </nav>
@@ -216,7 +230,7 @@ export default async function WebService() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/booking" className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
+                <Link href={`/${locale}/booking`} className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
                   {t.startProject}
                 </Link>
               </div>
@@ -228,7 +242,7 @@ export default async function WebService() {
         <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
           <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">{t.ctaTitle} <br /> <span className="text-primary">{t.ctaAccent}</span></h2>
-          <Link href="/booking" className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
+          <Link href={`/${locale}/booking`} className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
             {t.ctaButton}
           </Link>
         </div>

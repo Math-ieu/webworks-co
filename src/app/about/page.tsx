@@ -9,10 +9,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "À Propos | Webworks & Consulting",
     description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale depuis 5 ans.",
+    alternates: {
+      canonical: "https://webworks-co.dev/fr/about",
+      languages: {
+        fr: "https://webworks-co.dev/fr/about",
+        en: "https://webworks-co.dev/en/about",
+      },
+    },
     openGraph: {
       title: "À Propos | Webworks & Consulting",
       description: "Expertise, Innovation et Excellence Digitale.",
-      url: "https://webworks-co.dev/about",
+      url: "https://webworks-co.dev/fr/about",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "À Propos - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -28,10 +35,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   en: {
     title: "About Us | Webworks & Consulting",
     description: "Discover our story, vision and commitment to digital excellence over the last 5 years.",
+    alternates: {
+      canonical: "https://webworks-co.dev/en/about",
+      languages: {
+        fr: "https://webworks-co.dev/fr/about",
+        en: "https://webworks-co.dev/en/about",
+      },
+    },
     openGraph: {
       title: "About Us | Webworks & Consulting",
       description: "Expertise, innovation and digital excellence.",
-      url: "https://webworks-co.dev/about",
+      url: "https://webworks-co.dev/en/about",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "About - Webworks & Consulting" }],
       locale: "en_US",
@@ -110,7 +124,7 @@ export default async function About() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
+            <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
             <span className="text-primary">{t.about}</span>
           </nav>
@@ -177,7 +191,7 @@ export default async function About() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
             {teamMembers.map((member, idx) => (
               <div key={idx} className="text-center group">
-                <Link href={`/team/${member.slug}`} className="block">
+                <Link href={`/${locale}/team/${member.slug}`} className="block">
                   <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl mx-auto mb-8 md:mb-10 transition-transform group-hover:scale-105 duration-500 relative">
                     <Image 
                       src={member.img} 
@@ -205,7 +219,7 @@ export default async function About() {
                     ))}
                   </div>
                   <Link 
-                    href={`/team/${member.slug}`}
+                    href={`/${locale}/team/${member.slug}`}
                     className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                   >
                     {t.viewProfile} <i className="fa fa-arrow-right ml-2 text-[8px]"></i>

@@ -7,10 +7,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Réserver un Projet | Webworks & Consulting",
     description: "Planifiez votre prochaine solution digitale avec nos experts. Consultation gratuite en moins de 24h.",
+    alternates: {
+      canonical: "https://webworks-co.dev/fr/booking",
+      languages: {
+        fr: "https://webworks-co.dev/fr/booking",
+        en: "https://webworks-co.dev/en/booking",
+      },
+    },
     openGraph: {
       title: "Réserver un Projet | Webworks & Consulting",
       description: "Lancez votre transformation digitale dès aujourd'hui.",
-      url: "https://webworks-co.dev/booking",
+      url: "https://webworks-co.dev/fr/booking",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Réserver un projet - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -26,10 +33,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   en: {
     title: "Book a Project | Webworks & Consulting",
     description: "Plan your next digital solution with our experts. Free consultation within 24 hours.",
+    alternates: {
+      canonical: "https://webworks-co.dev/en/booking",
+      languages: {
+        fr: "https://webworks-co.dev/fr/booking",
+        en: "https://webworks-co.dev/en/booking",
+      },
+    },
     openGraph: {
       title: "Book a Project | Webworks & Consulting",
       description: "Start your digital transformation today.",
-      url: "https://webworks-co.dev/booking",
+      url: "https://webworks-co.dev/en/booking",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Book a project - Webworks & Consulting" }],
       locale: "en_US",

@@ -19,8 +19,8 @@ const copy = {
     services: [
       { title: "Développement Web", desc: "Sites vitrines, SaaS et E-commerce.", href: "/web", icon: "code" },
       { title: "Applications Mobiles", desc: "iOS & Android (Natif/Hybride).", href: "/mobile", icon: "mobile-alt" },
-      { title: "Logiciels Desktop", desc: "Windows, macOS & Linux.", href: "/desktop", icon: "desktop" },
-      { title: "Installation de logiciel", desc: "Solutions logicielles professionnelles.", href: "/logiciel", icon: "cog" },
+      { title: "IA & Logiciels Métiers", desc: "Intégration d'IA et logiciels complexes.", href: "/desktop", icon: "robot" },
+      { title: "Audit & Cybersécurité", desc: "Audits OWASP et tests d'intrusion.", href: "/cybersecurity", icon: "shield-halved" },
     ],
     allServices: "Tous les services",
     book: "Réserver",
@@ -38,8 +38,8 @@ const copy = {
     services: [
       { title: "Web Development", desc: "Showcase sites, SaaS and E-commerce.", href: "/web", icon: "code" },
       { title: "Mobile Apps", desc: "iOS & Android (Native/Hybrid).", href: "/mobile", icon: "mobile-alt" },
-      { title: "Desktop Software", desc: "Windows, macOS & Linux.", href: "/desktop", icon: "desktop" },
-      { title: "Software Installation", desc: "Professional software solutions.", href: "/logiciel", icon: "cog" },
+      { title: "AI & Custom Software", desc: "AI integration and custom software.", href: "/desktop", icon: "robot" },
+      { title: "Audit & Cybersecurity", desc: "OWASP audits and penetration testing.", href: "/cybersecurity", icon: "shield-halved" },
     ],
     allServices: "All services",
     book: "Book",
@@ -70,7 +70,7 @@ export default function Navbar({ locale }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHomeHero = pathname === "/" && !isScrolled;
+  const isHomeHero = (pathname === "/" || pathname === `/${locale}` || pathname === `/fr` || pathname === `/en`) && !isScrolled;
 
   return (
     <header className="fixed top-0 w-full z-50 transition-all duration-300">
@@ -85,7 +85,7 @@ export default function Navbar({ locale }: NavbarProps) {
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-          <Link href="/" className="flex items-center space-x-2 group">
+          <Link href={`/${locale}`} className="flex items-center space-x-2 group">
             <span
               className={`text-xl md:text-2xl font-black tracking-tighter transition-colors duration-300 ${
                 isHomeHero ? "text-white" : "text-black"
@@ -97,58 +97,63 @@ export default function Navbar({ locale }: NavbarProps) {
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center space-x-10">
-            {navLinks.map((link) => (
-              <div
-                key={link.name}
-                className="relative group py-2"
-                onMouseEnter={() => link.hasMega && setIsMegaMenuOpen(true)}
-                onMouseLeave={() => link.hasMega && setIsMegaMenuOpen(false)}
-              >
-                <Link
-                  href={link.href}
-                  className={`text-[13px] font-bold uppercase tracking-widest transition-all hover:text-primary flex items-center ${
-                    pathname === link.href || (link.hasMega && pathname.startsWith("/service"))
-                      ? "text-primary"
-                      : isHomeHero
-                        ? "text-white/90"
-                        : "text-black/70"
-                  }`}
-                >
-                  {link.name}
-                  {link.hasMega && (
-                    <i className="fa fa-chevron-down ml-2 text-[10px] opacity-50 group-hover:rotate-180 transition-transform"></i>
-                  )}
-                </Link>
+            {navLinks.map((link) => {
+              const linkPath = `/${locale}${link.href === "/" ? "" : link.href}`;
+              const isLinkActive = pathname === linkPath || (link.hasMega && pathname.startsWith(`/${locale}/service`));
 
-                {/* Mega Menu Dropdown */}
-                {link.hasMega && isMegaMenuOpen && (
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] bg-white shadow-2xl rounded-3xl p-8 grid grid-cols-2 gap-6 animate-in fade-in zoom-in-95 duration-200 border border-gray-100">
-                    {services.map((s) => (
-                      <Link
-                        key={s.href}
-                        href={s.href}
-                        className="flex items-start space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors group/item"
-                      >
-                        <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors">
-                          <i className={`fa fa-${s.icon}`}></i>
-                        </div>
-                        <div>
-                          <div className="text-sm font-black uppercase tracking-tight text-black">{s.title}</div>
-                          <div className="text-xs text-black/50 font-medium leading-relaxed">{s.desc}</div>
-                        </div>
-                      </Link>
-                    ))}
-                    <div className="col-span-2 pt-4 border-t border-gray-50">
-                      <Link href="/service" className="text-[11px] font-black uppercase tracking-[0.2em] text-primary hover:underline">
-                        {t.allServices} <i className="fa fa-arrow-right ml-2"></i>
-                      </Link>
+              return (
+                <div
+                  key={link.name}
+                  className="relative group py-2"
+                  onMouseEnter={() => link.hasMega && setIsMegaMenuOpen(true)}
+                  onMouseLeave={() => link.hasMega && setIsMegaMenuOpen(false)}
+                >
+                  <Link
+                    href={linkPath}
+                    className={`text-[13px] font-bold uppercase tracking-widest transition-all hover:text-primary flex items-center ${
+                      isLinkActive
+                        ? "text-primary"
+                        : isHomeHero
+                          ? "text-white/90"
+                          : "text-black/70"
+                    }`}
+                  >
+                    {link.name}
+                    {link.hasMega && (
+                      <i className="fa fa-chevron-down ml-2 text-[10px] opacity-50 group-hover:rotate-180 transition-transform"></i>
+                    )}
+                  </Link>
+
+                  {/* Mega Menu Dropdown */}
+                  {link.hasMega && isMegaMenuOpen && (
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] bg-white shadow-2xl rounded-3xl p-8 grid grid-cols-2 gap-6 animate-in fade-in zoom-in-95 duration-200 border border-gray-100">
+                      {services.map((s) => (
+                        <Link
+                          key={s.href}
+                          href={`/${locale}${s.href}`}
+                          className="flex items-start space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors group/item"
+                        >
+                          <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors">
+                            <i className={`fa fa-${s.icon}`}></i>
+                          </div>
+                          <div>
+                            <div className="text-sm font-black uppercase tracking-tight text-black">{s.title}</div>
+                            <div className="text-xs text-black/50 font-medium leading-relaxed">{s.desc}</div>
+                          </div>
+                        </Link>
+                      ))}
+                      <div className="col-span-2 pt-4 border-t border-gray-50">
+                        <Link href={`/${locale}/service`} className="text-[11px] font-black uppercase tracking-[0.2em] text-primary hover:underline">
+                          {t.allServices} <i className="fa fa-arrow-right ml-2"></i>
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
+                  )}
+                </div>
+              );
+            })}
             <Link
-              href="/booking"
+              href={`/${locale}/booking`}
               className="bg-primary text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-xl shadow-primary/20"
             >
               {t.book}
@@ -193,39 +198,44 @@ export default function Navbar({ locale }: NavbarProps) {
           }`}
         >
           <div className="container mx-auto px-6 py-10 flex flex-col space-y-8 max-h-[85vh] overflow-y-auto">
-            {navLinks.map((link) => (
-              <div key={link.name} className="border-b border-gray-50 pb-6 last:border-0 last:pb-0">
-                <Link
-                  href={link.href}
-                  className={`text-lg font-black uppercase tracking-widest flex justify-between items-center ${
-                    pathname === link.href ? "text-primary" : "text-black"
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.name}
-                  {pathname === link.href && <div className="w-2 h-2 bg-primary rounded-full" />}
-                </Link>
-                {link.hasMega && (
-                  <div className="mt-6 grid grid-cols-1 gap-4">
-                    {services.map((s) => (
-                      <Link
-                        key={s.href}
-                        href={s.href}
-                        className="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl active:bg-gray-100 transition-colors"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm">
-                          <i className={`fa fa-${s.icon}`}></i>
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-tight text-black/70">{s.title}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+            {navLinks.map((link) => {
+              const linkPath = `/${locale}${link.href === "/" ? "" : link.href}`;
+              const isLinkActive = pathname === linkPath;
+
+              return (
+                <div key={link.name} className="border-b border-gray-50 pb-6 last:border-0 last:pb-0">
+                  <Link
+                    href={linkPath}
+                    className={`text-lg font-black uppercase tracking-widest flex justify-between items-center ${
+                      isLinkActive ? "text-primary" : "text-black"
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                    {isLinkActive && <div className="w-2 h-2 bg-primary rounded-full" />}
+                  </Link>
+                  {link.hasMega && (
+                    <div className="mt-6 grid grid-cols-1 gap-4">
+                      {services.map((s) => (
+                        <Link
+                          key={s.href}
+                          href={`/${locale}${s.href}`}
+                          className="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl active:bg-gray-100 transition-colors"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm">
+                            <i className={`fa fa-${s.icon}`}></i>
+                          </div>
+                          <span className="text-xs font-black uppercase tracking-tight text-black/70">{s.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             <Link
-              href="/booking"
+              href={`/${locale}/booking`}
               className="bg-primary text-white px-6 py-5 rounded-2xl text-center font-black uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-95 transition-transform"
               onClick={() => setIsMobileMenuOpen(false)}
             >

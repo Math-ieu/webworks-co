@@ -9,10 +9,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Notre Équipe | Webworks & Consulting",
     description: "Rencontrez nos experts passionés : développeurs full-stack dédiés à la réussite de vos projets numériques.",
+    alternates: {
+      canonical: "https://webworks-co.dev/fr/team",
+      languages: {
+        fr: "https://webworks-co.dev/fr/team",
+        en: "https://webworks-co.dev/en/team",
+      },
+    },
     openGraph: {
       title: "Notre Équipe | Webworks & Consulting",
       description: "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation.",
-      url: "https://webworks-co.dev/team",
+      url: "https://webworks-co.dev/fr/team",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Notre Équipe - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -28,10 +35,17 @@ const metadataByLocale: Record<Locale, Metadata> = {
   en: {
     title: "Our Team | Webworks & Consulting",
     description: "Meet our passionate experts: full-stack developers dedicated to your digital success.",
+    alternates: {
+      canonical: "https://webworks-co.dev/en/team",
+      languages: {
+        fr: "https://webworks-co.dev/fr/team",
+        en: "https://webworks-co.dev/en/team",
+      },
+    },
     openGraph: {
       title: "Our Team | Webworks & Consulting",
       description: "Certified engineers (AI, Big Data, Cyber Defense) serving your innovation.",
-      url: "https://webworks-co.dev/team",
+      url: "https://webworks-co.dev/en/team",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Our Team - Webworks & Consulting" }],
       locale: "en_US",
@@ -81,8 +95,8 @@ export default async function Team() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16">
           {teamMembers.map((member, idx) => (
-            <div key={idx} className="group text-center">
-              <Link href={`/team/${member.slug}`} className="block">
+            <div key={idx} className="text-center group">
+              <Link href={`/${locale}/team/${member.slug}`} className="block">
                 <div className="relative mb-6 md:mb-8 inline-block">
                   <div className="w-48 h-48 md:w-64 md:h-64 rounded-[2.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl transition-transform group-hover:scale-105 duration-500 relative">
                     <Image 
@@ -116,7 +130,7 @@ export default async function Team() {
                   ))}
                 </div>
                 <Link 
-                  href={`/team/${member.slug}`}
+                  href={`/${locale}/team/${member.slug}`}
                   className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                 >
                   {t.viewProfile} <i className="fa fa-arrow-right ml-2 text-[8px]"></i>

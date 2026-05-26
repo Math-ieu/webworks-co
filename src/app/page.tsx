@@ -7,11 +7,11 @@ import { getLocale } from "@/i18n/locale";
 const copy = {
   fr: {
     hero: {
-      tag: "Expertise Digitale",
+      tag: "Expertise Digitale & Cybersécurité",
       title: "CONCEVEZ L'AVENIR",
-      titleAccent: "MAINTENANT.",
+      titleAccent: "SÉCURISÉ.",
       subtitle:
-        "Webworks & Co propulse votre vision avec des solutions technologiques de pointe et un design d'exception.",
+        "Webworks & Co propulse votre vision avec des solutions de pointe, l'intégration d'IA de dernière génération et un niveau de sécurité d'élite.",
       primaryCta: "Lancer un projet",
       secondaryCta: "Nos Services",
     },
@@ -19,16 +19,28 @@ const copy = {
       items: [
         { title: "Développement Web", icon: "code", color: "blue", img: "/img/web-dev.png", priority: true },
         { title: "Applications Mobiles", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg", priority: false },
-        { title: "Logiciels Desktop", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
+        { title: "IA & Applications Métiers", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
       ],
+    },
+    certs: {
+      label: "Ingénieurs Certifiés",
+      title: "NOTRE EXPERTISE",
+      titleAccent: "VALIDÉE.",
+      desc: "Chacun de nos ingénieurs détient des certifications d'élite reconnues mondialement auprès des plus grands leaders de l'industrie technologique.",
+      verify: "Vérifier sur Credly",
+      items: [
+        { name: "Cisco CyberOps Associate", desc: "Expertise validée par Cisco en surveillance de sécurité active, analyse de menaces et réponse aux incidents cyber.", img: "/img/cyberops-associate.png", credly: "https://www.credly.com/badges/824d958f-1cd9-4921-85e7-4bf5d23c8b1b/public_url" },
+        { name: "Meta Back-End Developer", desc: "Maîtrise complète de l'architecture serveur, de la conception d'APIs complexes et de la gestion de bases de données par Meta.", img: "/img/meta-back-end-developer-certificate.png", credly: "https://www.credly.com/badges/56e8bb33-defc-4709-a5e9-b7b9adf9e887/public_url" },
+        { name: "IBM Data Science Professional", desc: "Ingénierie avancée des données de masse (Big Data), Machine Learning et Intelligence Artificielle certifiée par IBM.", img: "/img/ibm-data-science-professional-certificate.png", credly: "https://www.credly.com/badges/e4eab261-a2f7-47df-9d4f-8efdc0871321/public_url" }
+      ]
     },
     about: {
       label: "À Propos",
       title: "VOUS POUVEZ COMPTER",
       titleAccent: "SUR NOUS.",
       text:
-        "3 étudiants en Génie Informatique passionnés, unis pour offrir des services digitaux de haute qualité. Nous transformons la complexité en simplicité.",
-      bullets: ["Travail de qualité professionnel", "Service rendu dans les temps", "Disponibilité 24/7"],
+        "3 ingénieurs en formation passionnés, unis pour offrir des services digitaux d'une qualité technique irréprochable. Nous transformons la complexité en solutions robustes et sécurisées.",
+      bullets: ["Ingénierie de sécurité d'élite", "Solutions sécurisées par design", "Disponibilité 24/7"],
       quickContact: "Contact Rapide",
     },
     facts: {
@@ -45,16 +57,16 @@ const copy = {
       titleAccent: "EXPERTISES.",
       learnMore: "En savoir plus",
       items: [
-        { title: "Développement Web", desc: "Applications web sur mesure et performantes.", icon: "code", href: "/web" },
-        { title: "Applications Mobiles", desc: "Apps iOS & Android natives et hybrides.", icon: "mobile-alt", href: "/mobile" },
-        { title: "Logiciels Desktop", desc: "Logiciels de bureau Windows & macOS.", icon: "desktop", href: "/desktop" },
-        { title: "Installation de logiciel", desc: "Installation de logiciels professionnels.", icon: "cog", href: "/logiciel" },
+        { title: "Développement Web", desc: "Applications web sur mesure, sécurisées et hautement performantes.", icon: "code", href: "/web" },
+        { title: "Applications Mobiles", desc: "Apps iOS & Android natives et hybrides intuitives et stables.", icon: "mobile-alt", href: "/mobile" },
+        { title: "IA & Logiciels Métiers", desc: "Intégration d'Intelligence Artificielle et logiciels métier avancés.", icon: "desktop", href: "/desktop" },
+        { title: "Audit & Cybersécurité", desc: "Audits de vulnérabilités, Pentesting et sécurisation d'infrastructures.", icon: "shield-halved", href: "/cybersecurity" },
       ],
     },
     booking: {
       title: "PRÊT À",
       titleAccent: "DÉCOLLER ?",
-      body: "Laissez-nous vos coordonnées et nous vous recontacterons pour discuter de votre prochain grand projet.",
+      body: "Laissez-nous vos coordonnées et nous vous recontacterons pour discuter de votre prochain grand projet sécurisé.",
       perks: ["Consultation gratuite", "Analyse personnalisée"],
     },
     team: {
@@ -66,11 +78,11 @@ const copy = {
   },
   en: {
     hero: {
-      tag: "Digital Expertise",
+      tag: "Digital Expertise & Cybersecurity",
       title: "DESIGN THE FUTURE",
-      titleAccent: "NOW.",
+      titleAccent: "SECURED.",
       subtitle:
-        "Webworks & Co accelerates your vision with cutting-edge technology and exceptional design.",
+        "Webworks & Co propels your vision with cutting-edge tech, next-gen AI integration, and elite-level security.",
       primaryCta: "Start a project",
       secondaryCta: "Our Services",
     },
@@ -78,16 +90,28 @@ const copy = {
       items: [
         { title: "Web Development", icon: "code", color: "blue", img: "/img/web-dev.png", priority: true },
         { title: "Mobile Apps", icon: "mobile-alt", color: "purple", img: "/img/mobile.jpg", priority: false },
-        { title: "Desktop Software", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
+        { title: "AI & Custom Apps", icon: "laptop", color: "indigo", img: "/img/creation-site.jpg", priority: false },
       ],
+    },
+    certs: {
+      label: "Certified Engineers",
+      title: "VALIDATED",
+      titleAccent: "EXPERTISE.",
+      desc: "Each of our engineers holds elite, globally recognized certifications from the leading giants in the technology industry.",
+      verify: "Verify on Credly",
+      items: [
+        { name: "Cisco CyberOps Associate", desc: "Validated Cisco expertise in active security monitoring, threat analysis, and cyber incident response.", img: "/img/cyberops-associate.png", credly: "https://www.credly.com/badges/824d958f-1cd9-4921-85e7-4bf5d23c8b1b/public_url" },
+        { name: "Meta Back-End Developer", desc: "Full mastery of server architecture, complex API design, and databases, certified by Meta.", img: "/img/meta-back-end-developer-certificate.png", credly: "https://www.credly.com/badges/56e8bb33-defc-4709-a5e9-b7b9adf9e887/public_url" },
+        { name: "IBM Data Science Professional", desc: "Advanced Big Data engineering, Machine Learning, and Artificial Intelligence, certified by IBM.", img: "/img/ibm-data-science-professional-certificate.png", credly: "https://www.credly.com/badges/e4eab261-a2f7-47df-9d4f-8efdc0871321/public_url" }
+      ]
     },
     about: {
       label: "About",
       title: "YOU CAN COUNT",
       titleAccent: "ON US.",
       text:
-        "Three computer engineering students, united to deliver high-quality digital services. We turn complexity into simplicity.",
-      bullets: ["Professional-quality work", "On-time delivery", "24/7 availability"],
+        "Three passionate computer engineers in training, united to deliver digital services of flawless technical quality. We turn complexity into robust and secure solutions.",
+      bullets: ["Elite security engineering", "Secure-by-design solutions", "24/7 availability"],
       quickContact: "Quick Contact",
     },
     facts: {
@@ -104,16 +128,16 @@ const copy = {
       titleAccent: "EXPERTISE.",
       learnMore: "Learn more",
       items: [
-        { title: "Web Development", desc: "Custom and high-performance web applications.", icon: "code", href: "/web" },
-        { title: "Mobile Apps", desc: "Native and hybrid iOS & Android apps.", icon: "mobile-alt", href: "/mobile" },
-        { title: "Desktop Software", desc: "Windows & macOS desktop software.", icon: "desktop", href: "/desktop" },
-        { title: "Software Installation", desc: "Professional software installation.", icon: "cog", href: "/logiciel" },
+        { title: "Web Development", desc: "Custom, secure, and high-performance web applications.", icon: "code", href: "/web" },
+        { title: "Mobile Apps", desc: "Intuitive and stable native and hybrid iOS & Android apps.", icon: "mobile-alt", href: "/mobile" },
+        { title: "AI & Custom Software", desc: "Artificial Intelligence integration and advanced business software.", icon: "desktop", href: "/desktop" },
+        { title: "Audit & Cybersecurity", desc: "Vulnerability audits, Pentesting, and secure infrastructure compliance.", icon: "shield-halved", href: "/cybersecurity" },
       ],
     },
     booking: {
       title: "READY TO",
       titleAccent: "TAKE OFF?",
-      body: "Leave your details and we will contact you to discuss your next big project.",
+      body: "Leave your details and we will contact you to discuss your next big secure project.",
       perks: ["Free consultation", "Tailored analysis"],
     },
     team: {
@@ -155,10 +179,10 @@ export default async function Home() {
               {t.hero.subtitle}
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700 w-full sm:w-auto">
-              <Link href="/booking" className="w-full sm:w-auto bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40 text-center text-xs md:text-base">
+              <Link href={`/${locale}/booking`} className="w-full sm:w-auto bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40 text-center text-xs md:text-base">
                 {t.hero.primaryCta}
               </Link>
-              <Link href="/service" className="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:bg-white/20 transition-all text-center text-xs md:text-base">
+              <Link href={`/${locale}/service`} className="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:bg-white/20 transition-all text-center text-xs md:text-base">
                 {t.hero.secondaryCta}
               </Link>
             </div>
@@ -184,11 +208,48 @@ export default async function Home() {
                 </div>
                 <div className="p-8 flex items-center justify-between">
                   <h3 className="text-xl font-black uppercase tracking-tight">{item.title}</h3>
-                  <Link href="/service" className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
+                  <Link href={`/${locale}/service`} className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
                     <i className="fa fa-arrow-right"></i>
                   </Link>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 Certifications Section */}
+      <section className="py-16 md:py-24 bg-gray-50/50">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12 md:mb-20">
+            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.certs.label}</h6>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">{t.certs.title} <br /> <span className="gradient-text">{t.certs.titleAccent}</span></h2>
+            <p className="mt-6 text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">{t.certs.desc}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+            {t.certs.items.map((cert, idx) => (
+              <a 
+                key={idx} 
+                href={cert.credly} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="group bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col items-center text-center hover:-translate-y-4"
+              >
+                <div className="w-32 h-32 md:w-40 md:h-40 relative mb-6 md:mb-8 group-hover:scale-105 transition-transform duration-500">
+                  <Image 
+                    src={cert.img} 
+                    alt={cert.name} 
+                    fill 
+                    className="object-contain"
+                    sizes="(max-width: 768px) 150px, 200px"
+                  />
+                </div>
+                <h3 className="text-xl md:text-2xl font-black mb-4 uppercase tracking-tighter group-hover:text-primary transition-colors">{cert.name}</h3>
+                <p className="text-sm md:text-base text-foreground/80 leading-relaxed mb-6 flex-grow">{cert.desc}</p>
+                <div className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center space-x-2">
+                  <span>{t.certs.verify}</span> <i className="fa fa-external-link-alt group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </a>
             ))}
           </div>
         </div>
@@ -263,7 +324,7 @@ export default async function Home() {
             <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">{t.services.label}</h6>
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter">{t.services.title} <br /> <span className="gradient-text">{t.services.titleAccent}</span></h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 mb-12 md:mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-12 md:mb-20 max-w-5xl mx-auto">
             {t.services.items.map((service, idx) => (
               <div key={idx} className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all group border border-gray-100">
                 <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-50 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary group-hover:text-white transition-all">
@@ -271,7 +332,7 @@ export default async function Home() {
                 </div>
                 <h3 className="text-xl md:text-2xl font-black mb-4 uppercase tracking-tighter">{service.title}</h3>
                 <p className="text-sm md:text-base text-foreground/80 mb-6 md:mb-8 leading-relaxed">{service.desc}</p>
-                <Link href={service.href} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
+                <Link href={`/${locale}${service.href}`} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
                   {t.services.learnMore} <i className="fa fa-arrow-right ml-2"></i>
                 </Link>
               </div>
@@ -316,7 +377,7 @@ export default async function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
             {teamMembers.map((member, idx) => (
               <div key={idx} className="group text-center">
-                <Link href={`/team/${member.slug}`} className="block">
+                <Link href={`/${locale}/team/${member.slug}`} className="block">
                   <div className="relative mb-8 md:mb-10 inline-block">
                     <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 mx-auto relative">
                       <Image 
@@ -350,7 +411,7 @@ export default async function Home() {
                     ))}
                   </div>
                   <Link 
-                    href={`/team/${member.slug}`}
+                    href={`/${locale}/team/${member.slug}`}
                     className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                   >
                     {t.team.viewProfile} <i className="fa fa-arrow-right ml-2 text-[8px]"></i>

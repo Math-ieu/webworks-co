@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { localeCookieName, locales } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 
@@ -24,11 +24,26 @@ function updateLocaleCookie(nextLocale: Locale) {
 
 export default function LanguageSwitcher({ locale, size = "md", tone = "dark" }: LanguageSwitcherProps) {
   const router = useRouter();
+  const pathname = usePathname();
 
   function setLocale(nextLocale: Locale) {
     if (nextLocale === locale) return;
     updateLocaleCookie(nextLocale);
-    router.refresh();
+
+    let newPathname = pathname;
+    const startsWithLocale = locales.some(
+      (l) => pathname.startsWith(`/${l}/`) || pathname === `/${l}`
+    );
+
+    if (startsWithLocale) {
+      const segments = pathname.split("/");
+      segments[1] = nextLocale;
+      newPathname = segments.join("/");
+    } else {
+      newPathname = `/${nextLocale}${pathname === "/" ? "" : pathname}`;
+    }
+
+    window.location.href = newPathname;
   }
 
   const baseClasses =

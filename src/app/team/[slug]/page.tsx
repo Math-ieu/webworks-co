@@ -48,6 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: locale === "fr" ? `${member.name} | Notre Équipe` : `${member.name} | Our Team`,
     description: member.bio,
+    alternates: {
+      canonical: `https://webworks-co.dev/${locale}/team/${slug}`,
+      languages: {
+        fr: `https://webworks-co.dev/fr/team/${slug}`,
+        en: `https://webworks-co.dev/en/team/${slug}`,
+      },
+    },
   };
 }
 
@@ -66,9 +73,9 @@ export default async function TeamMemberPage({ params }: Props) {
       <div className="container mx-auto px-4 md:px-6">
         {/* Breadcrumb */}
         <nav className="flex items-center space-x-2 text-xs md:text-sm font-bold uppercase tracking-widest text-foreground/40 mb-8 md:mb-12">
-          <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
+          <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
           <span>/</span>
-          <Link href="/team" className="hover:text-primary transition-colors">{t.team}</Link>
+          <Link href={`/${locale}/team`} className="hover:text-primary transition-colors">{t.team}</Link>
           <span>/</span>
           <span className="text-primary">{member.name}</span>
         </nav>
@@ -230,7 +237,7 @@ export default async function TeamMemberPage({ params }: Props) {
             <p className="text-white/60 mb-10 text-lg md:text-xl font-bold leading-relaxed">
               {t.ctaBody}
             </p>
-            <Link href="/booking" className="inline-block bg-primary text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
+            <Link href={`/${locale}/booking`} className="inline-block bg-primary text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
               {t.ctaButton}
             </Link>
           </div>

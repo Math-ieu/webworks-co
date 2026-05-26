@@ -6,40 +6,54 @@ import type { Locale } from "@/i18n/config";
 
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
-    title: "Logiciels Desktop | Webworks & Consulting",
-    description: "Développement de logiciels sur mesure pour Windows, macOS et Linux s'intégrant à votre matériel.",
+    title: "Intelligence Artificielle & Applications Métiers | Webworks & Consulting",
+    description: "Développement d'applications sur mesure et intégration d'IA de pointe : agents autonomes, LLMs on-premise et traitement Big Data.",
+    alternates: {
+      canonical: "https://webworks-co.dev/fr/desktop",
+      languages: {
+        fr: "https://webworks-co.dev/fr/desktop",
+        en: "https://webworks-co.dev/en/desktop",
+      },
+    },
     openGraph: {
-      title: "Logiciels Desktop | Webworks & Consulting",
-      description: "Puissance et stabilité pour vos outils métiers.",
-      url: "https://webworks-co.dev/desktop",
+      title: "IA & Applications Métiers | Webworks & Consulting",
+      description: "Puissance de calcul et intelligence artificielle pour vos outils métiers.",
+      url: "https://webworks-co.dev/fr/desktop",
       siteName: "Webworks & Consulting",
-      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Logiciels Desktop - Webworks & Consulting" }],
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "IA & Applications Métiers - Webworks & Consulting" }],
       locale: "fr_FR",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Logiciels Desktop | Webworks & Consulting",
-      description: "Logiciels sur mesure pour Windows, macOS et Linux.",
+      title: "IA & Applications Métiers | Webworks & Consulting",
+      description: "Développement d'applications sur mesure et intégration d'IA de pointe.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },
   en: {
-    title: "Desktop Software | Webworks & Consulting",
-    description: "Custom software for Windows, macOS and Linux that integrates with your hardware.",
+    title: "Artificial Intelligence & Custom Apps | Webworks & Consulting",
+    description: "Custom application development and advanced AI integration: autonomous agents, on-premise LLMs, and Big Data scaling.",
+    alternates: {
+      canonical: "https://webworks-co.dev/en/desktop",
+      languages: {
+        fr: "https://webworks-co.dev/fr/desktop",
+        en: "https://webworks-co.dev/en/desktop",
+      },
+    },
     openGraph: {
-      title: "Desktop Software | Webworks & Consulting",
-      description: "Power and stability for your business tools.",
-      url: "https://webworks-co.dev/desktop",
+      title: "AI & Custom Applications | Webworks & Consulting",
+      description: "High-performance custom computing and artificial intelligence for business.",
+      url: "https://webworks-co.dev/en/desktop",
       siteName: "Webworks & Consulting",
-      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Desktop Software - Webworks & Consulting" }],
+      images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "AI & Custom Applications - Webworks & Consulting" }],
       locale: "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Desktop Software | Webworks & Consulting",
-      description: "Custom software for Windows, macOS and Linux.",
+      title: "AI & Custom Applications | Webworks & Consulting",
+      description: "Custom application development and advanced AI integration.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },
@@ -47,70 +61,68 @@ const metadataByLocale: Record<Locale, Metadata> = {
 
 const copy = {
   fr: {
-    title: "Logiciels",
-    titleAccent: "Desktop.",
+    title: "IA &",
+    titleAccent: "Solutions Métier.",
     home: "Accueil",
     services: "Services",
-    page: "Desktop",
-    expertise: "Expertise Logicielle",
-    heading: "Puissance &",
-    headingAccent: "Stabilité.",
-    body:
-      "Certains besoins métiers exigent la puissance et la robustesse des applications de bureau. Nous développons des logiciels sur mesure pour Windows, macOS et Linux qui s'intègrent parfaitement à votre infrastructure matérielle. Idéal pour la gestion de données massive, le contrôle de processus ou les outils de production spécialisés.",
-    highlightTitle: "Outils Métiers Personnalisés",
-    highlightDesc: "Conçus spécifiquement pour vos processus internes.",
+    page: "IA & Logiciels",
+    expertise: "IA & Ingénierie de Données",
+    heading: "Propulsez vos outils",
+    headingAccent: "Avec l'Intelligence Artificielle.",
+    body: "Les applications modernes requièrent une intelligence intégrée et une capacité à traiter les données de masse en temps réel. Nous développons des architectures logicielles sur mesure s'appuyant sur des modèles génératifs (LLM), des agents IA autonomes et des pipelines Big Data robustes. Automatisez vos flux opérationnels complexes avec des outils d'une efficacité de pointe.",
+    highlightTitle: "IA Générative & Agents Autonomes",
+    highlightDesc: "Intégration sur mesure de LLMs et d'agents intelligents adaptés à vos données privées.",
     features: [
-      { title: "Windows & Mac", desc: "Applications natives optimisées pour les systèmes d'exploitation de bureau." },
-      { title: "Logiciels de Gestion", desc: "CRM, ERP et outils de gestion de stocks sur mesure." },
-      { title: "Performance Locale", desc: "Puissance de calcul maximale sans dépendance totale au cloud." },
-      { title: "Intégration Matérielle", desc: "Contrôle direct des périphériques (imprimantes, scanners, etc.)." },
-      { title: "Sécurité Hors-ligne", desc: "Possibilité de fonctionner en réseau local fermé pour une confidentialité totale." },
-      { title: "Interfaces Riches", desc: "UIs complexes et réactives adaptées aux flux de travail intensifs." },
+      { title: "Intégration d'IA & LLM", desc: "Intégration avancée de modèles de langage (OpenAI, Claude, Llama) adaptés à vos données métiers spécifiques." },
+      { title: "Agents IA Autonomes", desc: "Conception d'agents capables de planifier, de chaîner des actions complexes et d'automatiser vos tâches de bout en bout." },
+      { title: "Ingénierie Big Data", desc: "Pipelines de traitement de données de masse (ETL), architectures distribuées et bases vectorielles (RAG)." },
+      { title: "Logiciels Métiers Riches", desc: "Systèmes CRM, ERP et outils d'aide à la décision à forte valeur ajoutée avec algorithmes prédictifs intégrés." },
+      { title: "Hébergement Local d'IA", desc: "Déploiement de modèles génératifs open-source sur vos serveurs privés (On-Premise) pour une confidentialité absolue." },
+      { title: "Visualisation de Données", desc: "Tableaux de bord analytiques performants et réactifs pour piloter vos métriques stratégiques en temps réel." },
     ],
-    pricingLabel: "Tarification Desktop",
+    pricingLabel: "Forfaits Logiciel & IA",
     pricingTitle: "Nos Solutions",
-    pricingTitleAccent: "Logiciels.",
+    pricingTitleAccent: "Ingénierie & IA.",
     plans: [
-      { title: "Pack Standard", price: "800", desc: "Logiciel de gestion basique.", features: ["Gestion de stock", "Interface Windows", "Base de données locale", "Support 2 mois"], popular: false },
-      { title: "Pack Pro Suite", price: "1500", desc: "Logiciel métier complet.", features: ["Multi-utilisateurs", "Réseau local/Cloud", "Statistiques avancées", "Support 6 mois"], popular: true },
+      { title: "Pack Standard AI", price: "800", desc: "Idéal pour intégrer un modèle de base ou automatiser un flux métier.", features: ["Intégration API LLM (OpenAI/Claude)", "Interface web utilisateur fluide", "Base de données relationnelle sécurisée", "Support de démarrage 2 mois"], popular: false },
+      { title: "Pack Pro Enterprise", price: "1500", desc: "Application métier IA complète et agents de production.", features: ["Agent IA autonome avec workflow complexe", "Intégration RAG (base de connaissances interne)", "Base vectorielle performante dédiée", "Support & maintenance prioritaire 6 mois"], popular: true },
     ],
     order: "Commander",
-    ctaTitle: "BESOIN D'UN LOGICIEL",
-    ctaAccent: "SUR MESURE ?",
-    ctaButton: "Étudier mon projet Desktop",
+    ctaTitle: "BESOIN D'UNE APPLICATION",
+    ctaAccent: "INTELLIGENTE ET SÉCURISÉE ?",
+    ctaButton: "Étudier mon projet IA / Métier",
   },
   en: {
-    title: "Desktop",
-    titleAccent: "Software.",
+    title: "AI &",
+    titleAccent: "Business Solutions.",
     home: "Home",
     services: "Services",
-    page: "Desktop",
-    expertise: "Software Expertise",
-    heading: "Power &",
-    headingAccent: "Stability.",
-    body:
-      "Some business needs require the power and robustness of desktop applications. We build custom software for Windows, macOS and Linux that integrates seamlessly with your hardware infrastructure. Ideal for heavy data management, process control, or specialized production tools.",
-    highlightTitle: "Custom Business Tools",
-    highlightDesc: "Designed specifically for your internal processes.",
+    page: "AI & Software",
+    expertise: "AI & Data Engineering",
+    heading: "Empower your business",
+    headingAccent: "With Artificial Intelligence.",
+    body: "Modern systems demand integrated intelligence and the ability to process massive datasets in real time. We build bespoke software solutions powered by generative models (LLMs), autonomous AI agents, and robust Big Data pipelines. Automate your most complex workflows with state-of-the-art software systems.",
+    highlightTitle: "Generative AI & Autonomous Agents",
+    highlightDesc: "Custom integration of LLMs and intelligent agents tailored to your private data.",
     features: [
-      { title: "Windows & Mac", desc: "Native apps optimized for desktop operating systems." },
-      { title: "Management Software", desc: "Custom CRM, ERP and inventory management tools." },
-      { title: "Local Performance", desc: "Maximum compute power without full cloud dependency." },
-      { title: "Hardware Integration", desc: "Direct control of peripherals (printers, scanners, etc.)." },
-      { title: "Offline Security", desc: "Operate on a closed local network for total confidentiality." },
-      { title: "Rich Interfaces", desc: "Complex and responsive UIs suited to intensive workflows." },
+      { title: "AI & LLM Integration", desc: "Advanced integration of state-of-the-art language models (OpenAI, Claude, Llama) adapted to your domain." },
+      { title: "Autonomous AI Agents", desc: "Designing smart agents capable of planning, executing complex multi-step workflows, and automating tasks." },
+      { title: "Big Data Engineering", desc: "High-volume data processing pipelines (ETL), distributed database architecture, and vector database indexing." },
+      { title: "Intelligent Enterprise Apps", desc: "High-value predictive CRM, ERP, and advanced decision-support business software solutions." },
+      { title: "On-Premise AI Deployment", desc: "Hosting open-source generative models on your private servers for absolute privacy and data sovereignty." },
+      { title: "Advanced Data Visualization", desc: "High-performance analytical dashboards for real-time tracking of strategic business metrics." },
     ],
-    pricingLabel: "Desktop Pricing",
-    pricingTitle: "Our Software",
-    pricingTitleAccent: "Solutions.",
+    pricingLabel: "Software & AI Pricing",
+    pricingTitle: "Our Engineering",
+    pricingTitleAccent: " & AI Solutions.",
     plans: [
-      { title: "Standard Pack", price: "800", desc: "Basic management software.", features: ["Inventory management", "Windows interface", "Local database", "2 months support"], popular: false },
-      { title: "Pro Suite Pack", price: "1500", desc: "Complete business software.", features: ["Multi-user", "Local network/Cloud", "Advanced analytics", "6 months support"], popular: true },
+      { title: "Standard AI Pack", price: "800", desc: "Ideal for basic model integration or automating a business workflow.", features: ["LLM API Integration (OpenAI/Claude)", "Fluid user web interface", "Secure relational database integration", "2 months onboarding support"], popular: false },
+      { title: "Pro Enterprise Pack", price: "1500", desc: "Full business application with autonomous agent workflows and RAG.", features: ["Autonomous AI agent with complex workflows", "RAG Integration (internal knowledge bases)", "Dedicated high-performance vector DB", "6 months priority support & maintenance"], popular: true },
     ],
     order: "Order",
-    ctaTitle: "NEED CUSTOM",
-    ctaAccent: "SOFTWARE?",
-    ctaButton: "Discuss my desktop project",
+    ctaTitle: "NEED AN INTELLIGENT",
+    ctaAccent: "AND SECURED APPLICATION?",
+    ctaButton: "Discuss my AI / Custom project",
   },
 } as const;
 
@@ -131,9 +143,9 @@ export default async function DesktopService() {
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">{t.title} <br /> <span className="gradient-text">{t.titleAccent}</span></h1>
           <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">{t.home}</Link>
+            <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
             <span>/</span>
-            <Link href="/service" className="hover:text-primary transition-colors">{t.services}</Link>
+            <Link href={`/${locale}/service`} className="hover:text-primary transition-colors">{t.services}</Link>
             <span>/</span>
             <span className="text-primary">{t.page}</span>
           </nav>
@@ -159,10 +171,11 @@ export default async function DesktopService() {
               <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
                 <Image 
                   src="/img/desktop.jpg" 
-                  alt="Desktop Development" 
+                  alt="AI & Data Engineering" 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
                 />
               </div>
             </div>
@@ -172,7 +185,7 @@ export default async function DesktopService() {
             {features.map((f, i) => (
               <div key={i} className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] border border-gray-100 shadow-xl hover:shadow-2xl transition-all group">
                 <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-50 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary group-hover:text-white transition-all">
-                  <i className="fa fa-desktop text-base md:text-xl"></i>
+                  <i className="fa fa-robot text-base md:text-xl"></i>
                 </div>
                 <h3 className="text-xl md:text-2xl font-black mb-4 uppercase tracking-tighter">{f.title}</h3>
                 <p className="text-sm md:text-base text-foreground/80 leading-relaxed">{f.desc}</p>
@@ -206,7 +219,7 @@ export default async function DesktopService() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/booking" className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
+                <Link href={`/${locale}/booking`} className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
                   {t.order}
                 </Link>
               </div>
@@ -217,7 +230,7 @@ export default async function DesktopService() {
       <section className="py-16 md:py-32 bg-black text-white relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
           <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">{t.ctaTitle} <br /> <span className="text-primary">{t.ctaAccent}</span></h2>
-          <Link href="/booking" className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
+          <Link href={`/${locale}/booking`} className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
             {t.ctaButton}
           </Link>
         </div>

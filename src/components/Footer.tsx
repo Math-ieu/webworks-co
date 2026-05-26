@@ -20,8 +20,8 @@ const copy = {
     serviceLinks: [
       { name: "Développement Web", href: "/web" },
       { name: "Applications Mobiles", href: "/mobile" },
-      { name: "Logiciels Desktop", href: "/desktop" },
-      { name: "Installation de logiciel", href: "/logiciel" },
+      { name: "IA & Logiciels Métiers", href: "/desktop" },
+      { name: "Audit & Cybersécurité", href: "/cybersecurity" },
     ],
   },
   en: {
@@ -42,8 +42,8 @@ const copy = {
     serviceLinks: [
       { name: "Web Development", href: "/web" },
       { name: "Mobile Apps", href: "/mobile" },
-      { name: "Desktop Software", href: "/desktop" },
-      { name: "Software Installation", href: "/logiciel" },
+      { name: "AI & Custom Software", href: "/desktop" },
+      { name: "Audit & Cybersecurity", href: "/cybersecurity" },
     ],
   },
 } as const;
@@ -91,7 +91,7 @@ export default function Footer({ locale }: FooterProps) {
             <ul className="space-y-4">
               {usefulLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-background/80 hover:text-primary transition-colors font-bold text-sm uppercase tracking-widest flex items-center group">
+                  <Link href={`/${locale}${link.href === "/" ? "" : link.href}`} className="text-background/80 hover:text-primary transition-colors font-bold text-sm uppercase tracking-widest flex items-center group">
                     <span className="w-0 group-hover:w-4 h-[2px] bg-primary mr-0 group-hover:mr-3 transition-all duration-300"></span>
                     {link.name}
                   </Link>
@@ -106,7 +106,7 @@ export default function Footer({ locale }: FooterProps) {
             <ul className="space-y-4">
               {serviceLinks.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-background/80 hover:text-primary transition-colors font-bold text-sm uppercase tracking-widest flex items-center group">
+                  <Link href={`/${locale}${link.href}`} className="text-background/80 hover:text-primary transition-colors font-bold text-sm uppercase tracking-widest flex items-center group">
                     <span className="w-0 group-hover:w-4 h-[2px] bg-primary mr-0 group-hover:mr-3 transition-all duration-300"></span>
                     {link.name}
                   </Link>
