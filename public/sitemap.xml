@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/about"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/about"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Service Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/service</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/service"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/service</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/service"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/service"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Web Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/web</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/web"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/web</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/web"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Mobile Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/mobile</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/mobile"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/mobile"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/mobile</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/mobile"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/mobile"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Desktop Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/desktop</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/desktop"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/desktop"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/desktop</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/desktop"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/desktop"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Cybersecurity Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/cybersecurity</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/cybersecurity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/cybersecurity"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/cybersecurity</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/cybersecurity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/cybersecurity"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Team Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/team</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/team</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Booking Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/booking</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/booking"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/booking"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/booking</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/booking"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/booking"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact Page -->
+  <url>
+    <loc>https://webworks-co.dev/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/contact"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/contact"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Team Profile: Jacob Wilson -->
+  <url>
+    <loc>https://webworks-co.dev/fr/team/jacob-wilson</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team/jacob-wilson"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team/jacob-wilson"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/team/jacob-wilson</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team/jacob-wilson"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team/jacob-wilson"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Team Profile: Komivi Agbeviade -->
+  <url>
+    <loc>https://webworks-co.dev/fr/team/komivi-agbeviade</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team/komivi-agbeviade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team/komivi-agbeviade"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/team/komivi-agbeviade</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team/komivi-agbeviade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team/komivi-agbeviade"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Team Profile: Mathieu Akakpo-Djakpata -->
+  <url>
+    <loc>https://webworks-co.dev/fr/team/mathieu-akakpo-djakpata</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team/mathieu-akakpo-djakpata"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team/mathieu-akakpo-djakpata"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://webworks-co.dev/en/team/mathieu-akakpo-djakpata</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-co.dev/fr/team/mathieu-akakpo-djakpata"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-co.dev/en/team/mathieu-akakpo-djakpata"/>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>
