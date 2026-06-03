@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/config";
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Nos Services | Webworks & Consulting",
-    description: "Découvrez nos solutions digitales : Développement Web, Mobile, IA & Logiciels Métiers et Audit & Cybersécurité.",
+    description: "Découvrez nos prestations de service informatique et agence web : développement web & mobile, IA générative, logiciels métiers et cybersécurité.",
     alternates: {
       canonical: "https://www.webworks-co.dev/fr/service",
       languages: {
@@ -16,7 +16,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Nos Services | Webworks & Consulting",
-      description: "Des solutions sur mesure pour votre croissance digitale et votre sécurité.",
+      description: "Agence web et service informatique d'élite : découvrez nos solutions sur mesure pour votre croissance digitale et votre sécurité.",
       url: "https://www.webworks-co.dev/fr/service",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Nos Services - Webworks & Consulting" }],
@@ -26,7 +26,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Nos Services | Webworks & Consulting",
-      description: "Développement Web, Mobile, IA & Logiciels et Audit & Cybersécurité.",
+      description: "Votre agence web et de service informatique d'élite : développement web, mobile, IA et cybersécurité.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

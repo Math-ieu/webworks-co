@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/config";
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "À Propos | Webworks & Consulting",
-    description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale depuis 5 ans.",
+    description: "En tant qu'agence web et entreprise de service informatique de premier plan, découvrez notre histoire, notre vision d'excellence et notre rigueur.",
     alternates: {
       canonical: "https://www.webworks-co.dev/fr/about",
       languages: {
@@ -18,7 +18,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "À Propos | Webworks & Consulting",
-      description: "Expertise, Innovation et Excellence Digitale.",
+      description: "Notre agence web et de service informatique d'élite conjugue Expertise, Innovation et Excellence digitale.",
       url: "https://www.webworks-co.dev/fr/about",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "À Propos - Webworks & Consulting" }],
@@ -28,7 +28,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "À Propos | Webworks & Consulting",
-      description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale.",
+      description: "Découvrez l'histoire de notre agence web et entreprise de service informatique d'élite.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

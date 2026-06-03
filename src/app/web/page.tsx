@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Développement Web | Webworks & Consulting",
-    description: "Sites vitrines, SaaS et E-commerce performants utilisant les dernières technologies comme Next.js.",
+    description: "Votre agence web de référence spécialisée en service informatique de pointe pour la création de sites vitrines, e-commerce et applications SaaS performantes avec Next.js.",
     alternates: {
       canonical: "https://www.webworks-co.dev/fr/web",
       languages: {
@@ -17,7 +17,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Développement Web | Webworks & Consulting",
-      description: "Des sites web qui convertissent et propulsent votre activité.",
+      description: "Des applications et sites web conçus sur mesure par notre agence web pour propulser votre activité.",
       url: "https://www.webworks-co.dev/fr/web",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Développement Web - Webworks & Consulting" }],
@@ -27,7 +27,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Développement Web | Webworks & Consulting",
-      description: "Sites vitrines, SaaS et E-commerce performants avec Next.js.",
+      description: "Votre agence web de premier plan pour votre service informatique : développement web et SaaS.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

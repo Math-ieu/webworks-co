@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Audit & Cybersécurité Professionnelle | Webworks & Consulting",
-    description: "Tests d'intrusion (Pentesting), audits de vulnérabilités applicatives (OWASP Top 10) et architecture sécurisée (Secure by Design) par nos experts.",
+    description: "Service informatique de cybersécurité proposé par notre agence web : tests d'intrusion (Pentesting), audits OWASP Top 10 et architecture sécurisée.",
     alternates: {
       canonical: "https://www.webworks-co.dev/fr/cybersecurity",
       languages: {
@@ -17,7 +17,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Audit & Cybersécurité | Webworks & Consulting",
-      description: "Tests d'intrusion d'élite et conformité de sécurité de vos applications.",
+      description: "Votre agence web spécialisée en service informatique de cybersécurité : tests d'intrusion et conformité applicative.",
       url: "https://www.webworks-co.dev/fr/cybersecurity",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Audit & Cybersécurité - Webworks & Consulting" }],
@@ -27,7 +27,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Audit & Cybersécurité | Webworks & Consulting",
-      description: "Tests d'intrusion d'élite et conformité de sécurité de vos applications.",
+      description: "Votre agence web et de service informatique pour sécuriser vos applications et systèmes.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

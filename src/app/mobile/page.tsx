@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Applications Mobiles | Webworks & Consulting",
-    description: "Développement d'applications iOS et Android natives ou hybrides avec React Native et Flutter.",
+    description: "Service informatique de développement mobile proposé par notre agence web : applications iOS et Android, natives ou hybrides avec React Native et Flutter.",
     alternates: {
       canonical: "https://www.webworks-co.dev/fr/mobile",
       languages: {
@@ -17,7 +17,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Applications Mobiles | Webworks & Consulting",
-      description: "Le monde dans la poche de vos utilisateurs.",
+      description: "Votre agence web pour la création d'applications mobiles performantes. Un service informatique mobile d'élite.",
       url: "https://www.webworks-co.dev/fr/mobile",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Applications Mobiles - Webworks & Consulting" }],
@@ -27,7 +27,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Applications Mobiles | Webworks & Consulting",
-      description: "Applications iOS & Android natives et hybrides avec React Native.",
+      description: "Votre agence web pour votre service informatique mobile : applications iOS & Android avec React Native.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

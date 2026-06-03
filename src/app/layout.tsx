@@ -25,16 +25,16 @@ const metadataByLocale: Record<Locale, LocalizedMeta> = {
   fr: {
     title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
     description:
-      "Expertise d'ingénieurs d'élite spécialisés dans la transformation digitale sécurisée (Secure by Design), l'Intelligence Artificielle et le développement Web & Mobile.",
+      "Webworks & Consulting est une agence web et de service informatique d'élite, spécialisée dans la transformation digitale sécurisée, l'intelligence artificielle et le développement sur mesure.",
     openGraph: {
       title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
-      description: "Nous concevons vos applications Web, Mobiles et IA de pointe, sécurisées par conception.",
+      description: "Votre agence web et entreprise de service informatique de référence pour concevoir vos applications Web, Mobiles et IA sécurisées.",
       locale: "fr_FR",
     },
     twitter: {
       card: "summary",
       title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
-      description: "Expertise d'élite en Ingénierie Logicielle, IA & Cybersécurité.",
+      description: "Agence web & de service informatique de pointe spécialisée en Ingénierie Logicielle, IA & Cybersécurité.",
     },
   },
   en: {

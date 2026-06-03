@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 const metadataByLocale: Record<Locale, Metadata> = {
   fr: {
     title: "Intelligence Artificielle & Applications Métiers | Webworks & Consulting",
-    description: "Développement d'applications sur mesure et intégration d'IA de pointe : agents autonomes, LLMs on-premise et traitement Big Data.",
+    description: "Service informatique de pointe proposé par notre agence web : développement d'applications métiers sur mesure, intégration d'IA, LLMs on-premise et Big Data.",
     alternates: {
       canonical: "https://www.webworks-co.dev/fr/desktop",
       languages: {
@@ -17,7 +17,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "IA & Applications Métiers | Webworks & Consulting",
-      description: "Puissance de calcul et intelligence artificielle pour vos outils métiers.",
+      description: "Votre agence web spécialisée en service informatique, IA de pointe et solutions logicielles sur mesure pour votre entreprise.",
       url: "https://www.webworks-co.dev/fr/desktop",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "IA & Applications Métiers - Webworks & Consulting" }],
@@ -27,7 +27,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "IA & Applications Métiers | Webworks & Consulting",
-      description: "Développement d'applications sur mesure et intégration d'IA de pointe.",
+      description: "Votre agence web pour un service informatique d'exception : intégration d'IA et logiciels métiers.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },
