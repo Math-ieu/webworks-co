@@ -61,23 +61,23 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: meta.title,
     description: meta.description,
-    metadataBase: new URL("https://webworks-co.dev"),
+    metadataBase: new URL("https://www.webworks-co.dev"),
     alternates: {
-      canonical: `https://webworks-co.dev/${locale}`,
+      canonical: `https://www.webworks-co.dev/${locale}`,
       languages: {
-        fr: "https://webworks-co.dev/fr",
-        en: "https://webworks-co.dev/en",
+        fr: "https://www.webworks-co.dev/fr",
+        en: "https://www.webworks-co.dev/en",
       },
     },
     openGraph: {
       title: meta.openGraph?.title,
       description: meta.openGraph?.description,
-      url: `https://webworks-co.dev/${locale}`,
+      url: `https://www.webworks-co.dev/${locale}`,
       siteName: "Webworks & Consulting",
       images: [
         {
-          url: "https://webworks-co.dev/img/favicon_io/favicon-w-white.png",
-          secureUrl: "https://webworks-co.dev/img/favicon_io/favicon-w-white.png",
+          url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+          secureUrl: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
           width: 1024,
           height: 1024,
           alt: "Webworks & Consulting - Digital Consulting Agency",
@@ -91,7 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: meta.twitter?.card,
       title: meta.twitter?.title,
       description: meta.twitter?.description,
-      images: ["https://webworks-co.dev/img/favicon_io/favicon-w-white.png"],
+      images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
     },
     icons: {
       icon: "/img/favicon_io/favicon-w-white.png",
@@ -119,8 +119,8 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossOrigin="anonymous" referrerPolicy="no-referrer" />
         {/* Explicit OG tags for maximum WhatsApp & Instagram compatibility */}
-        <meta property="og:image" content="https://webworks-co.dev/img/favicon_io/favicon-w-white.png" />
-        <meta property="og:image:secure_url" content="https://webworks-co.dev/img/favicon_io/favicon-w-white.png" />
+        <meta property="og:image" content="https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png" />
+        <meta property="og:image:secure_url" content="https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1024" />
         <meta property="og:image:height" content="1024" />

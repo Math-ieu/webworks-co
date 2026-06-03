@@ -10,16 +10,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "À Propos | Webworks & Consulting",
     description: "Découvrez notre histoire, notre vision et notre engagement envers l'excellence digitale depuis 5 ans.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/about",
+      canonical: "https://www.webworks-co.dev/fr/about",
       languages: {
-        fr: "https://webworks-co.dev/fr/about",
-        en: "https://webworks-co.dev/en/about",
+        fr: "https://www.webworks-co.dev/fr/about",
+        en: "https://www.webworks-co.dev/en/about",
       },
     },
     openGraph: {
       title: "À Propos | Webworks & Consulting",
       description: "Expertise, Innovation et Excellence Digitale.",
-      url: "https://webworks-co.dev/fr/about",
+      url: "https://www.webworks-co.dev/fr/about",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "À Propos - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -36,16 +36,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "About Us | Webworks & Consulting",
     description: "Discover our story, vision and commitment to digital excellence over the last 5 years.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/about",
+      canonical: "https://www.webworks-co.dev/en/about",
       languages: {
-        fr: "https://webworks-co.dev/fr/about",
-        en: "https://webworks-co.dev/en/about",
+        fr: "https://www.webworks-co.dev/fr/about",
+        en: "https://www.webworks-co.dev/en/about",
       },
     },
     openGraph: {
       title: "About Us | Webworks & Consulting",
       description: "Expertise, innovation and digital excellence.",
-      url: "https://webworks-co.dev/en/about",
+      url: "https://www.webworks-co.dev/en/about",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "About - Webworks & Consulting" }],
       locale: "en_US",

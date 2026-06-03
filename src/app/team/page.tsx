@@ -10,16 +10,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Notre Équipe | Webworks & Consulting",
     description: "Rencontrez nos experts passionés : développeurs full-stack dédiés à la réussite de vos projets numériques.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/team",
+      canonical: "https://www.webworks-co.dev/fr/team",
       languages: {
-        fr: "https://webworks-co.dev/fr/team",
-        en: "https://webworks-co.dev/en/team",
+        fr: "https://www.webworks-co.dev/fr/team",
+        en: "https://www.webworks-co.dev/en/team",
       },
     },
     openGraph: {
       title: "Notre Équipe | Webworks & Consulting",
       description: "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation.",
-      url: "https://webworks-co.dev/fr/team",
+      url: "https://www.webworks-co.dev/fr/team",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Notre Équipe - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -36,16 +36,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Our Team | Webworks & Consulting",
     description: "Meet our passionate experts: full-stack developers dedicated to your digital success.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/team",
+      canonical: "https://www.webworks-co.dev/en/team",
       languages: {
-        fr: "https://webworks-co.dev/fr/team",
-        en: "https://webworks-co.dev/en/team",
+        fr: "https://www.webworks-co.dev/fr/team",
+        en: "https://www.webworks-co.dev/en/team",
       },
     },
     openGraph: {
       title: "Our Team | Webworks & Consulting",
       description: "Certified engineers (AI, Big Data, Cyber Defense) serving your innovation.",
-      url: "https://webworks-co.dev/en/team",
+      url: "https://www.webworks-co.dev/en/team",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Our Team - Webworks & Consulting" }],
       locale: "en_US",

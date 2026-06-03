@@ -9,16 +9,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Applications Mobiles | Webworks & Consulting",
     description: "Développement d'applications iOS et Android natives ou hybrides avec React Native et Flutter.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/mobile",
+      canonical: "https://www.webworks-co.dev/fr/mobile",
       languages: {
-        fr: "https://webworks-co.dev/fr/mobile",
-        en: "https://webworks-co.dev/en/mobile",
+        fr: "https://www.webworks-co.dev/fr/mobile",
+        en: "https://www.webworks-co.dev/en/mobile",
       },
     },
     openGraph: {
       title: "Applications Mobiles | Webworks & Consulting",
       description: "Le monde dans la poche de vos utilisateurs.",
-      url: "https://webworks-co.dev/fr/mobile",
+      url: "https://www.webworks-co.dev/fr/mobile",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Applications Mobiles - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -35,16 +35,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Mobile Apps | Webworks & Consulting",
     description: "iOS and Android app development, native or hybrid with React Native and Flutter.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/mobile",
+      canonical: "https://www.webworks-co.dev/en/mobile",
       languages: {
-        fr: "https://webworks-co.dev/fr/mobile",
-        en: "https://webworks-co.dev/en/mobile",
+        fr: "https://www.webworks-co.dev/fr/mobile",
+        en: "https://www.webworks-co.dev/en/mobile",
       },
     },
     openGraph: {
       title: "Mobile Apps | Webworks & Consulting",
       description: "The world in your users' pockets.",
-      url: "https://webworks-co.dev/en/mobile",
+      url: "https://www.webworks-co.dev/en/mobile",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Mobile Apps - Webworks & Consulting" }],
       locale: "en_US",

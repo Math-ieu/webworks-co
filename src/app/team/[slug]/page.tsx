@@ -49,10 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: locale === "fr" ? `${member.name} | Notre Équipe` : `${member.name} | Our Team`,
     description: member.bio,
     alternates: {
-      canonical: `https://webworks-co.dev/${locale}/team/${slug}`,
+      canonical: `https://www.webworks-co.dev/${locale}/team/${slug}`,
       languages: {
-        fr: `https://webworks-co.dev/fr/team/${slug}`,
-        en: `https://webworks-co.dev/en/team/${slug}`,
+        fr: `https://www.webworks-co.dev/fr/team/${slug}`,
+        en: `https://www.webworks-co.dev/en/team/${slug}`,
       },
     },
   };

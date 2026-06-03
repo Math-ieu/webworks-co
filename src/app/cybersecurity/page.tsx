@@ -9,16 +9,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Audit & Cybersécurité Professionnelle | Webworks & Consulting",
     description: "Tests d'intrusion (Pentesting), audits de vulnérabilités applicatives (OWASP Top 10) et architecture sécurisée (Secure by Design) par nos experts.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/cybersecurity",
+      canonical: "https://www.webworks-co.dev/fr/cybersecurity",
       languages: {
-        fr: "https://webworks-co.dev/fr/cybersecurity",
-        en: "https://webworks-co.dev/en/cybersecurity",
+        fr: "https://www.webworks-co.dev/fr/cybersecurity",
+        en: "https://www.webworks-co.dev/en/cybersecurity",
       },
     },
     openGraph: {
       title: "Audit & Cybersécurité | Webworks & Consulting",
       description: "Tests d'intrusion d'élite et conformité de sécurité de vos applications.",
-      url: "https://webworks-co.dev/fr/cybersecurity",
+      url: "https://www.webworks-co.dev/fr/cybersecurity",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Audit & Cybersécurité - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -35,16 +35,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Professional Cyber Audit & Security | Webworks & Consulting",
     description: "Penetration testing (Pentesting), application vulnerability audits (OWASP Top 10) and secure-by-design architecture by our experts.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/cybersecurity",
+      canonical: "https://www.webworks-co.dev/en/cybersecurity",
       languages: {
-        fr: "https://webworks-co.dev/fr/cybersecurity",
-        en: "https://webworks-co.dev/en/cybersecurity",
+        fr: "https://www.webworks-co.dev/fr/cybersecurity",
+        en: "https://www.webworks-co.dev/en/cybersecurity",
       },
     },
     openGraph: {
       title: "Cybersecurity & Audit | Webworks & Consulting",
       description: "Elite penetration testing and application security compliance.",
-      url: "https://webworks-co.dev/en/cybersecurity",
+      url: "https://www.webworks-co.dev/en/cybersecurity",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Cybersecurity & Audit - Webworks & Consulting" }],
       locale: "en_US",

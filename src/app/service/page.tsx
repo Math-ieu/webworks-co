@@ -8,16 +8,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Nos Services | Webworks & Consulting",
     description: "Découvrez nos solutions digitales : Développement Web, Mobile, IA & Logiciels Métiers et Audit & Cybersécurité.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/service",
+      canonical: "https://www.webworks-co.dev/fr/service",
       languages: {
-        fr: "https://webworks-co.dev/fr/service",
-        en: "https://webworks-co.dev/en/service",
+        fr: "https://www.webworks-co.dev/fr/service",
+        en: "https://www.webworks-co.dev/en/service",
       },
     },
     openGraph: {
       title: "Nos Services | Webworks & Consulting",
       description: "Des solutions sur mesure pour votre croissance digitale et votre sécurité.",
-      url: "https://webworks-co.dev/fr/service",
+      url: "https://www.webworks-co.dev/fr/service",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Nos Services - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -34,16 +34,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Our Services | Webworks & Consulting",
     description: "Discover our digital solutions: Web, Mobile, AI & Custom Software and Cyber Audit & Security.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/service",
+      canonical: "https://www.webworks-co.dev/en/service",
       languages: {
-        fr: "https://webworks-co.dev/fr/service",
-        en: "https://webworks-co.dev/en/service",
+        fr: "https://www.webworks-co.dev/fr/service",
+        en: "https://www.webworks-co.dev/en/service",
       },
     },
     openGraph: {
       title: "Our Services | Webworks & Consulting",
       description: "Tailor-made solutions to grow your digital business and secure your systems.",
-      url: "https://webworks-co.dev/en/service",
+      url: "https://www.webworks-co.dev/en/service",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Our Services - Webworks & Consulting" }],
       locale: "en_US",

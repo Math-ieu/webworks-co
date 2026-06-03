@@ -9,16 +9,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Intelligence Artificielle & Applications Métiers | Webworks & Consulting",
     description: "Développement d'applications sur mesure et intégration d'IA de pointe : agents autonomes, LLMs on-premise et traitement Big Data.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/desktop",
+      canonical: "https://www.webworks-co.dev/fr/desktop",
       languages: {
-        fr: "https://webworks-co.dev/fr/desktop",
-        en: "https://webworks-co.dev/en/desktop",
+        fr: "https://www.webworks-co.dev/fr/desktop",
+        en: "https://www.webworks-co.dev/en/desktop",
       },
     },
     openGraph: {
       title: "IA & Applications Métiers | Webworks & Consulting",
       description: "Puissance de calcul et intelligence artificielle pour vos outils métiers.",
-      url: "https://webworks-co.dev/fr/desktop",
+      url: "https://www.webworks-co.dev/fr/desktop",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "IA & Applications Métiers - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -35,16 +35,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Artificial Intelligence & Custom Apps | Webworks & Consulting",
     description: "Custom application development and advanced AI integration: autonomous agents, on-premise LLMs, and Big Data scaling.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/desktop",
+      canonical: "https://www.webworks-co.dev/en/desktop",
       languages: {
-        fr: "https://webworks-co.dev/fr/desktop",
-        en: "https://webworks-co.dev/en/desktop",
+        fr: "https://www.webworks-co.dev/fr/desktop",
+        en: "https://www.webworks-co.dev/en/desktop",
       },
     },
     openGraph: {
       title: "AI & Custom Applications | Webworks & Consulting",
       description: "High-performance custom computing and artificial intelligence for business.",
-      url: "https://webworks-co.dev/en/desktop",
+      url: "https://www.webworks-co.dev/en/desktop",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "AI & Custom Applications - Webworks & Consulting" }],
       locale: "en_US",

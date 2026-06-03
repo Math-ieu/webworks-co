@@ -8,16 +8,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Contactez-nous | Webworks & Consulting",
     description: "Prêt à lancer votre projet ? Contactez notre équipe d'experts pour une consultation gratuite.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/contact",
+      canonical: "https://www.webworks-co.dev/fr/contact",
       languages: {
-        fr: "https://webworks-co.dev/fr/contact",
-        en: "https://webworks-co.dev/en/contact",
+        fr: "https://www.webworks-co.dev/fr/contact",
+        en: "https://www.webworks-co.dev/en/contact",
       },
     },
     openGraph: {
       title: "Contactez-nous | Webworks & Consulting",
       description: "Parlons de votre prochain projet digital.",
-      url: "https://webworks-co.dev/fr/contact",
+      url: "https://www.webworks-co.dev/fr/contact",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Contact - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -34,16 +34,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Contact Us | Webworks & Consulting",
     description: "Ready to launch your project? Contact our expert team for a free consultation.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/contact",
+      canonical: "https://www.webworks-co.dev/en/contact",
       languages: {
-        fr: "https://webworks-co.dev/fr/contact",
-        en: "https://webworks-co.dev/en/contact",
+        fr: "https://www.webworks-co.dev/fr/contact",
+        en: "https://www.webworks-co.dev/en/contact",
       },
     },
     openGraph: {
       title: "Contact Us | Webworks & Consulting",
       description: "Let's talk about your next digital project.",
-      url: "https://webworks-co.dev/en/contact",
+      url: "https://www.webworks-co.dev/en/contact",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Contact - Webworks & Consulting" }],
       locale: "en_US",

@@ -9,16 +9,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Développement Web | Webworks & Consulting",
     description: "Sites vitrines, SaaS et E-commerce performants utilisant les dernières technologies comme Next.js.",
     alternates: {
-      canonical: "https://webworks-co.dev/fr/web",
+      canonical: "https://www.webworks-co.dev/fr/web",
       languages: {
-        fr: "https://webworks-co.dev/fr/web",
-        en: "https://webworks-co.dev/en/web",
+        fr: "https://www.webworks-co.dev/fr/web",
+        en: "https://www.webworks-co.dev/en/web",
       },
     },
     openGraph: {
       title: "Développement Web | Webworks & Consulting",
       description: "Des sites web qui convertissent et propulsent votre activité.",
-      url: "https://webworks-co.dev/fr/web",
+      url: "https://www.webworks-co.dev/fr/web",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Développement Web - Webworks & Consulting" }],
       locale: "fr_FR",
@@ -35,16 +35,16 @@ const metadataByLocale: Record<Locale, Metadata> = {
     title: "Web Development | Webworks & Consulting",
     description: "High-performance showcase, SaaS and e-commerce sites built with the latest tech like Next.js.",
     alternates: {
-      canonical: "https://webworks-co.dev/en/web",
+      canonical: "https://www.webworks-co.dev/en/web",
       languages: {
-        fr: "https://webworks-co.dev/fr/web",
-        en: "https://webworks-co.dev/en/web",
+        fr: "https://www.webworks-co.dev/fr/web",
+        en: "https://www.webworks-co.dev/en/web",
       },
     },
     openGraph: {
       title: "Web Development | Webworks & Consulting",
       description: "Websites that convert and accelerate your business.",
-      url: "https://webworks-co.dev/en/web",
+      url: "https://www.webworks-co.dev/en/web",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Web Development - Webworks & Consulting" }],
       locale: "en_US",

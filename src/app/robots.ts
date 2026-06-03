@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://webworks-co.dev/sitemap.xml',
+    sitemap: 'https://www.webworks-co.dev/sitemap.xml',
   }
 }

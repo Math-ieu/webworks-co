@@ -17,6 +17,12 @@ function getPreferredLocale(request: NextRequest): string {
 }
 
 export function middleware(request: NextRequest) {
+  const host = request.headers.get("host") || "";
+  if (host === "webworks-co.dev") {
+    const newUrl = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://www.webworks-co.dev");
+    return NextResponse.redirect(newUrl, 301);
+  }
+
   const { pathname } = request.nextUrl;
 
   // Check if pathname starts with a locale prefix (e.g. /fr or /en)
