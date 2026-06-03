@@ -33,7 +33,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
   },
   en: {
     title: "Professional Cyber Audit & Security | Webworks & Consulting",
-    description: "Penetration testing (Pentesting), application vulnerability audits (OWASP Top 10) and secure-by-design architecture by our experts.",
+    description: "Cybersecurity IT services offered by our web agency: penetration testing (Pentesting), OWASP application audits, and secure architecture.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/cybersecurity",
       languages: {
@@ -43,7 +43,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Cybersecurity & Audit | Webworks & Consulting",
-      description: "Elite penetration testing and application security compliance.",
+      description: "Your web agency for cybersecurity IT services: penetration testing and application security compliance.",
       url: "https://www.webworks-co.dev/en/cybersecurity",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Cybersecurity & Audit - Webworks & Consulting" }],
@@ -53,7 +53,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Cybersecurity & Audit | Webworks & Consulting",
-      description: "Elite penetration testing and application security compliance.",
+      description: "Elite web agency and cybersecurity IT services to secure your applications and systems.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

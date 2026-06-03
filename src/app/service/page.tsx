@@ -32,7 +32,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
   },
   en: {
     title: "Our Services | Webworks & Consulting",
-    description: "Discover our digital solutions: Web, Mobile, AI & Custom Software and Cyber Audit & Security.",
+    description: "Discover our IT services and web agency solutions: Web, Mobile, AI & Custom Software and Cyber Audit & Security.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/service",
       languages: {
@@ -42,7 +42,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Our Services | Webworks & Consulting",
-      description: "Tailor-made solutions to grow your digital business and secure your systems.",
+      description: "Web agency and IT services: custom solutions to grow your digital business and secure your systems.",
       url: "https://www.webworks-co.dev/en/service",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Our Services - Webworks & Consulting" }],
@@ -52,7 +52,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Our Services | Webworks & Consulting",
-      description: "Web, Mobile, AI & Custom Software and Cyber Audit & Security services.",
+      description: "Your premier web agency for custom web development, mobile apps, AI, and IT services.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

@@ -33,7 +33,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
   },
   en: {
     title: "Web Development | Webworks & Consulting",
-    description: "High-performance showcase, SaaS and e-commerce sites built with the latest tech like Next.js.",
+    description: "Your leading web agency offering premier IT services for high-performance showcase, SaaS, and e-commerce websites built with Next.js.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/web",
       languages: {
@@ -43,7 +43,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Web Development | Webworks & Consulting",
-      description: "Websites that convert and accelerate your business.",
+      description: "Custom websites and web applications designed by our web agency to accelerate your business growth.",
       url: "https://www.webworks-co.dev/en/web",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Web Development - Webworks & Consulting" }],
@@ -53,7 +53,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Web Development | Webworks & Consulting",
-      description: "High-performance showcase, SaaS and e-commerce sites with Next.js.",
+      description: "Top-tier web agency and IT services provider: high-performance websites, SaaS, and e-commerce.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

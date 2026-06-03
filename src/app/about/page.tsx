@@ -34,7 +34,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
   },
   en: {
     title: "About Us | Webworks & Consulting",
-    description: "Discover our story, vision and commitment to digital excellence over the last 5 years.",
+    description: "Discover our story as an elite web agency and IT services company, our vision, and our commitment to digital excellence.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/about",
       languages: {
@@ -44,7 +44,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "About Us | Webworks & Consulting",
-      description: "Expertise, innovation and digital excellence.",
+      description: "Our web agency and IT services firm combines Expertise, Innovation, and Digital Excellence.",
       url: "https://www.webworks-co.dev/en/about",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "About - Webworks & Consulting" }],
@@ -54,7 +54,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "About Us | Webworks & Consulting",
-      description: "Discover our story, vision and commitment to digital excellence.",
+      description: "Discover the story behind our elite web agency and IT services firm.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

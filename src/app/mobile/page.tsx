@@ -33,7 +33,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
   },
   en: {
     title: "Mobile Apps | Webworks & Consulting",
-    description: "iOS and Android app development, native or hybrid with React Native and Flutter.",
+    description: "Mobile development IT services offered by our web agency: iOS & Android apps, native or hybrid with React Native and Flutter.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/mobile",
       languages: {
@@ -43,7 +43,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Mobile Apps | Webworks & Consulting",
-      description: "The world in your users' pockets.",
+      description: "Your web agency for high-performance mobile app creation. Elite mobile IT services.",
       url: "https://www.webworks-co.dev/en/mobile",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Mobile Apps - Webworks & Consulting" }],
@@ -53,7 +53,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Mobile Apps | Webworks & Consulting",
-      description: "Native and hybrid iOS & Android apps with React Native.",
+      description: "Your web agency for mobile development IT services: iOS & Android apps with React Native.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

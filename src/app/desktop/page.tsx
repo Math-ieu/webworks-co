@@ -32,8 +32,8 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
   },
   en: {
-    title: "Artificial Intelligence & Custom Apps | Webworks & Consulting",
-    description: "Custom application development and advanced AI integration: autonomous agents, on-premise LLMs, and Big Data scaling.",
+    title: "AI & Custom Applications | Webworks & Consulting",
+    description: "Advanced IT services from our web agency: custom business application development, AI integration, on-premise LLMs, and Big Data scaling.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/desktop",
       languages: {
@@ -43,7 +43,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "AI & Custom Applications | Webworks & Consulting",
-      description: "High-performance custom computing and artificial intelligence for business.",
+      description: "Your specialized web agency for custom computing, AI integration, and enterprise IT services.",
       url: "https://www.webworks-co.dev/en/desktop",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "AI & Custom Applications - Webworks & Consulting" }],
@@ -53,7 +53,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "AI & Custom Applications | Webworks & Consulting",
-      description: "Custom application development and advanced AI integration.",
+      description: "Your web agency for elite IT services: advanced AI integration and custom business software.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },

@@ -40,16 +40,16 @@ const metadataByLocale: Record<Locale, LocalizedMeta> = {
   en: {
     title: "Webworks & Consulting | Engineering, AI & Cybersecurity Agency",
     description:
-      "Elite engineering agency specializing in secure-by-design digital transformation, Artificial Intelligence, and high-performance Web & Mobile development.",
+      "Webworks & Consulting is an elite web agency and IT services provider, specializing in secure digital transformation, AI integration, and custom software engineering.",
     openGraph: {
       title: "Webworks & Consulting | Engineering, AI & Cybersecurity Agency",
-      description: "We build cutting-edge secure-by-design Web, Mobile, and AI applications.",
+      description: "Your premier web agency and IT services provider for building secure, cutting-edge web, mobile, and AI applications.",
       locale: "en_US",
     },
     twitter: {
       card: "summary",
       title: "Webworks & Consulting | Engineering, AI & Cybersecurity Agency",
-      description: "Expertise in Software Engineering, AI, and Cybersecurity.",
+      description: "Elite web agency & IT services provider specializing in Software Engineering, AI & Cybersecurity.",
     },
   },
 };

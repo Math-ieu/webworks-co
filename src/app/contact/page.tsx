@@ -32,7 +32,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
   },
   en: {
     title: "Contact Us | Webworks & Consulting",
-    description: "Ready to launch your project? Contact our expert team for a free consultation.",
+    description: "Ready to launch your project? Contact our web agency and IT services company for a free consultation and quote.",
     alternates: {
       canonical: "https://www.webworks-co.dev/en/contact",
       languages: {
@@ -42,7 +42,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: "Contact Us | Webworks & Consulting",
-      description: "Let's talk about your next digital project.",
+      description: "Discuss your digital project with our elite web agency and IT services team.",
       url: "https://www.webworks-co.dev/en/contact",
       siteName: "Webworks & Consulting",
       images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Contact - Webworks & Consulting" }],
@@ -52,7 +52,7 @@ const metadataByLocale: Record<Locale, Metadata> = {
     twitter: {
       card: "summary_large_image",
       title: "Contact Us | Webworks & Consulting",
-      description: "Ready to launch your project? Contact our expert team for a free consultation.",
+      description: "Contact our elite web agency and IT services team for a free digital consultation.",
       images: ["/img/favicon_io/favicon-w-white.png"],
     },
   },
