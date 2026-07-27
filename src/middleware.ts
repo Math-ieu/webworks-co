@@ -1,20 +1,36 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { locales, defaultLocale, localeCookieName } from "./i18n/config";
 
-function getPreferredLocale(request: NextRequest): string {
-  const cookieLocale = request.cookies.get(localeCookieName)?.value;
-  if (cookieLocale && (cookieLocale === "fr" || cookieLocale === "en")) {
-    return cookieLocale;
-  }
-
-  const acceptLang = request.headers.get("accept-language") || "";
-  if (acceptLang.toLowerCase().includes("en")) {
-    return "en";
-  }
-
-  return defaultLocale;
-}
+const legacyRedirects: Record<string, string> = {
+  "/fr": "/",
+  "/en": "/",
+  "/about": "/a-propos",
+  "/fr/about": "/a-propos",
+  "/en/about": "/a-propos",
+  "/service": "/services",
+  "/fr/service": "/services",
+  "/en/service": "/services",
+  "/web": "/developpement-web",
+  "/fr/web": "/developpement-web",
+  "/en/web": "/developpement-web",
+  "/mobile": "/developpement-mobile",
+  "/fr/mobile": "/developpement-mobile",
+  "/en/mobile": "/developpement-mobile",
+  "/desktop": "/logiciel-sur-mesure",
+  "/fr/desktop": "/logiciel-sur-mesure",
+  "/en/desktop": "/logiciel-sur-mesure",
+  "/cybersecurity": "/cybersecurite",
+  "/fr/cybersecurity": "/cybersecurite",
+  "/en/cybersecurity": "/cybersecurite",
+  "/team": "/equipe",
+  "/fr/team": "/equipe",
+  "/en/team": "/equipe",
+  "/booking": "/reservation",
+  "/fr/booking": "/reservation",
+  "/en/booking": "/reservation",
+  "/fr/contact": "/contact",
+  "/en/contact": "/contact",
+};
 
 export function middleware(request: NextRequest) {
   const host = request.headers.get("host") || "";
@@ -25,46 +41,25 @@ export function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Check if pathname starts with a locale prefix (e.g. /fr or /en)
-  const pathnameHasLocale = locales.some(
-    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-  );
-
-  if (pathnameHasLocale) {
-    const segments = pathname.split("/");
-    const locale = segments[1];
-    const remainingPath = "/" + segments.slice(2).join("/");
-
-    // Set request headers so pages can read the current locale
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-locale", locale);
-
-    const response = NextResponse.rewrite(new URL(remainingPath, request.url), {
-      request: {
-        headers: requestHeaders,
-      },
-    });
-
-    // Save the preferred language in a cookie
-    response.cookies.set(localeCookieName, locale, {
-      path: "/",
-      maxAge: 31536000, // 1 year
-      sameSite: "lax",
-    });
-
-    return response;
+  // Direct legacy path matching
+  if (legacyRedirects[pathname]) {
+    const redirectUrl = new URL(legacyRedirects[pathname], request.url);
+    return NextResponse.redirect(redirectUrl, 301);
   }
 
-  // Redirect to URL with the prefix (e.g. /about -> /fr/about)
-  const locale = getPreferredLocale(request);
-  const redirectUrl = new URL(`/${locale}${pathname === "/" ? "" : pathname}`, request.url);
-  
-  return NextResponse.redirect(redirectUrl);
+  // Dynamic team profile legacy redirects (/fr/team/xyz or /en/team/xyz or /team/xyz)
+  const teamMatch = pathname.match(/^\/(?:fr\/|en\/)?team\/(.+)$/);
+  if (teamMatch) {
+    const slug = teamMatch[1];
+    const redirectUrl = new URL(`/equipe/${slug}`, request.url);
+    return NextResponse.redirect(redirectUrl, 301);
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next, public assets, sitemap/robots, etc.)
     "/((?!api|_next/static|_next/image|img|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)",
   ],
 };

@@ -3,66 +3,27 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getLocale } from "@/i18n/locale";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-const copy = {
-  fr: {
-    home: "Accueil",
-    team: "Équipe",
-    quickExpertise: "Expertise Rapide",
-    linkedin: "Voir profil LinkedIn",
-    education: "Parcours Académique",
-    certifications: "Certifications Professionnelles",
-    skillsTitle: "Compétences Professionnelles",
-    skillsSubtitle: "Mon Talent",
-    ctaTitlePrefix: "Prêt à collaborer avec",
-    ctaBody:
-      "Profitez de l'expertise de nos ingénieurs pour transformer vos idées en réalité sécurisée et performante.",
-    ctaButton: "Démarrer un projet",
-  },
-  en: {
-    home: "Home",
-    team: "Team",
-    quickExpertise: "Quick Expertise",
-    linkedin: "View LinkedIn profile",
-    education: "Education",
-    certifications: "Professional Certifications",
-    skillsTitle: "Professional Skills",
-    skillsSubtitle: "My Talent",
-    ctaTitlePrefix: "Ready to collaborate with",
-    ctaBody:
-      "Leverage our engineers' expertise to turn your ideas into secure, high-performance solutions.",
-    ctaButton: "Start a project",
-  },
-} as const;
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const locale = await getLocale();
-  const member = getTeamMembers(locale).find((m) => m.slug === slug);
+  const member = getTeamMembers().find((m) => m.slug === slug);
   if (!member) return {};
   return {
-    title: locale === "fr" ? `${member.name} | Notre Équipe` : `${member.name} | Our Team`,
+    title: `${member.name} | Notre Équipe`,
     description: member.bio,
     alternates: {
-      canonical: `https://www.webworks-co.dev/${locale}/team/${slug}`,
-      languages: {
-        fr: `https://www.webworks-co.dev/fr/team/${slug}`,
-        en: `https://www.webworks-co.dev/en/team/${slug}`,
-      },
+      canonical: `https://www.webworks-co.dev/equipe/${slug}`,
     },
   };
 }
 
 export default async function TeamMemberPage({ params }: Props) {
   const { slug } = await params;
-  const locale = await getLocale();
-  const t = copy[locale];
-  const member = getTeamMembers(locale).find((m) => m.slug === slug);
+  const member = getTeamMembers().find((m) => m.slug === slug);
 
   if (!member) {
     notFound();
@@ -73,9 +34,9 @@ export default async function TeamMemberPage({ params }: Props) {
       <div className="container mx-auto px-4 md:px-6">
         {/* Breadcrumb */}
         <nav className="flex items-center space-x-2 text-xs md:text-sm font-bold uppercase tracking-widest text-foreground/40 mb-8 md:mb-12">
-          <Link href={`/${locale}`} className="hover:text-primary transition-colors">{t.home}</Link>
+          <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
           <span>/</span>
-          <Link href={`/${locale}/team`} className="hover:text-primary transition-colors">{t.team}</Link>
+          <Link href="/equipe" className="hover:text-primary transition-colors">Équipe</Link>
           <span>/</span>
           <span className="text-primary">{member.name}</span>
         </nav>
@@ -101,7 +62,7 @@ export default async function TeamMemberPage({ params }: Props) {
 
             <div className="space-y-6">
               <div className="bg-gray-50 p-8 rounded-[2.5rem] border border-gray-100">
-                <h4 className="text-xs font-black uppercase tracking-widest text-foreground/40 mb-6">{t.quickExpertise}</h4>
+                <h4 className="text-xs font-black uppercase tracking-widest text-foreground/40 mb-6">Expertise Rapide</h4>
                 <div className="flex flex-wrap gap-3">
                   {member.skills.map((skill) => (
                     <span key={skill} className="bg-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm border border-gray-100">
@@ -118,7 +79,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 className="flex items-center justify-center space-x-3 bg-[#0077b5] text-white w-full py-5 rounded-[2rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-[#0077b5]/20"
               >
                 <i className="fab fa-linkedin-in text-xl"></i>
-                <span>{t.linkedin}</span>
+                <span>Voir profil LinkedIn</span>
               </a>
             </div>
           </div>
@@ -144,7 +105,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 <span className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
                   <i className="fa fa-graduation-cap text-primary text-sm"></i>
                 </span>
-                {t.education}
+                Parcours Académique
               </h3>
               <div className="space-y-12">
                 {member.education.map((edu, i) => (
@@ -179,7 +140,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 <span className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
                   <i className="fa fa-certificate text-primary text-sm"></i>
                 </span>
-                {t.certifications}
+                Certifications Professionnelles
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {member.certifications.map((cert, i) => (
@@ -201,8 +162,8 @@ export default async function TeamMemberPage({ params }: Props) {
         {/* Professional Skills Section */}
         <section className="py-20 border-t border-gray-100">
           <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-5xl font-black mb-2 uppercase tracking-tight">{t.skillsTitle}</h2>
-            <p className="text-primary font-medium italic text-lg opacity-80">{t.skillsSubtitle}</p>
+            <h2 className="text-3xl md:text-5xl font-black mb-2 uppercase tracking-tight">Compétences Professionnelles</h2>
+            <p className="text-primary font-medium italic text-lg opacity-80">Mon Talent</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
             {member.professionalSkills.map((skill, idx) => (
@@ -232,13 +193,13 @@ export default async function TeamMemberPage({ params }: Props) {
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full -mr-48 -mt-48 blur-[100px]"></div>
           <div className="relative z-10 max-w-3xl mx-auto">
             <h3 className="text-3xl md:text-6xl font-black mb-6 uppercase tracking-tighter leading-tight">
-              {t.ctaTitlePrefix} <span className="text-primary">{member.name.split(' ')[0]}</span> ?
+              Prêt à collaborer avec <span className="text-primary">{member.name.split(' ')[0]}</span> ?
             </h3>
             <p className="text-white/60 mb-10 text-lg md:text-xl font-bold leading-relaxed">
-              {t.ctaBody}
+              Profitez de l'expertise de nos ingénieurs pour transformer vos idées en réalité sécurisée et performante.
             </p>
-            <Link href={`/${locale}/booking`} className="inline-block bg-primary text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
-              {t.ctaButton}
+            <Link href="/reservation" className="inline-block bg-primary text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
+              Démarrer un projet
             </Link>
           </div>
         </div>
