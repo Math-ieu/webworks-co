@@ -94,7 +94,7 @@ export default function Footer() {
                 <div className="w-10 h-10 bg-background/5 rounded-xl flex items-center justify-center text-primary flex-shrink-0">
                   <i className="fa fa-envelope"></i>
                 </div>
-                <span className="text-background/70 font-medium">contact@webworks-co.dev</span>
+                <span dangerouslySetInnerHTML={{ __html: '<!--email_off--><a href="mailto:contact@webworks-co.dev" class="text-background/70 font-medium hover:text-primary transition-colors">contact@webworks-co.dev</a><!--email_on-->' }} />
               </li>
             </ul>
           </div>

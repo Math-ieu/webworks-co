@@ -75,7 +75,14 @@ export default function ContactClient() {
                       </div>
                       <div>
                         <div className="text-[10px] font-black uppercase tracking-widest text-foreground/40 mb-1">{item.label}</div>
-                        <div className="text-base md:text-lg font-black">{item.value}</div>
+                        {item.icon === "envelope" ? (
+                          <div
+                            className="text-base md:text-lg font-black"
+                            dangerouslySetInnerHTML={{ __html: `<!--email_off--><a href="mailto:${item.value}" class="hover:text-primary transition-colors">${item.value}</a><!--email_on-->` }}
+                          />
+                        ) : (
+                          <div className="text-base md:text-lg font-black">{item.value}</div>
+                        )}
                       </div>
                     </div>
                   ))}

@@ -5,7 +5,7 @@ export default function Topbar() {
         <div className="flex items-center space-x-6">
           <span className="flex items-center">
             <i className="fa fa-envelope text-primary mr-2"></i>
-            contact@webworks-co.dev
+            <span dangerouslySetInnerHTML={{ __html: '<!--email_off--><a href="mailto:contact@webworks-co.dev" class="hover:text-primary transition-colors">contact@webworks-co.dev</a><!--email_on-->' }} />
           </span>
           <span className="flex items-center">
             <i className="fa fa-phone text-primary mr-2"></i>
