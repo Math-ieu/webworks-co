@@ -88,9 +88,10 @@ export default function Team() {
                 </div>
                 <Link 
                   href={`/equipe/${member.slug}`}
+                  aria-label={`Voir le profil complet de ${member.name}`}
                   className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                 >
-                  Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                  Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]" aria-hidden="true"></i>
                 </Link>
               </div>
             </div>

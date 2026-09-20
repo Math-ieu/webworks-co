@@ -88,8 +88,12 @@ export default function Home() {
                 </div>
                 <div className="p-8 flex items-center justify-between">
                   <h3 className="text-xl font-black uppercase tracking-tight">{item.title}</h3>
-                  <Link href={item.href} className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all">
-                    <i className="fa fa-arrow-right"></i>
+                  <Link 
+                    href={item.href} 
+                    aria-label={`En savoir plus sur notre service de ${item.title}`}
+                    className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all"
+                  >
+                    <i className="fa fa-arrow-right" aria-hidden="true"></i>
                   </Link>
                 </div>
               </div>
@@ -212,8 +216,12 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl md:text-2xl font-black mb-4 uppercase tracking-tighter">{service.title}</h3>
                 <p className="text-sm md:text-base text-foreground/80 mb-6 md:mb-8 leading-relaxed">{service.desc}</p>
-                <Link href={service.href} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
-                  En savoir plus <i className="fa fa-arrow-right ml-2"></i>
+                <Link 
+                  href={service.href} 
+                  aria-label={`En savoir plus sur le service ${service.title}`}
+                  className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform"
+                >
+                  En savoir plus <i className="fa fa-arrow-right ml-2" aria-hidden="true"></i>
                 </Link>
               </div>
             ))}
@@ -290,9 +298,10 @@ export default function Home() {
                   </div>
                   <Link 
                     href={`/equipe/${member.slug}`}
+                    aria-label={`Voir le profil complet de ${member.name}`}
                     className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
                   >
-                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]"></i>
+                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]" aria-hidden="true"></i>
                   </Link>
                 </div>
               </div>

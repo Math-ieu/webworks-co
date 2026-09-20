@@ -74,8 +74,12 @@ export default function Service() {
                 </div>
                 <h3 className="text-2xl md:text-3xl font-black mb-4 uppercase tracking-tighter">{service.title}</h3>
                 <p className="text-base md:text-lg text-foreground/80 mb-8 md:mb-10 leading-relaxed">{service.desc}</p>
-                <Link href={service.href} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform">
-                  En savoir plus <i className="fa fa-arrow-right ml-2"></i>
+                <Link 
+                  href={service.href} 
+                  aria-label={`En savoir plus sur le service ${service.title}`}
+                  className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs inline-flex items-center group-hover:translate-x-2 transition-transform"
+                >
+                  En savoir plus <i className="fa fa-arrow-right ml-2" aria-hidden="true"></i>
                 </Link>
               </div>
             ))}
