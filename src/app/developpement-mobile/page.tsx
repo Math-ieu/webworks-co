@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Applications Mobiles | Webworks & Consulting",
-  description: "Service informatique de développement mobile proposé par notre agence web : applications iOS et Android, natives ou hybrides avec React Native et Flutter.",
+  description:
+    "Création d'applications mobiles iOS & Android (React Native, Flutter) au Maroc et à l'international. Solutions mobiles performantes, fluides et sécurisées.",
   alternates: {
     canonical: "https://www.webworks-co.dev/developpement-mobile",
   },
   openGraph: {
     title: "Applications Mobiles | Webworks & Consulting",
-    description: "Votre agence web pour la création d'applications mobiles performantes. Un service informatique mobile d'élite.",
+    description:
+      "Votre agence web pour la création d'applications mobiles performantes. Un service informatique mobile d'élite au Maroc et à l'international.",
     url: "https://www.webworks-co.dev/developpement-mobile",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Applications Mobiles - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "Applications Mobiles - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Applications Mobiles | Webworks & Consulting",
-    description: "Votre agence web pour votre service informatique mobile : applications iOS & Android avec React Native.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description:
+      "Votre agence web pour votre service informatique mobile : applications iOS & Android avec React Native au Maroc et ailleurs.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
@@ -41,8 +52,23 @@ const plansList = [
 ];
 
 export default function MobileService() {
+  const serviceSchema = getServiceSchema({
+    name: "Développement d'Applications Mobiles iOS & Android",
+    description:
+      "Création d'applications mobiles iOS et Android natives ou hybrides (React Native, Flutter) au Maroc et à l'international.",
+    url: "https://www.webworks-co.dev/developpement-mobile",
+  });
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Services", url: "https://www.webworks-co.dev/services" },
+    { name: "Applications Mobiles", url: "https://www.webworks-co.dev/developpement-mobile" },
+  ]);
+
   return (
     <div className="pt-40">
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {/* Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">

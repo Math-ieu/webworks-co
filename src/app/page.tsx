@@ -50,13 +50,13 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-4xl mx-auto">
             <h5 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 animate-in fade-in slide-in-from-bottom duration-700 text-xs md:text-sm">
-              Expertise Digitale & Cybersécurité
+              Expertise Digitale, IA & Cybersécurité • Maroc & International
             </h5>
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-8 md:mb-10 leading-[1.1] tracking-tighter animate-in fade-in slide-in-from-bottom duration-1000 delay-200">
               CONCEVEZ L'AVENIR <br /> <span className="gradient-text">SÉCURISÉ.</span>
             </h1>
             <p className="text-lg md:text-xl text-white/70 mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom duration-1000 delay-500">
-              Webworks & Co propulse votre vision avec des solutions de pointe, l'intégration d'IA de dernière génération et un niveau de sécurité d'élite.
+              Webworks & Co propulse votre vision avec des solutions logicielles d'élite, l'intégration d'IA de dernière génération et un niveau de cybersécurité éprouvé, à Casablanca et dans le monde entier.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700 w-full sm:w-auto">
               <Link href="/reservation" className="w-full sm:w-auto bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40 text-center text-xs md:text-base">
@@ -112,7 +112,7 @@ export default function Home() {
                 key={idx} 
                 href={cert.credly} 
                 target="_blank" 
-                rel="noopener noreferrer" 
+                rel="nofollow noopener noreferrer" 
                 className="group bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 flex flex-col items-center text-center hover:-translate-y-4"
               >
                 <div className="w-32 h-32 md:w-40 md:h-40 relative mb-6 md:mb-8 group-hover:scale-105 transition-transform duration-500">
@@ -278,17 +278,15 @@ export default function Home() {
                 <p className="text-primary font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6">{member.role}</p>
                 <div className="flex flex-col items-center space-y-6">
                   <div className="flex justify-center space-x-3 md:space-x-4">
-                    {["linkedin-in", "instagram"].map((s) => (
-                      <a 
-                        key={s} 
-                        href={s === "linkedin-in" ? member.linkedin : "#"} 
-                        target={s === "linkedin-in" ? "_blank" : undefined}
-                        rel={s === "linkedin-in" ? "noopener noreferrer" : undefined}
-                        className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
-                      >
-                        <i className={`fab fa-${s} text-sm md:text-base`}></i>
-                      </a>
-                    ))}
+                    <a 
+                      href={member.linkedin} 
+                      target="_blank" 
+                      rel="nofollow noopener noreferrer"
+                      aria-label={`Profil LinkedIn de ${member.name}`}
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                    >
+                      <i className="fab fa-linkedin-in text-sm md:text-base" aria-hidden="true"></i>
+                    </a>
                   </div>
                   <Link 
                     href={`/equipe/${member.slug}`}

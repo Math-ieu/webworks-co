@@ -3,19 +3,50 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd, { getOrganizationSchema, getWebSiteSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
   description:
-    "Webworks & Consulting est une agence web et de service informatique d'élite, spécialisée dans la transformation digitale sécurisée, l'intelligence artificielle et le développement sur mesure.",
+    "Webworks & Consulting : agence web & IT à Casablanca (Maroc) et à l'international. Développement web, mobile, IA sur mesure et cybersécurité de pointe.",
+  keywords: [
+    "agence web maroc",
+    "agence web casablanca",
+    "développement web maroc",
+    "création site web maroc",
+    "intelligence artificielle maroc",
+    "cybersécurité maroc",
+    "pentesting maroc",
+    "application mobile casablanca",
+    "next.js maroc",
+    "audit sécurité informatique",
+    "web development morocco",
+  ],
   metadataBase: new URL("https://www.webworks-co.dev"),
   alternates: {
     canonical: "https://www.webworks-co.dev/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  other: {
+    "geo.region": "MA",
+    "geo.placename": "Casablanca",
+    "geo.position": "33.589882;-7.632976",
+    ICBM: "33.589882, -7.632976",
+  },
   openGraph: {
     title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
     description:
-      "Votre agence web et entreprise de service informatique de référence pour concevoir vos applications Web, Mobiles et IA sécurisées.",
+      "Votre agence web et entreprise de service informatique de référence à Casablanca et à l'international pour concevoir vos applications Web, Mobiles et IA sécurisées.",
     url: "https://www.webworks-co.dev/",
     siteName: "Webworks & Consulting",
     images: [
@@ -35,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Webworks & Consulting | Agence d'Ingénierie, IA & Cybersécurité",
     description:
-      "Agence web & de service informatique de pointe spécialisée en Ingénierie Logicielle, IA & Cybersécurité.",
+      "Agence web & de service informatique de pointe spécialisée en Ingénierie Logicielle, IA & Cybersécurité au Maroc et à l'international.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
   icons: {
@@ -67,6 +98,8 @@ export default function RootLayout({
         <meta property="og:image:width" content="1024" />
         <meta property="og:image:height" content="1024" />
         <meta property="og:image:alt" content="Webworks & Consulting" />
+        <JsonLd data={getOrganizationSchema()} />
+        <JsonLd data={getWebSiteSchema()} />
       </head>
       <body className="antialiased selection:bg-primary/30" suppressHydrationWarning>
         <Navbar />

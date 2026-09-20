@@ -42,7 +42,7 @@ const teamMembersFr: TeamMember[] = [
     fullRole: "Expert Full-Stack & Spécialiste Cyberdéfense",
     img: "/img/Jacob.jpg",
     linkedin: "https://www.linkedin.com/in/sewah-akouete-jacob-wilson/",
-    bio: "Ingénieur passionné par le développement de solutions robustes et sécurisées, Jacob allie expertise technique et vision stratégique pour propulser vos projets numériques.",
+    bio: "Ingénieur Full-Stack & Cyberdéfense certifié (Meta, Google, Cisco). Conception de solutions logicielles et sécurisation d'architectures web et cloud.",
     education: [
       {
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
@@ -98,7 +98,7 @@ const teamMembersFr: TeamMember[] = [
     fullRole: "Ingénieur Full-Stack & Analyste Big Data",
     img: "/img/Jo.jpg",
     linkedin: "https://www.linkedin.com/in/j-komivi-agbeviade/",
-    bio: "Spécialiste de l'architecture logicielle et de l'analyse de données, Komivi transforme des données complexes en solutions applicatives performantes et intuitives.",
+    bio: "Ingénieur Full-Stack & Big Data certifié (IBM, Meta). Spécialiste de l'architecture logicielle, du machine learning et des applications réactives.",
     education: [
       {
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
@@ -154,7 +154,7 @@ const teamMembersFr: TeamMember[] = [
     fullRole: "Ingénieur Full-Stack & Expert en Sécurité",
     img: "/img/Mathieu.jpg",
     linkedin: "https://www.linkedin.com/in/mathieu-akakpo-djakpata",
-    bio: "Avec une double expertise en développement d'IA et en cybersécurité, Mathieu conçoit des écosystèmes digitaux innovants où la performance ne sacrifie jamais la sécurité.",
+    bio: "Ingénieur Full-Stack & expert sécurité certifié (Meta, IBM, Cisco). Conception d'écosystèmes digitaux innovants, d'IA et d'infrastructures résilientes.",
     education: [
       {
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",

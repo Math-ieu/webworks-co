@@ -17,9 +17,33 @@ export default function Topbar() {
           </span>
         </div>
         <div className="flex items-center space-x-4">
-          <a href="#" className="hover:text-primary transition-colors"><i className="fab fa-facebook-f"></i></a>
-          <a href="#" className="hover:text-primary transition-colors"><i className="fab fa-linkedin-in"></i></a>
-          <a href="#" className="hover:text-primary transition-colors"><i className="fab fa-instagram"></i></a>
+          <a
+            href="https://www.linkedin.com/company/webworks-consulting"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label="LinkedIn de Webworks & Consulting"
+            className="hover:text-primary transition-colors"
+          >
+            <i className="fab fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/webworks.co"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label="Instagram de Webworks & Consulting"
+            className="hover:text-primary transition-colors"
+          >
+            <i className="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/webworks.co"
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            aria-label="Facebook de Webworks & Consulting"
+            className="hover:text-primary transition-colors"
+          >
+            <i className="fab fa-facebook-f" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </div>

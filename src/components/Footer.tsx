@@ -32,13 +32,21 @@ export default function Footer() {
               Expertise de 5 ans dans la transformation digitale. Nous concevons des solutions sur mesure qui propulsent votre croissance.
             </p>
             <div className="flex space-x-4 md:space-x-5">
-              {["instagram", "facebook", "youtube", "linkedin"].map((social) => (
+              {[
+                { name: "linkedin", href: "https://www.linkedin.com/company/webworks-consulting", label: "Page LinkedIn de Webworks & Consulting" },
+                { name: "instagram", href: "https://www.instagram.com/webworks.co", label: "Page Instagram de Webworks & Consulting" },
+                { name: "facebook", href: "https://www.facebook.com/webworks.co", label: "Page Facebook de Webworks & Consulting" },
+                { name: "youtube", href: "https://www.youtube.com/@webworks-co", label: "Chaîne YouTube de Webworks & Consulting" },
+              ].map((social) => (
                 <a
-                  key={social}
-                  href="#"
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  aria-label={social.label}
                   className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl border border-background/10 flex items-center justify-center hover:bg-primary hover:border-primary transition-all group bg-background/5"
                 >
-                  <i className={`fab fa-${social} text-background group-hover:scale-110 transition-transform text-sm md:text-base`}></i>
+                  <i className={`fab fa-${social.name} text-background group-hover:scale-110 transition-transform text-sm md:text-base`} aria-hidden="true"></i>
                 </a>
               ))}
             </div>

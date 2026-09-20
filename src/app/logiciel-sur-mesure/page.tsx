@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Intelligence Artificielle & Applications Métiers | Webworks & Consulting",
-  description: "Service informatique de pointe proposé par notre agence web : développement d'applications métiers sur mesure, intégration d'IA, LLMs on-premise et Big Data.",
+  description:
+    "Développement de logiciels métiers et intégration d'IA générative (LLM, RAG, agents autonomes) au Maroc et dans le monde par Webworks & Consulting.",
   alternates: {
     canonical: "https://www.webworks-co.dev/logiciel-sur-mesure",
   },
   openGraph: {
     title: "IA & Applications Métiers | Webworks & Consulting",
-    description: "Votre agence web spécialisée en service informatique, IA de pointe et solutions logicielles sur mesure pour votre entreprise.",
+    description:
+      "Votre agence web spécialisée en service informatique, IA de pointe et solutions logicielles sur mesure au Maroc et dans le monde.",
     url: "https://www.webworks-co.dev/logiciel-sur-mesure",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "IA & Applications Métiers - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "IA & Applications Métiers - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "IA & Applications Métiers | Webworks & Consulting",
-    description: "Votre agence web pour un service informatique d'exception : intégration d'IA et logiciels métiers.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description:
+      "Votre agence web pour un service informatique d'exception : intégration d'IA et logiciels métiers au Maroc et ailleurs.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
@@ -40,8 +51,23 @@ const plansList = [
 ];
 
 export default function DesktopService() {
+  const serviceSchema = getServiceSchema({
+    name: "Intelligence Artificielle & Logiciels Métiers",
+    description:
+      "Développement de logiciels métiers sur mesure, intégration d'IA générative, LLMs on-premise, RAG et Big Data au Maroc et à l'international.",
+    url: "https://www.webworks-co.dev/logiciel-sur-mesure",
+  });
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Services", url: "https://www.webworks-co.dev/services" },
+    { name: "IA & Logiciels Métiers", url: "https://www.webworks-co.dev/logiciel-sur-mesure" },
+  ]);
+
   return (
     <div className="pt-40">
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {/* Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">

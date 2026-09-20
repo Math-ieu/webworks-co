@@ -2,27 +2,38 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getTeamMembers } from "@/data/team";
+import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "À Propos | Webworks & Consulting",
-  description: "En tant qu'agence web et entreprise de service informatique de premier plan, découvrez notre histoire, notre vision d'excellence et notre rigueur.",
+  description:
+    "Découvrez Webworks & Consulting : agence d'ingénierie logicielle, IA et cybersécurité basée à Casablanca (Maroc), accompagnant des clients du monde entier.",
   alternates: {
     canonical: "https://www.webworks-co.dev/a-propos",
   },
   openGraph: {
     title: "À Propos | Webworks & Consulting",
-    description: "Notre agence web et de service informatique d'élite conjugue Expertise, Innovation et Excellence digitale.",
+    description:
+      "Notre agence d'élite à Casablanca et à l'international conjugue Ingénierie Logicielle, IA de pointe et Cybersécurité.",
     url: "https://www.webworks-co.dev/a-propos",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "À Propos - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "À Propos - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "À Propos | Webworks & Consulting",
-    description: "Découvrez l'histoire de notre agence web et entreprise de service informatique d'élite.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description:
+      "Découvrez l'histoire de notre agence web et entreprise de service informatique d'élite au Maroc et dans le monde.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
@@ -37,9 +48,14 @@ const highlightsList = ["Travail Professionnel", "Délais Respectés", "Support 
 
 export default function About() {
   const teamMembers = getTeamMembers();
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "À Propos", url: "https://www.webworks-co.dev/a-propos" },
+  ]);
 
   return (
     <div className="pt-40">
+      <JsonLd data={breadcrumbSchema} />
       {/* 1. Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
@@ -129,17 +145,15 @@ export default function About() {
                 <p className="text-primary font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6">{member.role}</p>
                 <div className="flex flex-col items-center space-y-6">
                   <div className="flex justify-center space-x-3 md:space-x-4">
-                    {["linkedin-in", "instagram"].map((s) => (
-                      <a 
-                        key={s} 
-                        href={s === "linkedin-in" ? member.linkedin : "#"} 
-                        target={s === "linkedin-in" ? "_blank" : undefined}
-                        rel={s === "linkedin-in" ? "noopener noreferrer" : undefined}
-                        className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
-                      >
-                        <i className={`fab fa-${s} text-sm md:text-base`}></i>
-                      </a>
-                    ))}
+                    <a 
+                      href={member.linkedin} 
+                      target="_blank" 
+                      rel="nofollow noopener noreferrer"
+                      aria-label={`Profil LinkedIn de ${member.name}`}
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                    >
+                      <i className="fab fa-linkedin-in text-sm md:text-base" aria-hidden="true"></i>
+                    </a>
                   </div>
                   <Link 
                     href={`/equipe/${member.slug}`}

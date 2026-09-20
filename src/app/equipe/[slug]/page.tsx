@@ -3,9 +3,16 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return getTeamMembers().map((member) => ({
+    slug: member.slug,
+  }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -18,6 +25,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://www.webworks-co.dev/equipe/${slug}`,
     },
+    openGraph: {
+      title: `${member.name} | Webworks & Consulting`,
+      description: member.bio,
+      url: `https://www.webworks-co.dev/equipe/${slug}`,
+      images: [
+        {
+          url: `https://www.webworks-co.dev${member.img}`,
+          alt: member.name,
+        },
+      ],
+      type: "profile",
+    },
+    twitter: {
+      card: "summary",
+      title: `${member.name} | Webworks & Consulting`,
+      description: member.bio,
+      images: [`https://www.webworks-co.dev${member.img}`],
+    },
   };
 }
 
@@ -29,8 +54,38 @@ export default async function TeamMemberPage({ params }: Props) {
     notFound();
   }
 
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: member.name,
+    jobTitle: member.fullRole,
+    description: member.bio,
+    image: `https://www.webworks-co.dev${member.img}`,
+    url: `https://www.webworks-co.dev/equipe/${member.slug}`,
+    sameAs: [member.linkedin],
+    worksFor: {
+      "@type": "Organization",
+      name: "Webworks & Consulting",
+      url: "https://www.webworks-co.dev",
+    },
+    alumniOf: member.education.map((edu) => ({
+      "@type": "EducationalOrganization",
+      name: edu.institution,
+      location: edu.location,
+    })),
+    knowsAbout: member.skills,
+  };
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Équipe", url: "https://www.webworks-co.dev/equipe" },
+    { name: member.name, url: `https://www.webworks-co.dev/equipe/${member.slug}` },
+  ]);
+
   return (
     <div className="pt-32 md:pt-40 pb-16 md:pb-32 bg-white">
+      <JsonLd data={personSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <div className="container mx-auto px-4 md:px-6">
         {/* Breadcrumb */}
         <nav className="flex items-center space-x-2 text-xs md:text-sm font-bold uppercase tracking-widest text-foreground/40 mb-8 md:mb-12">
@@ -75,10 +130,11 @@ export default async function TeamMemberPage({ params }: Props) {
               <a
                 href={member.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
+                aria-label={`Profil LinkedIn de ${member.name}`}
                 className="flex items-center justify-center space-x-3 bg-[#0077b5] text-white w-full py-5 rounded-[2rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-[#0077b5]/20"
               >
-                <i className="fab fa-linkedin-in text-xl"></i>
+                <i className="fab fa-linkedin-in text-xl" aria-hidden="true"></i>
                 <span>Voir profil LinkedIn</span>
               </a>
             </div>

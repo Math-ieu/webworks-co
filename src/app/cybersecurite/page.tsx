@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Audit & Cybersécurité Professionnelle | Webworks & Consulting",
-  description: "Service informatique de cybersécurité proposé par notre agence web : tests d'intrusion (Pentesting), audits OWASP Top 10 et architecture sécurisée.",
+  description:
+    "Cabinet d'audit cybersécurité et pentesting au Maroc et à l'international : audits OWASP, tests d'intrusion et sécurisation d'infrastructures cloud.",
   alternates: {
     canonical: "https://www.webworks-co.dev/cybersecurite",
   },
   openGraph: {
     title: "Audit & Cybersécurité | Webworks & Consulting",
-    description: "Votre agence web spécialisée en service informatique de cybersécurité : tests d'intrusion et conformité applicative.",
+    description:
+      "Votre agence web spécialisée en service informatique de cybersécurité : tests d'intrusion et conformité applicative au Maroc et à l'international.",
     url: "https://www.webworks-co.dev/cybersecurite",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Audit & Cybersécurité - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "Audit & Cybersécurité - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Audit & Cybersécurité | Webworks & Consulting",
-    description: "Votre agence web et de service informatique pour sécuriser vos applications et systèmes.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description:
+      "Votre agence web et de service informatique pour sécuriser vos applications et systèmes au Maroc et ailleurs.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
@@ -41,8 +52,23 @@ const plansList = [
 ];
 
 export default function CybersecurityService() {
+  const serviceSchema = getServiceSchema({
+    name: "Audit & Cybersécurité Professionnelle",
+    description:
+      "Tests d'intrusion (Pentesting), audits de sécurité OWASP Top 10 et sécurisation d'infrastructures cloud au Maroc et à l'international.",
+    url: "https://www.webworks-co.dev/cybersecurite",
+  });
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Services", url: "https://www.webworks-co.dev/services" },
+    { name: "Cybersécurité", url: "https://www.webworks-co.dev/cybersecurite" },
+  ]);
+
   return (
     <div className="pt-40">
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {/* Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">

@@ -2,35 +2,50 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getTeamMembers } from "@/data/team";
+import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Notre Équipe | Webworks & Consulting",
-  description: "Rencontrez nos experts passionés : développeurs full-stack dédiés à la réussite de vos projets numériques.",
+  description:
+    "Rencontrez l'équipe Webworks : ingénieurs diplômés d'État certifiés en IA, Big Data et cyberdéfense (INSA, HESTIM) à votre service au Maroc et ailleurs.",
   alternates: {
     canonical: "https://www.webworks-co.dev/equipe",
   },
   openGraph: {
     title: "Notre Équipe | Webworks & Consulting",
-    description: "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation.",
+    description:
+      "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation au Maroc et dans le monde.",
     url: "https://www.webworks-co.dev/equipe",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Notre Équipe - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "Notre Équipe - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Notre Équipe | Webworks & Consulting",
-    description: "Rencontrez nos experts passionés en développement et cybersécurité.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description: "Rencontrez nos ingénieurs experts en développement, IA et cybersécurité.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
 export default function Team() {
   const teamMembers = getTeamMembers();
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Équipe", url: "https://www.webworks-co.dev/equipe" },
+  ]);
 
   return (
     <div className="pt-32 md:pt-40 pb-16 md:pb-32">
+      <JsonLd data={breadcrumbSchema} />
       <section className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
           <h1 className="text-4xl md:text-6xl font-black mb-4 md:mb-6 uppercase tracking-tighter">L'équipe <br className="md:hidden" /> <span className="gradient-text">Webworks.</span></h1>
@@ -61,17 +76,15 @@ export default function Team() {
               
               <div className="flex flex-col items-center space-y-6">
                 <div className="flex justify-center space-x-4">
-                  {["linkedin-in", "instagram"].map((s) => (
-                    <a 
-                      key={s} 
-                      href={s === "linkedin-in" ? member.linkedin : "#"} 
-                      target={s === "linkedin-in" ? "_blank" : undefined}
-                      rel={s === "linkedin-in" ? "noopener noreferrer" : undefined}
-                      className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
-                    >
-                      <i className={`fab fa-${s}`}></i>
-                    </a>
-                  ))}
+                  <a 
+                    href={member.linkedin} 
+                    target="_blank" 
+                    rel="nofollow noopener noreferrer"
+                    aria-label={`Profil LinkedIn de ${member.name}`}
+                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                  >
+                    <i className="fab fa-linkedin-in text-sm" aria-hidden="true"></i>
+                  </a>
                 </div>
                 <Link 
                   href={`/equipe/${member.slug}`}

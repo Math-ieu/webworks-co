@@ -1,26 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Nos Services | Webworks & Consulting",
-  description: "Découvrez nos prestations de service informatique et agence web : développement web & mobile, IA générative, logiciels métiers et cybersécurité.",
+  description:
+    "Découvrez nos prestations de service informatique et agence web : développement web & mobile, IA générative, logiciels métiers et cybersécurité.",
   alternates: {
     canonical: "https://www.webworks-co.dev/services",
   },
   openGraph: {
     title: "Nos Services | Webworks & Consulting",
-    description: "Agence web et service informatique d'élite : découvrez nos solutions sur mesure pour votre croissance digitale et votre sécurité.",
+    description:
+      "Agence web et service informatique d'élite : découvrez nos solutions sur mesure pour votre croissance digitale et votre sécurité.",
     url: "https://www.webworks-co.dev/services",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Nos Services - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "Nos Services - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Nos Services | Webworks & Consulting",
-    description: "Votre agence web et de service informatique d'élite : développement web, mobile, IA et cybersécurité.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description:
+      "Votre agence web et de service informatique d'élite : développement web, mobile, IA et cybersécurité.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
@@ -32,8 +43,14 @@ const servicesList = [
 ];
 
 export default function Service() {
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Services", url: "https://www.webworks-co.dev/services" },
+  ]);
+
   return (
     <div className="pt-40">
+      <JsonLd data={breadcrumbSchema} />
       {/* 1. Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">

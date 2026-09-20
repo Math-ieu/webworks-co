@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Développement Web | Webworks & Consulting",
-  description: "Votre agence web de référence spécialisée en service informatique de pointe pour la création de sites vitrines, e-commerce et applications SaaS performantes avec Next.js.",
+  description:
+    "Création de sites vitrines, e-commerce et applications SaaS sur mesure avec Next.js. Agence web experte à Casablanca (Maroc) et à l'international.",
   alternates: {
     canonical: "https://www.webworks-co.dev/developpement-web",
   },
   openGraph: {
     title: "Développement Web | Webworks & Consulting",
-    description: "Des applications et sites web conçus sur mesure par notre agence web pour propulser votre activité.",
+    description:
+      "Des applications et sites web conçus sur mesure par notre agence web pour propulser votre activité au Maroc et dans le monde.",
     url: "https://www.webworks-co.dev/developpement-web",
     siteName: "Webworks & Consulting",
-    images: [{ url: "/img/favicon_io/favicon-w-white.png", width: 1024, height: 1024, alt: "Développement Web - Webworks & Consulting" }],
+    images: [
+      {
+        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
+        width: 1024,
+        height: 1024,
+        alt: "Développement Web - Webworks & Consulting",
+      },
+    ],
     locale: "fr_FR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Développement Web | Webworks & Consulting",
-    description: "Votre agence web de premier plan pour votre service informatique : développement web et SaaS.",
-    images: ["/img/favicon_io/favicon-w-white.png"],
+    description:
+      "Votre agence web de premier plan pour votre service informatique : développement web et SaaS au Maroc et à l'international.",
+    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
@@ -41,8 +52,23 @@ const plansList = [
 ];
 
 export default function WebService() {
+  const serviceSchema = getServiceSchema({
+    name: "Développement Web & Applications SaaS",
+    description:
+      "Création de sites vitrines, e-commerce et applications SaaS sur mesure avec Next.js et React au Maroc et à l'international.",
+    url: "https://www.webworks-co.dev/developpement-web",
+  });
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Accueil", url: "https://www.webworks-co.dev" },
+    { name: "Services", url: "https://www.webworks-co.dev/services" },
+    { name: "Développement Web", url: "https://www.webworks-co.dev/developpement-web" },
+  ]);
+
   return (
     <div className="pt-40">
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
       {/* Page Header */}
       <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
         <div className="container mx-auto px-4 md:px-6 text-center">
