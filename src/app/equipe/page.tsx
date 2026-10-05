@@ -48,8 +48,8 @@ export default function Team() {
       <JsonLd data={breadcrumbSchema} />
       <section className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
-          <h1 className="text-4xl md:text-6xl font-black mb-4 md:mb-6 uppercase tracking-tighter">L'équipe <br className="md:hidden" /> <span className="gradient-text">Webworks.</span></h1>
-          <p className="text-base md:text-xl text-foreground/60 leading-relaxed font-bold">Des experts passionnés par le code et l'innovation, unis pour la réussite de vos projets.</p>
+          <h1 className="text-4xl md:text-6xl font-black mb-4 md:mb-6 uppercase tracking-tighter">L&apos;équipe <br className="md:hidden" /> <span className="gradient-text">Webworks.</span></h1>
+          <p className="text-base md:text-xl text-foreground/60 leading-relaxed font-bold">Des experts passionnés par le code et l&apos;innovation, unis pour la réussite de vos projets.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16">
@@ -75,15 +75,24 @@ export default function Team() {
               <p className="text-primary font-black mb-4 md:mb-6 uppercase tracking-widest text-[10px] md:text-xs">{member.role}</p>
               
               <div className="flex flex-col items-center space-y-6">
-                <div className="flex justify-center space-x-4">
+                <div className="flex justify-center space-x-3">
                   <a 
                     href={member.linkedin} 
                     target="_blank" 
                     rel="nofollow noopener noreferrer"
                     aria-label={`Profil LinkedIn de ${member.name}`}
-                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all shadow-sm"
                   >
                     <i className="fab fa-linkedin-in text-sm" aria-hidden="true"></i>
+                  </a>
+                  <a 
+                    href={member.github} 
+                    target="_blank" 
+                    rel="nofollow noopener noreferrer"
+                    aria-label={`Profil GitHub de ${member.name}`}
+                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm"
+                  >
+                    <i className="fab fa-github text-sm" aria-hidden="true"></i>
                   </a>
                 </div>
                 <Link 

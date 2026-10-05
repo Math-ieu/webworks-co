@@ -91,7 +91,7 @@ export default function WebService() {
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 text-xs md:text-sm">Expertise Web</h6>
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">Des sites qui <br /> <span className="gradient-text">Convertissent.</span></h2>
               <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 md:mb-10">
-                Chez Webworks & Co, nous ne nous contentons pas de créer des sites web. Nous concevons des outils de croissance. Que vous ayez besoin d'un site vitrine élégant, d'une boutique e-commerce robuste ou d'une application SaaS complexe, notre équipe utilise les dernières technologies (Next.js, React, Node.js) pour garantir excellence et performance.
+                Chez Webworks &amp; Co, nous ne nous contentons pas de créer des sites web. Nous concevons des outils de croissance. Que vous ayez besoin d&apos;un site vitrine élégant, d&apos;une boutique e-commerce robuste ou d&apos;une application SaaS complexe, notre équipe utilise les dernières technologies (Next.js, React, Node.js) pour garantir excellence et performance.
               </p>
               <div className="space-y-4">
                 {[
@@ -110,7 +110,7 @@ export default function WebService() {
             <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative">
               <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
                 <Image 
-                  src="/img/dev_web_mobile.jpg" 
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80" 
                   alt="Web Development" 
                   fill
                   className="object-cover"

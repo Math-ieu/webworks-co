@@ -13,36 +13,39 @@ export default function Topbar() {
           </span>
           <span className="flex items-center">
             <i className="fa fa-award text-primary mr-2"></i>
-            5 ans d'expérience
+            5 ans d&apos;expérience
           </span>
         </div>
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-5">
           <a
-            href="https://www.linkedin.com/company/webworks-consulting"
+            href="https://wa.me/212669372603?text=Bonjour%20Webworks%2C%20je%20souhaite%20discuter%20d%27un%20projet"
             target="_blank"
             rel="nofollow noopener noreferrer"
-            aria-label="LinkedIn de Webworks & Consulting"
-            className="hover:text-primary transition-colors"
+            aria-label="Discuter directement sur WhatsApp"
+            className="flex items-center space-x-1.5 hover:text-green-400 transition-colors"
           >
-            <i className="fab fa-linkedin-in" aria-hidden="true"></i>
+            <i className="fab fa-whatsapp text-sm" aria-hidden="true"></i>
+            <span className="text-[11px] font-bold">WhatsApp</span>
           </a>
           <a
-            href="https://www.instagram.com/webworks.co"
+            href="https://github.com/Math-ieu"
             target="_blank"
             rel="nofollow noopener noreferrer"
-            aria-label="Instagram de Webworks & Consulting"
-            className="hover:text-primary transition-colors"
+            aria-label="GitHub de l'équipe Webworks"
+            className="hover:text-primary transition-colors flex items-center space-x-1.5"
           >
-            <i className="fab fa-instagram" aria-hidden="true"></i>
+            <i className="fab fa-github text-sm" aria-hidden="true"></i>
+            <span className="text-[11px] font-bold">GitHub</span>
           </a>
           <a
-            href="https://www.facebook.com/webworks.co"
+            href="https://www.linkedin.com/in/mathieu-akakpo-djakpata"
             target="_blank"
             rel="nofollow noopener noreferrer"
-            aria-label="Facebook de Webworks & Consulting"
-            className="hover:text-primary transition-colors"
+            aria-label="LinkedIn de Mathieu AKAKPO-DJAKPATA"
+            className="hover:text-primary transition-colors flex items-center space-x-1.5"
           >
-            <i className="fab fa-facebook-f" aria-hidden="true"></i>
+            <i className="fab fa-linkedin-in text-sm" aria-hidden="true"></i>
+            <span className="text-[11px] font-bold">LinkedIn</span>
           </a>
         </div>
       </div>

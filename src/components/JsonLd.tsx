@@ -75,10 +75,12 @@ export function getOrganizationSchema() {
       "Audits OWASP",
     ],
     sameAs: [
-      "https://www.linkedin.com/company/webworks-consulting",
       "https://www.linkedin.com/in/mathieu-akakpo-djakpata",
       "https://www.linkedin.com/in/sewah-akouete-jacob-wilson/",
       "https://www.linkedin.com/in/j-komivi-agbeviade/",
+      "https://github.com/Math-ieu",
+      "https://github.com/Joach27",
+      "https://github.com/derbyneon",
     ],
   };
 }

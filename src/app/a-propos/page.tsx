@@ -39,9 +39,8 @@ export const metadata: Metadata = {
 
 const factsList = [
   { label: "Années d'Expérience", value: "5", icon: "check" },
-  { label: "Développeurs", value: "3", icon: "users-cog" },
-  { label: "Clients Satisfaits", value: "2", icon: "users" },
-  { label: "Projets Effectués", value: "5", icon: "wrench" },
+  { label: "Développeurs Experts", value: "3", icon: "users-cog" },
+  { label: "Projets Réalisés", value: "+200", icon: "code-branch" },
 ];
 
 const highlightsList = ["Travail Professionnel", "Délais Respectés", "Support 24/7", "Qualité Garantie"];
@@ -75,7 +74,7 @@ export default function About() {
             <div className="lg:w-1/2 relative w-full aspect-video lg:aspect-square h-[300px] md:h-[500px]">
               <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl w-full h-full">
                 <Image 
-                  src="/img/web-design-header.jpg" 
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" 
                   alt="Webworks Excellence" 
                   fill
                   className="object-cover"
@@ -86,7 +85,7 @@ export default function About() {
             </div>
             <div className="lg:w-1/2">
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Histoire</h6>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">L'excellence <br /> <span className="gradient-text">En Devenir.</span></h2>
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">L&apos;excellence <br /> <span className="gradient-text">En Devenir.</span></h2>
               <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">
                 3 étudiants en Génie Informatique passionnés par les nouvelles technologies, nous avons décidé de partager notre passion et de vous en faire bénéficier en vous offrant des services de qualité faits avec rigueur.
               </p>
@@ -109,7 +108,7 @@ export default function About() {
       <section className="py-16 md:py-24 bg-black text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center max-w-4xl mx-auto">
             {factsList.map((fact, idx) => (
               <div key={idx}>
                 <div className="text-3xl md:text-5xl font-black text-primary mb-1 md:mb-2">{fact.value}</div>
@@ -150,9 +149,18 @@ export default function About() {
                       target="_blank" 
                       rel="nofollow noopener noreferrer"
                       aria-label={`Profil LinkedIn de ${member.name}`}
-                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all shadow-sm"
                     >
                       <i className="fab fa-linkedin-in text-sm md:text-base" aria-hidden="true"></i>
+                    </a>
+                    <a 
+                      href={member.github} 
+                      target="_blank" 
+                      rel="nofollow noopener noreferrer"
+                      aria-label={`Profil GitHub de ${member.name}`}
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm"
+                    >
+                      <i className="fab fa-github text-sm md:text-base" aria-hidden="true"></i>
                     </a>
                   </div>
                   <Link 

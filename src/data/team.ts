@@ -1,5 +1,3 @@
-import type { Locale } from "@/i18n/config";
-
 export interface Certification {
   name: string;
   issuer: string;
@@ -27,6 +25,7 @@ export interface TeamMember {
   fullRole: string;
   img: string;
   linkedin: string;
+  github: string;
   bio: string;
   education: Education[];
   certifications: Certification[];
@@ -42,6 +41,7 @@ const teamMembersFr: TeamMember[] = [
     fullRole: "Expert Full-Stack & Spécialiste Cyberdéfense",
     img: "/img/Jacob.jpg",
     linkedin: "https://www.linkedin.com/in/sewah-akouete-jacob-wilson/",
+    github: "https://github.com/derbyneon",
     bio: "Ingénieur Full-Stack & Cyberdéfense certifié (Meta, Google, Cisco). Conception de solutions logicielles et sécurisation d'architectures web et cloud.",
     education: [
       {
@@ -98,6 +98,7 @@ const teamMembersFr: TeamMember[] = [
     fullRole: "Ingénieur Full-Stack & Analyste Big Data",
     img: "/img/Jo.jpg",
     linkedin: "https://www.linkedin.com/in/j-komivi-agbeviade/",
+    github: "https://github.com/Joach27",
     bio: "Ingénieur Full-Stack & Big Data certifié (IBM, Meta). Spécialiste de l'architecture logicielle, du machine learning et des applications réactives.",
     education: [
       {
@@ -154,6 +155,7 @@ const teamMembersFr: TeamMember[] = [
     fullRole: "Ingénieur Full-Stack & Expert en Sécurité",
     img: "/img/Mathieu.jpg",
     linkedin: "https://www.linkedin.com/in/mathieu-akakpo-djakpata",
+    github: "https://github.com/Math-ieu",
     bio: "Ingénieur Full-Stack & expert sécurité certifié (Meta, IBM, Cisco). Conception d'écosystèmes digitaux innovants, d'IA et d'infrastructures résilientes.",
     education: [
       {

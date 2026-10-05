@@ -90,7 +90,7 @@ export default function MobileService() {
             <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative order-2 lg:order-1">
               <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
                 <Image 
-                  src="/img/mobile.jpg" 
+                  src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80" 
                   alt="Mobile Development" 
                   fill
                   className="object-cover"
@@ -102,7 +102,7 @@ export default function MobileService() {
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 text-xs md:text-sm">Expertise Mobile</h6>
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">Le monde dans <br /> <span className="gradient-text">La Poche.</span></h2>
               <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 md:mb-10">
-                L'avenir est mobile. Nous créons des applications qui ne sont pas seulement téléchargées, mais utilisées quotidiennement. De la conception ergonomique au déploiement sur les stores, nous vous accompagnons pour offrir une expérience fluide et performante à vos clients, directement sur leur smartphone.
+                L&apos;avenir est mobile. Nous créons des applications qui ne sont pas seulement téléchargées, mais utilisées quotidiennement. De la conception ergonomique au déploiement sur les stores, nous vous accompagnons pour offrir une expérience fluide et performante à vos clients, directement sur leur smartphone.
               </p>
               <div className="grid grid-cols-2 gap-4 md:gap-6">
                 {[

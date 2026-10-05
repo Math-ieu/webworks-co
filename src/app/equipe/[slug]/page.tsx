@@ -62,7 +62,7 @@ export default async function TeamMemberPage({ params }: Props) {
     description: member.bio,
     image: `https://www.webworks-co.dev${member.img}`,
     url: `https://www.webworks-co.dev/equipe/${member.slug}`,
-    sameAs: [member.linkedin],
+    sameAs: [member.linkedin, member.github].filter(Boolean),
     worksFor: {
       "@type": "Organization",
       name: "Webworks & Consulting",
@@ -127,16 +127,29 @@ export default async function TeamMemberPage({ params }: Props) {
                 </div>
               </div>
 
-              <a
-                href={member.linkedin}
-                target="_blank"
-                rel="nofollow noopener noreferrer"
-                aria-label={`Profil LinkedIn de ${member.name}`}
-                className="flex items-center justify-center space-x-3 bg-[#0077b5] text-white w-full py-5 rounded-[2rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-[#0077b5]/20"
-              >
-                <i className="fab fa-linkedin-in text-xl" aria-hidden="true"></i>
-                <span>Voir profil LinkedIn</span>
-              </a>
+              <div className="space-y-3">
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  aria-label={`Profil LinkedIn de ${member.name}`}
+                  className="flex items-center justify-center space-x-3 bg-[#0077b5] text-white w-full py-4 rounded-[1.8rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-[#0077b5]/20 text-xs md:text-sm"
+                >
+                  <i className="fab fa-linkedin-in text-lg" aria-hidden="true"></i>
+                  <span>Profil LinkedIn</span>
+                </a>
+
+                <a
+                  href={member.github}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  aria-label={`Profil GitHub de ${member.name}`}
+                  className="flex items-center justify-center space-x-3 bg-foreground text-white w-full py-4 rounded-[1.8rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-foreground/20 text-xs md:text-sm"
+                >
+                  <i className="fab fa-github text-lg" aria-hidden="true"></i>
+                  <span>Profil GitHub</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -252,7 +265,7 @@ export default async function TeamMemberPage({ params }: Props) {
               Prêt à collaborer avec <span className="text-primary">{member.name.split(' ')[0]}</span> ?
             </h3>
             <p className="text-white/60 mb-10 text-lg md:text-xl font-bold leading-relaxed">
-              Profitez de l'expertise de nos ingénieurs pour transformer vos idées en réalité sécurisée et performante.
+              Profitez de l&apos;expertise de nos ingénieurs pour transformer vos idées en réalité sécurisée et performante.
             </p>
             <Link href="/reservation" className="inline-block bg-primary text-white px-12 py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40">
               Démarrer un projet

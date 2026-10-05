@@ -90,7 +90,7 @@ export default function CybersecurityService() {
             <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative">
               <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
                 <Image 
-                  src="/img/creation-site.jpg" 
+                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" 
                   alt="Audit & Cybersécurité" 
                   fill
                   className="object-cover"
@@ -103,10 +103,10 @@ export default function CybersecurityService() {
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 text-xs md:text-sm">Expertise de Sécurité Offensive</h6>
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">Sécurisez vos actifs <br /> <span className="gradient-text">Contre toutes les menaces.</span></h2>
               <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 md:mb-10">
-                La sécurité n'est pas une option, c'est une fondation. Spécialisés en ingénierie de cyberdéfense, nous menons des audits de vulnérabilités approfondis, des tests d'intrusion (pentesting) réalistes, et concevons des architectures logicielles "Secure by Design". Protégez vos données et devancez les attaquants.
+                La sécurité n&apos;est pas une option, c&apos;est une fondation. Spécialisés en ingénierie de cyberdéfense, nous menons des audits de vulnérabilités approfondis, des tests d&apos;intrusion (pentesting) réalistes, et concevons des architectures logicielles &ldquo;Secure by Design&rdquo;. Protégez vos données et devancez les attaquants.
               </p>
               <div className="bg-primary/5 p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-primary/10">
-                <p className="font-bold text-primary italic text-sm md:text-base">&quot;L'élite de la cybersécurité issue d'une formation d'ingénieurs en cyberdéfense pour blinder votre entreprise.&quot;</p>
+                <p className="font-bold text-primary italic text-sm md:text-base">&ldquo;L&apos;élite de la cybersécurité issue d&apos;une formation d&apos;ingénieurs en cyberdéfense pour blinder votre entreprise.&rdquo;</p>
               </div>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function CybersecurityService() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 md:mb-24">
             <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Tarification Cybersécurité</h6>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Nos Forfaits <br /> <span className="gradient-text">D'Audit Cyber.</span></h2>
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Nos Forfaits <br /> <span className="gradient-text">D&apos;Audit Cyber.</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 max-w-6xl mx-auto">
             {plansList.map((plan, i) => (

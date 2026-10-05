@@ -10,9 +10,9 @@ const certItems = [
 ];
 
 const serviceTopItems = [
-  { title: "Développement Web", icon: "code", href: "/developpement-web", img: "/img/web-dev.png", priority: true },
-  { title: "Applications Mobiles", icon: "mobile-alt", href: "/developpement-mobile", img: "/img/mobile.jpg", priority: false },
-  { title: "IA & Applications Métiers", icon: "laptop", href: "/logiciel-sur-mesure", img: "/img/creation-site.jpg", priority: false },
+  { title: "Développement Web", icon: "code", href: "/developpement-web", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80", priority: true },
+  { title: "Applications Mobiles", icon: "mobile-alt", href: "/developpement-mobile", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80", priority: false },
+  { title: "IA & Applications Métiers", icon: "laptop", href: "/logiciel-sur-mesure", img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", priority: false },
 ];
 
 const servicesList = [
@@ -24,9 +24,8 @@ const servicesList = [
 
 const factsList = [
   { label: "Années d'Expérience", value: "5", icon: "check" },
-  { label: "Développeurs", value: "3", icon: "users-cog" },
-  { label: "Clients Satisfaits", value: "2", icon: "users" },
-  { label: "Projets Effectués", value: "5", icon: "wrench" },
+  { label: "Développeurs Experts", value: "3", icon: "users-cog" },
+  { label: "Projets Réalisés", value: "+200", icon: "code-branch" },
 ];
 
 export default function Home() {
@@ -38,7 +37,7 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/img/hero-bg.png" 
+            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80" 
             fill 
             className="object-cover" 
             alt="Hero Background" 
@@ -53,10 +52,10 @@ export default function Home() {
               Expertise Digitale, IA & Cybersécurité • Maroc & International
             </h5>
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-8 md:mb-10 leading-[1.1] tracking-tighter animate-in fade-in slide-in-from-bottom duration-1000 delay-200">
-              CONCEVEZ L'AVENIR <br /> <span className="gradient-text">SÉCURISÉ.</span>
+              CONCEVEZ L&apos;AVENIR <br /> <span className="gradient-text">SÉCURISÉ.</span>
             </h1>
             <p className="text-lg md:text-xl text-white/70 mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom duration-1000 delay-500">
-              Webworks & Co propulse votre vision avec des solutions logicielles d'élite, l'intégration d'IA de dernière génération et un niveau de cybersécurité éprouvé, à Casablanca et dans le monde entier.
+              Webworks &amp; Co propulse votre vision avec des solutions logicielles d&apos;élite, l&apos;intégration d&apos;IA de dernière génération et un niveau de cybersécurité éprouvé, à Casablanca et dans le monde entier.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 animate-in fade-in slide-in-from-bottom duration-1000 delay-700 w-full sm:w-auto">
               <Link href="/reservation" className="w-full sm:w-auto bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-2xl shadow-primary/40 text-center text-xs md:text-base">
@@ -108,7 +107,7 @@ export default function Home() {
           <div className="text-center mb-12 md:mb-20">
             <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Ingénieurs Certifiés</h6>
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">NOTRE EXPERTISE <br /> <span className="gradient-text">VALIDÉE.</span></h2>
-            <p className="mt-6 text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">Chacun de nos ingénieurs détient des certifications d'élite reconnues mondialement auprès des plus grands leaders de l'industrie technologique.</p>
+            <p className="mt-6 text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">Chacun de nos ingénieurs détient des certifications d&apos;élite reconnues mondialement auprès des plus grands leaders de l&apos;industrie technologique.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
             {certItems.map((cert, idx) => (
@@ -146,7 +145,7 @@ export default function Home() {
             <div className="lg:w-1/2 relative w-full aspect-video lg:aspect-auto h-[300px] md:h-[500px]">
               <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl w-full h-full">
                 <Image 
-                  src="/img/web-design-header.jpg" 
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" 
                   alt="About Webworks" 
                   fill
                   className="object-cover"
@@ -158,7 +157,7 @@ export default function Home() {
             <div className="lg:w-1/2">
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">À Propos</h6>
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter">VOUS POUVEZ COMPTER <br /> <span className="gradient-text">SUR NOUS.</span></h2>
-              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">3 ingénieurs en formation passionnés, unis pour offrir des services digitaux d'une qualité technique irréprochable. Nous transformons la complexité en solutions robustes et sécurisées.</p>
+              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">3 ingénieurs en formation passionnés, unis pour offrir des services digitaux d&apos;une qualité technique irréprochable. Nous transformons la complexité en solutions robustes et sécurisées.</p>
               <div className="space-y-6 mb-12">
                 {["Ingénierie de sécurité d'élite", "Solutions sécurisées par design", "Disponibilité 24/7"].map((text, i) => (
                   <div key={i} className="flex items-center space-x-4">
@@ -187,7 +186,7 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-black text-white overflow-hidden relative">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto">
             {factsList.map((fact, idx) => (
               <div key={idx} className="text-center group">
                 <div className="w-12 h-12 md:w-16 md:h-16 bg-primary/20 rounded-xl md:rounded-2xl flex items-center justify-center text-primary text-xl md:text-2xl mx-auto mb-4 md:mb-6 group-hover:bg-primary group-hover:text-white transition-all duration-500">
@@ -291,9 +290,18 @@ export default function Home() {
                       target="_blank" 
                       rel="nofollow noopener noreferrer"
                       aria-label={`Profil LinkedIn de ${member.name}`}
-                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all shadow-sm"
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all shadow-sm"
                     >
                       <i className="fab fa-linkedin-in text-sm md:text-base" aria-hidden="true"></i>
+                    </a>
+                    <a 
+                      href={member.github} 
+                      target="_blank" 
+                      rel="nofollow noopener noreferrer"
+                      aria-label={`Profil GitHub de ${member.name}`}
+                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm"
+                    >
+                      <i className="fab fa-github text-sm md:text-base" aria-hidden="true"></i>
                     </a>
                   </div>
                   <Link 

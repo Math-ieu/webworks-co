@@ -87,22 +87,22 @@ export default function DesktopService() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-12 md:gap-20 items-center mb-16 md:mb-32">
             <div className="lg:w-1/2">
-              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 text-xs md:text-sm">IA & Ingénierie de Données</h6>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">Propulsez vos outils <br /> <span className="gradient-text">Avec l'Intelligence Artificielle.</span></h2>
+              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 text-xs md:text-sm">IA &amp; Ingénierie de Données</h6>
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">Propulsez vos outils <br /> <span className="gradient-text">Avec l&apos;Intelligence Artificielle.</span></h2>
               <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 md:mb-10">
-                Les applications modernes requièrent une intelligence intégrée et une capacité à traiter les données de masse en temps réel. Nous développons des architectures logicielles sur mesure s'appuyant sur des modèles génératifs (LLM), des agents IA autonomes et des pipelines Big Data robustes. Automatisez vos flux opérationnels complexes avec des outils d'une efficacité de pointe.
+                Les applications modernes requièrent une intelligence intégrée et une capacité à traiter les données de masse en temps réel. Nous développons des architectures logicielles sur mesure s&apos;appuyant sur des modèles génératifs (LLM), des agents IA autonomes et des pipelines Big Data robustes. Automatisez vos flux opérationnels complexes avec des outils d&apos;une efficacité de pointe.
               </p>
               <div className="space-y-4 md:space-y-6">
                 <div className="p-4 md:p-6 bg-gray-50 rounded-2xl md:rounded-3xl border border-gray-100">
-                  <h4 className="font-black mb-1 md:mb-2 uppercase tracking-tight text-sm md:text-base">IA Générative & Agents Autonomes</h4>
-                  <p className="text-[10px] md:text-sm text-foreground/60">Intégration sur mesure de LLMs et d'agents intelligents adaptés à vos données privées.</p>
+                  <h4 className="font-black mb-1 md:mb-2 uppercase tracking-tight text-sm md:text-base">IA Générative &amp; Agents Autonomes</h4>
+                  <p className="text-[10px] md:text-sm text-foreground/60">Intégration sur mesure de LLMs et d&apos;agents intelligents adaptés à vos données privées.</p>
                 </div>
               </div>
             </div>
             <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative">
               <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
                 <Image 
-                  src="/img/desktop.jpg" 
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" 
                   alt="AI & Data Engineering" 
                   fill
                   className="object-cover"
@@ -162,7 +162,7 @@ export default function DesktopService() {
       <section className="py-16 md:py-32 bg-black text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">BESOIN D'UNE APPLICATION <br /> <span className="text-primary">INTELLIGENTE ET SÉCURISÉE ?</span></h2>
+          <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">BESOIN D&apos;UNE APPLICATION <br /> <span className="text-primary">INTELLIGENTE ET SÉCURISÉE ?</span></h2>
           <Link href="/reservation" className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
             Étudier mon projet IA / Métier
           </Link>
