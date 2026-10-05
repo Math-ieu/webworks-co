@@ -125,11 +125,14 @@ export default function ContactClient() {
       </section>
 
       {/* 3. Map Section */}
-      <section className="h-[500px] w-full grayscale contrast-125">
+      <section className="h-[500px] w-full border-t border-gray-100">
         <iframe 
-          className="w-full h-full"
+          title="Localisation de l'agence Webworks & Consulting à Casablanca"
+          className="w-full h-full border-0"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.8463515438864!2d-7.640823724303761!3d33.58334467333644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7d2948719f9d9%3A0x6b4f4972e2788e04!2sMaarif%2C%20Casablanca%2020250%2C%20Morocco!5e0!3m2!1sen!2sfr!4v1714896000000!5m2!1sen!2sfr" 
           loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
         ></iframe>
       </section>
     </div>
