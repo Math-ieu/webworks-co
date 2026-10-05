@@ -106,7 +106,7 @@ export default function CybersecurityService() {
                 La sécurité n&apos;est pas une option, c&apos;est une fondation. Spécialisés en ingénierie de cyberdéfense, nous menons des audits de vulnérabilités approfondis, des tests d&apos;intrusion (pentesting) réalistes, et concevons des architectures logicielles &ldquo;Secure by Design&rdquo;. Protégez vos données et devancez les attaquants.
               </p>
               <div className="bg-primary/5 p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-primary/10">
-                <p className="font-bold text-primary italic text-sm md:text-base">&ldquo;L&apos;élite de la cybersécurité issue d&apos;une formation d&apos;ingénieurs en cyberdéfense pour blinder votre entreprise.&rdquo;</p>
+                <p className="font-bold text-primary italic text-sm md:text-base">&ldquo;L&apos;élite de la cybersécurité issue d&apos;ingénieurs diplômés en cyberdéfense pour blinder votre entreprise et vos données critiques.&rdquo;</p>
               </div>
             </div>
           </div>

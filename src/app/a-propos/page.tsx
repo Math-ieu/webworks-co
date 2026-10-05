@@ -87,7 +87,7 @@ export default function About() {
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Histoire</h6>
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">L&apos;excellence <br /> <span className="gradient-text">En Devenir.</span></h2>
               <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">
-                3 étudiants en Génie Informatique passionnés par les nouvelles technologies, nous avons décidé de partager notre passion et de vous en faire bénéficier en vous offrant des services de qualité faits avec rigueur.
+                3 ingénieurs diplômés d&apos;État en Génie Informatique, IA et Cyberdéfense, nous combinons nos expertises pour vous offrir des solutions logicielles d&apos;élite, conçues avec la plus haute rigueur technique et sécurisées par design.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
                 {highlightsList.map((text, i) => (

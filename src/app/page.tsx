@@ -157,7 +157,7 @@ export default function Home() {
             <div className="lg:w-1/2">
               <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">À Propos</h6>
               <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter">VOUS POUVEZ COMPTER <br /> <span className="gradient-text">SUR NOUS.</span></h2>
-              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">3 ingénieurs en formation passionnés, unis pour offrir des services digitaux d&apos;une qualité technique irréprochable. Nous transformons la complexité en solutions robustes et sécurisées.</p>
+              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">3 ingénieurs diplômés d&apos;État et certifiés, passionnés par l&apos;innovation, unis pour offrir des solutions logicielles et une cybersécurité d&apos;une qualité technique irréprochable. Nous transformons la complexité en architectures robustes et sécurisées.</p>
               <div className="space-y-6 mb-12">
                 {["Ingénierie de sécurité d'élite", "Solutions sécurisées par design", "Disponibilité 24/7"].map((text, i) => (
                   <div key={i} className="flex items-center space-x-4">
