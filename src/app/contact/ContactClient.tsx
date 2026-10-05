@@ -43,78 +43,186 @@ export default function ContactClient() {
   }
 
   return (
-    <div className="pt-40">
+    <div className="pt-28 md:pt-32">
       {/* 1. Page Header */}
-      <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">Contactez <br /> <span className="gradient-text">Nous.</span></h1>
-          <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+      <section className="bg-[#070b14] text-white py-16 md:py-24 mb-12 md:mb-16 relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 digital-grid-dark opacity-60 pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
+            <span>{"//"} CANAL_DE_COMMUNICATION_DIRECT</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+            Contactez <span className="gradient-text">Nous.</span>
+          </h1>
+
+          <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
+            <Link href="/" className="hover:text-primary transition-colors">root</Link>
             <span>/</span>
-            <span className="text-primary">Contact</span>
+            <span className="text-primary font-bold">contact</span>
           </nav>
         </div>
       </section>
 
       {/* 2. Contact Grid */}
-      <section className="pb-16 md:pb-32">
+      <section className="pb-16 md:pb-28">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col lg:flex-row gap-12 md:gap-20">
-            <div className="lg:w-1/3 space-y-12">
-              <div>
-                <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-6 text-xs md:text-sm">Nos Coordonnées</h6>
-                <div className="space-y-6 md:space-y-8">
+          <div className="flex flex-col lg:flex-row gap-12 md:gap-16">
+            <div className="lg:w-1/3 space-y-8">
+              <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80">
+                <div className="inline-flex items-center space-x-2 font-mono text-xs text-primary font-bold mb-6">
+                  <span>{"//"} COORDONNÉES_OFFICIELLES</span>
+                </div>
+
+                <div className="space-y-6">
                   {[
-                    { icon: "map-marker-alt", label: "Bureau", value: "Maarif, Casablanca, Maroc" },
-                    { icon: "phone-alt", label: "Téléphone", value: "+212 6 69 37 26 03" },
-                    { icon: "envelope", label: "Email", value: "contact@webworks-co.dev" }
+                    { icon: "map-marker-alt", label: "Siège Social", value: "Maarif, Casablanca, Maroc", detail: "Présence internationale" },
+                    { icon: "phone-alt", label: "Ligne Directe", value: "+212 6 69 37 26 03", detail: "Lun - Sam : 08h30 - 19h00" },
+                    { icon: "envelope", label: "Courriel Professionnel", value: "contact@webworks-co.dev", detail: "Réponse sous 24h ouvrées" }
                   ].map((item, idx) => (
-                    <div key={idx} className="flex items-start space-x-4 md:space-x-6">
-                      <div className="w-10 h-10 md:w-12 md:h-12 bg-primary/10 rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0">
-                        <i className={`fa fa-${item.icon} text-primary text-sm md:text-base`}></i>
+                    <div key={idx} className="flex items-start space-x-4">
+                      <div className="w-10 h-10 bg-white border border-slate-200 rounded-xl flex items-center justify-center shrink-0 text-primary shadow-xs">
+                        <i className={`fa fa-${item.icon} text-sm`}></i>
                       </div>
                       <div>
-                        <div className="text-[10px] font-black uppercase tracking-widest text-foreground/40 mb-1">{item.label}</div>
+                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-0.5">{item.label}</div>
                         {item.icon === "envelope" ? (
                           <div
-                            className="text-base md:text-lg font-black"
+                            className="text-sm md:text-base font-black text-slate-900 font-mono"
                             dangerouslySetInnerHTML={{ __html: `<!--email_off--><a href="mailto:${item.value}" class="hover:text-primary transition-colors">${item.value}</a><!--email_on-->` }}
                           />
                         ) : (
-                          <div className="text-base md:text-lg font-black">{item.value}</div>
+                          <div className="text-sm md:text-base font-black text-slate-900">{item.value}</div>
                         )}
+                        <div className="text-[11px] text-slate-500 font-medium">{item.detail}</div>
                       </div>
                     </div>
                   ))}
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-slate-200/60">
+                  <a
+                    href="https://wa.me/212669372603?text=Bonjour%20Webworks%2C%20je%20souhaite%20discuter%20d%27un%20projet"
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:bg-[#20b858] transition-all"
+                  >
+                    <i className="fab fa-whatsapp text-sm"></i>
+                    <span>Échanger sur WhatsApp</span>
+                  </a>
                 </div>
               </div>
             </div>
             
             <div className="lg:w-2/3">
-              <div className="bg-white rounded-[2.5rem] md:rounded-[3.5rem] shadow-2xl p-8 md:p-16 border border-gray-100">
+              <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-slate-200/80">
+                {/* Console Window Header */}
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                    <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://direct-message</span>
+                  </div>
+                </div>
+
                 {sent ? (
-                  <div className="text-center py-10 md:py-20 animate-in fade-in zoom-in duration-500">
-                    <div className="w-16 h-16 md:w-20 md:h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 text-2xl md:text-3xl">
+                  <div className="text-center py-12 md:py-16 animate-in fade-in zoom-in duration-500">
+                    <div className="w-16 h-16 bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl">
                       <i className="fa fa-check"></i>
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-black mb-4 uppercase">Message Envoyé !</h3>
-                    <p className="text-foreground/60 font-bold mb-8 md:mb-10 text-sm md:text-base">Merci de nous avoir contactés. Nous vous répondrons dans les plus brefs délais.</p>
-                    <button onClick={() => setSent(false)} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs underline">Envoyer un autre message</button>
+                    <div className="font-mono text-xs uppercase tracking-widest text-emerald-600 font-bold mb-2">
+                      {"//"} MESSAGE_TRANSMIS
+                    </div>
+                    <h3 className="text-2xl font-black mb-3 uppercase tracking-tight text-slate-900">Message Envoyé !</h3>
+                    <p className="text-slate-600 font-medium mb-8 text-sm md:text-base max-w-sm mx-auto">
+                      Merci pour votre message. Nos ingénieurs vous recontacteront dans les plus brefs délais.
+                    </p>
+                    <button 
+                      onClick={() => setSent(false)} 
+                      className="text-primary font-black uppercase tracking-widest text-xs underline"
+                    >
+                      Envoyer un autre message
+                    </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
-                      <input name="name" required type="text" placeholder="Votre Nom" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
-                      <input name="email" required type="email" placeholder="Votre Email" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                          Nom complet *
+                        </label>
+                        <input 
+                          name="name" 
+                          required 
+                          type="text" 
+                          placeholder="Votre Nom" 
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800" 
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                          Adresse email *
+                        </label>
+                        <input 
+                          name="email" 
+                          required 
+                          type="email" 
+                          placeholder="votre@email.com" 
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800" 
+                        />
+                      </div>
                     </div>
-                    <input name="subject" type="text" placeholder="Sujet" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
-                    <textarea name="message" required rows={6} placeholder="Votre Message..." className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold resize-none text-sm md:text-base"></textarea>
-                    {error && <p className="text-red-500 font-bold text-xs md:text-sm">{error}</p>}
+
+                    <div>
+                      <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                        Sujet de votre demande
+                      </label>
+                      <input 
+                        name="subject" 
+                        type="text" 
+                        placeholder="Objet de la prise de contact" 
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800" 
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                        Votre message *
+                      </label>
+                      <textarea 
+                        name="message" 
+                        required 
+                        rows={5} 
+                        placeholder="Détaillez vos besoins ou interrogations..." 
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium resize-none text-sm text-slate-800"
+                      ></textarea>
+                    </div>
+
+                    {error && (
+                      <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 font-mono text-xs">
+                        [ERREUR]: {error}
+                      </div>
+                    )}
+
                     <button 
                       disabled={loading}
-                      className="bg-primary text-white px-10 md:px-12 py-4 md:py-5 rounded-full font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/20 w-full md:w-auto disabled:opacity-50 disabled:cursor-not-allowed text-xs md:text-sm"
+                      type="submit"
+                      className="bg-primary hover:bg-primary-dark text-white px-8 py-3.5 rounded-xl font-black uppercase tracking-widest transition-all shadow-lg shadow-primary/25 hover:shadow-primary/40 active:scale-98 w-full md:w-auto disabled:opacity-50 text-xs flex items-center justify-center space-x-2"
                     >
-                      {loading ? "Envoi en cours..." : "Envoyer le Message"}
+                      {loading ? (
+                        <>
+                          <i className="fa fa-spinner fa-spin text-xs"></i>
+                          <span>Transmission...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Envoyer le Message</span>
+                          <i className="fa fa-arrow-right text-xs"></i>
+                        </>
+                      )}
                     </button>
                   </form>
                 )}
@@ -125,7 +233,7 @@ export default function ContactClient() {
       </section>
 
       {/* 3. Map Section */}
-      <section className="h-[500px] w-full border-t border-gray-100">
+      <section className="h-[460px] w-full border-t border-slate-200 relative">
         <iframe 
           title="Localisation de l'agence Webworks & Consulting à Casablanca"
           className="w-full h-full border-0"

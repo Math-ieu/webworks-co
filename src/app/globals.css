@@ -7,7 +7,8 @@
   --color-background: #ffffff;
   --color-foreground: #0f172a;
   
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
 }
 
 :root {
@@ -19,7 +20,7 @@
 }
 
 [data-theme='dark'] {
-  --background: #0f172a;
+  --background: #070b14;
   --foreground: #f8fafc;
 }
 
@@ -28,6 +29,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer utilities {
@@ -40,18 +43,79 @@ body {
   }
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Moroccan Geometric Motifs & Patterns (Webworks Identity) */
+.digital-grid,
+.motif-pattern-light {
+  background-image: url('/img/motif/motif-tile-light.png');
+  background-size: 80px 80px;
+  background-repeat: repeat;
 }
 
-.dark .glass {
-  background: rgba(15, 23, 42, 0.7);
+.digital-grid-dark,
+.motif-pattern-dark {
+  background-image: url('/img/motif/motif-tile-dark.png');
+  background-size: 96px 96px;
+  background-repeat: repeat;
+}
+
+.motif-pattern-white {
+  background-image: url('/img/motif/motif-tile-white.png');
+  background-size: 96px 96px;
+  background-repeat: repeat;
+}
+
+.digital-dots {
+  background-image: radial-gradient(rgba(0, 102, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.digital-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(11, 18, 34, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cyber-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.cyber-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 102, 255, 0.35);
+  box-shadow: 0 20px 40px -15px rgba(0, 102, 255, 0.12);
+}
+
+.cyber-card-dark {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-card-dark:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 102, 255, 0.5);
+  box-shadow: 0 20px 40px -15px rgba(0, 102, 255, 0.25);
+}
+
+.cyber-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 102, 255, 0.4) 50%, transparent 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(to right, #0066ff, #6366f1);
+  background: linear-gradient(135deg, #0066ff 0%, #6366f1 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -59,17 +123,17 @@ body {
 }
 
 .hero-gradient {
-  background: radial-gradient(circle at top right, rgba(0, 102, 255, 0.1), transparent),
-              radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.1), transparent);
+  background: radial-gradient(circle at 20% 20%, rgba(0, 102, 255, 0.15), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.12), transparent 40%);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #0b0f19;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -78,12 +142,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0052cc;
+  background: #3385ff;
 }
 
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+  50% { transform: translateY(-10px); }
   100% { transform: translateY(0px); }
 }
 

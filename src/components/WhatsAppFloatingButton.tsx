@@ -8,9 +8,6 @@ export default function WhatsAppFloatingButton() {
         aria-label="Contacter Webworks sur WhatsApp"
         className="group relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-2xl shadow-[#25D366]/40 hover:shadow-[#25D366]/70 hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/30"
       >
-        {/* Soft pulse glow behind */}
-        <span className="absolute -inset-1 rounded-full bg-[#25D366]/40 animate-ping opacity-75 group-hover:opacity-100 duration-1000 -z-10" />
-
         {/* WhatsApp Icon */}
         <i className="fab fa-whatsapp text-2xl md:text-3xl text-white transition-transform group-hover:rotate-6" aria-hidden="true" />
 

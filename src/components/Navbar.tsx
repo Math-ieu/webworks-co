@@ -14,10 +14,34 @@ const navLinks = [
 ];
 
 const services = [
-  { title: "Développement Web", desc: "Sites vitrines, SaaS et E-commerce.", href: "/developpement-web", icon: "code" },
-  { title: "Applications Mobiles", desc: "iOS & Android (Natif/Hybride).", href: "/developpement-mobile", icon: "mobile-alt" },
-  { title: "IA & Logiciels Métiers", desc: "Intégration d'IA et logiciels complexes.", href: "/logiciel-sur-mesure", icon: "robot" },
-  { title: "Audit & Cybersécurité", desc: "Audits OWASP et tests d'intrusion.", href: "/cybersecurite", icon: "shield-halved" },
+  {
+    tag: "01.WEB",
+    title: "Développement Web",
+    desc: "Applications web performantes, SaaS, Next.js et plateformes sur-mesure.",
+    href: "/developpement-web",
+    icon: "code",
+  },
+  {
+    tag: "02.MOBILE",
+    title: "Applications Mobiles",
+    desc: "Solutions iOS & Android natives et hybrides (React Native, Flutter).",
+    href: "/developpement-mobile",
+    icon: "mobile-screen-button",
+  },
+  {
+    tag: "03.AI_CORE",
+    title: "IA & Logiciels Métiers",
+    desc: "Automatisation intelligente, pipelines IA et logiciels d&apos;entreprise.",
+    href: "/logiciel-sur-mesure",
+    icon: "brain",
+  },
+  {
+    tag: "04.CYBER",
+    title: "Audit & Cybersécurité",
+    desc: "Pentesting, sécurisation de code source et audits de conformité OWASP.",
+    href: "/cybersecurite",
+    icon: "shield-halved",
+  },
 ];
 
 export default function Navbar() {
@@ -42,25 +66,25 @@ export default function Navbar() {
       <nav
         className={`transition-all duration-300 ${
           isScrolled
-            ? "py-3 glass shadow-lg border-b border-gray-100"
+            ? "py-3 bg-white/95 backdrop-blur-xl shadow-lg shadow-black/5 border-b border-slate-200/80"
             : isHomeHero
-              ? "py-5 bg-transparent"
-              : "py-5 bg-white shadow-sm border-b border-gray-100"
+              ? "py-4 bg-[#070b14]/70 backdrop-blur-md border-b border-white/10"
+              : "py-4 bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80"
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
           <Link href="/" className="flex items-center space-x-2 group">
             <span
-              className={`text-xl md:text-2xl font-black tracking-tighter transition-colors duration-300 ${
-                isHomeHero ? "text-white" : "text-black"
+              className={`text-lg md:text-xl font-black tracking-tight transition-colors duration-300 ${
+                isHomeHero ? "text-white" : "text-slate-900"
               }`}
             >
-              WEBWORKS<span className="text-primary">&</span>CO
+              WEBWORKS<span className="text-primary font-mono">&</span>CO
             </span>
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-10">
+          <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => {
               const isLinkActive = pathname === link.href || (link.hasMega && pathname.startsWith("/services"));
 
@@ -73,41 +97,52 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className={`text-[13px] font-bold uppercase tracking-widest transition-all hover:text-primary flex items-center ${
+                    className={`text-[12px] font-bold uppercase tracking-widest transition-all hover:text-primary flex items-center ${
                       isLinkActive
                         ? "text-primary"
                         : isHomeHero
-                          ? "text-white/90"
-                          : "text-black/70"
+                          ? "text-slate-200 hover:text-white"
+                          : "text-slate-700 hover:text-slate-950"
                     }`}
                   >
                     {link.name}
                     {link.hasMega && (
-                      <i className="fa fa-chevron-down ml-2 text-[10px] opacity-50 group-hover:rotate-180 transition-transform"></i>
+                      <i className="fa fa-chevron-down ml-1.5 text-[9px] opacity-60 group-hover:rotate-180 transition-transform"></i>
                     )}
                   </Link>
 
                   {/* Mega Menu Dropdown */}
                   {link.hasMega && isMegaMenuOpen && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] bg-white shadow-2xl rounded-3xl p-8 grid grid-cols-2 gap-6 animate-in fade-in zoom-in-95 duration-200 border border-gray-100">
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 w-[640px] bg-white/98 backdrop-blur-2xl shadow-2xl rounded-2xl p-6 grid grid-cols-2 gap-4 animate-in fade-in zoom-in-95 duration-200 border border-slate-200/90">
                       {services.map((s) => (
                         <Link
                           key={s.href}
                           href={s.href}
-                          className="flex items-start space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors group/item"
+                          className="flex items-start space-x-3.5 p-3.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200/60 transition-all group/item"
                         >
-                          <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors">
-                            <i className={`fa fa-${s.icon}`}></i>
+                          <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover/item:bg-primary group-hover/item:text-white transition-colors shrink-0 mt-0.5">
+                            <i className={`fa fa-${s.icon} text-sm`}></i>
                           </div>
                           <div>
-                            <div className="text-sm font-black uppercase tracking-tight text-black">{s.title}</div>
-                            <div className="text-xs text-black/50 font-medium leading-relaxed">{s.desc}</div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-[10px] font-mono text-primary font-bold">{s.tag}</span>
+                              <div className="text-xs font-black uppercase tracking-tight text-slate-900 group-hover/item:text-primary transition-colors">
+                                {s.title}
+                              </div>
+                            </div>
+                            <div className="text-[11px] text-slate-500 font-normal leading-relaxed mt-1">{s.desc}</div>
                           </div>
                         </Link>
                       ))}
-                      <div className="col-span-2 pt-4 border-t border-gray-50">
-                        <Link href="/services" className="text-[11px] font-black uppercase tracking-[0.2em] text-primary hover:underline">
-                          Tous les services <i className="fa fa-arrow-right ml-2"></i>
+                      <div className="col-span-2 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span className="font-mono text-[10px] text-slate-400">
+                          {"//"} ARCHITECTURE LOGICIELLE HAUTE DISPONIBILITÉ
+                        </span>
+                        <Link
+                          href="/services"
+                          className="text-[11px] font-black uppercase tracking-widest text-primary hover:text-primary-dark transition-colors inline-flex items-center"
+                        >
+                          Explorer les 4 services <i className="fa fa-arrow-right ml-2 text-[10px]"></i>
                         </Link>
                       </div>
                     </div>
@@ -115,11 +150,13 @@ export default function Navbar() {
                 </div>
               );
             })}
+
             <Link
               href="/reservation"
-              className="bg-primary text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest hover:bg-black hover:text-white transition-all shadow-xl shadow-primary/20"
+              className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest text-white bg-primary hover:bg-primary-dark transition-all shadow-lg shadow-primary/25 hover:shadow-primary/40 active:scale-95"
             >
-              Réserver
+              <span>Réserver</span>
+              <i className="fa fa-arrow-right ml-2 text-[10px]" aria-hidden="true"></i>
             </Link>
           </div>
 
@@ -127,7 +164,7 @@ export default function Navbar() {
           <div className="lg:hidden flex items-center space-x-3">
             <button
               className={`p-2 rounded-xl transition-colors ${
-                isHomeHero ? "text-white hover:bg-white/10" : "text-black hover:bg-gray-100"
+                isHomeHero ? "text-white hover:bg-white/10" : "text-slate-900 hover:bg-slate-100"
               }`}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Ouvrir le menu"
@@ -135,7 +172,7 @@ export default function Navbar() {
               <div className="w-6 h-5 relative flex flex-col justify-between">
                 <span
                   className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
-                    isMobileMenuOpen ? "rotate-45 translate-y-2.5" : ""
+                    isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
                   }`}
                 />
                 <span
@@ -145,7 +182,7 @@ export default function Navbar() {
                 />
                 <span
                   className={`w-full h-0.5 bg-current rounded-full transition-all duration-300 ${
-                    isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
+                    isMobileMenuOpen ? "-rotate-45 -translate-y-2.5" : ""
                   }`}
                 />
               </div>
@@ -155,39 +192,44 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         <div
-          className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl transition-all duration-500 origin-top ${
+          className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl transition-all duration-300 origin-top border-b border-slate-200 ${
             isMobileMenuOpen ? "opacity-100 scale-y-100 visible" : "opacity-0 scale-y-95 invisible"
           }`}
         >
-          <div className="container mx-auto px-6 py-10 flex flex-col space-y-8 max-h-[85vh] overflow-y-auto">
+          <div className="container mx-auto px-6 py-8 flex flex-col space-y-6 max-h-[85vh] overflow-y-auto">
             {navLinks.map((link) => {
               const isLinkActive = pathname === link.href;
 
               return (
-                <div key={link.name} className="border-b border-gray-50 pb-6 last:border-0 last:pb-0">
+                <div key={link.name} className="border-b border-slate-100 pb-4 last:border-0 last:pb-0">
                   <Link
                     href={link.href}
-                    className={`text-lg font-black uppercase tracking-widest flex justify-between items-center ${
-                      isLinkActive ? "text-primary" : "text-black"
+                    className={`text-base font-black uppercase tracking-wider flex justify-between items-center ${
+                      isLinkActive ? "text-primary" : "text-slate-900"
                     }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    {link.name}
-                    {isLinkActive && <div className="w-2 h-2 bg-primary rounded-full" />}
+                    <span>{link.name}</span>
+                    {isLinkActive && <span className="w-2 h-2 bg-primary rounded-full" />}
                   </Link>
                   {link.hasMega && (
-                    <div className="mt-6 grid grid-cols-1 gap-4">
+                    <div className="mt-4 grid grid-cols-1 gap-2.5">
                       {services.map((s) => (
                         <Link
                           key={s.href}
                           href={s.href}
-                          className="flex items-center space-x-4 p-4 bg-gray-50 rounded-2xl active:bg-gray-100 transition-colors"
+                          className="flex items-center space-x-3 p-3 bg-slate-50 hover:bg-slate-100 rounded-xl transition-colors"
                           onClick={() => setIsMobileMenuOpen(false)}
                         >
-                          <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-primary shadow-sm">
-                            <i className={`fa fa-${s.icon}`}></i>
+                          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-primary shadow-xs border border-slate-200/60 shrink-0">
+                            <i className={`fa fa-${s.icon} text-xs`}></i>
                           </div>
-                          <span className="text-xs font-black uppercase tracking-tight text-black/70">{s.title}</span>
+                          <div>
+                            <span className="text-xs font-black uppercase tracking-tight text-slate-800 block">
+                              {s.title}
+                            </span>
+                            <span className="text-[10px] text-slate-500 font-mono">{s.tag}</span>
+                          </div>
                         </Link>
                       ))}
                     </div>
@@ -197,10 +239,11 @@ export default function Navbar() {
             })}
             <Link
               href="/reservation"
-              className="bg-primary text-white px-6 py-5 rounded-2xl text-center font-black uppercase tracking-widest shadow-xl shadow-primary/20 active:scale-95 transition-transform"
+              className="bg-primary hover:bg-primary-dark text-white px-6 py-4 rounded-xl text-center font-black uppercase tracking-widest shadow-xl shadow-primary/25 active:scale-95 transition-all text-xs flex items-center justify-center space-x-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Réserver un projet
+              <span>Réserver un projet</span>
+              <i className="fa fa-arrow-right text-xs" aria-hidden="true"></i>
             </Link>
           </div>
         </div>
@@ -208,3 +251,4 @@ export default function Navbar() {
     </header>
   );
 }
+

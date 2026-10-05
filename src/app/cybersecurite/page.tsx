@@ -66,29 +66,40 @@ export default function CybersecurityService() {
   ]);
 
   return (
-    <div className="pt-40">
+    <div className="pt-28 md:pt-32">
       <JsonLd data={serviceSchema} />
       <JsonLd data={breadcrumbSchema} />
+
       {/* Page Header */}
-      <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">Audit & <br /> <span className="gradient-text">Cybersécurité.</span></h1>
-          <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+      <section className="bg-[#070b14] text-white py-16 md:py-24 mb-12 md:mb-16 relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 digital-grid-dark opacity-60 pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
+            <span>{"//"} SERVICE_04 • CYBER_DEFENSE</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+            Audit &amp; <span className="gradient-text">Cybersécurité.</span>
+          </h1>
+
+          <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
+            <Link href="/" className="hover:text-primary transition-colors">root</Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
+            <Link href="/services" className="hover:text-primary transition-colors">services</Link>
             <span>/</span>
-            <span className="text-primary">Cybersécurité</span>
+            <span className="text-primary font-bold">cybersecurite</span>
           </nav>
         </div>
       </section>
 
       {/* Content Section */}
-      <section className="pb-16 md:pb-32">
+      <section className="pb-16 md:pb-28">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col lg:flex-row gap-12 md:gap-20 items-center mb-16 md:mb-32">
-            <div className="lg:w-1/2 w-full h-[300px] md:h-[500px] relative">
-              <div className="rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl w-full h-full relative">
+          <div className="flex flex-col lg:flex-row gap-12 md:gap-16 items-center mb-16 md:mb-24">
+            <div className="lg:w-1/2 w-full h-[320px] md:h-[460px] relative">
+              <div className="rounded-3xl overflow-hidden shadow-2xl w-full h-full relative border border-slate-200">
                 <Image 
                   src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" 
                   alt="Audit & Cybersécurité" 
@@ -97,28 +108,44 @@ export default function CybersecurityService() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-white/80">
+                  <span>AUDIT_NODE: CASABLANCA_LAB // PENTEST_ACTIVE</span>
+                </div>
               </div>
             </div>
-            <div className="lg:w-1/2 order-1 lg:order-2">
-              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 md:mb-6 text-xs md:text-sm">Expertise de Sécurité Offensive</h6>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">Sécurisez vos actifs <br /> <span className="gradient-text">Contre toutes les menaces.</span></h2>
-              <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 md:mb-10">
+
+            <div className="lg:w-1/2">
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
+                <span>{"//"} EXPERTISE_OFFENSIVE_&amp;_DÉFENSIVE</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 leading-tight tracking-tighter text-slate-900 uppercase">
+                Sécurisez vos actifs <br />
+                <span className="gradient-text">Contre toutes les menaces.</span>
+              </h2>
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-8">
                 La sécurité n&apos;est pas une option, c&apos;est une fondation. Spécialisés en ingénierie de cyberdéfense, nous menons des audits de vulnérabilités approfondis, des tests d&apos;intrusion (pentesting) réalistes, et concevons des architectures logicielles &ldquo;Secure by Design&rdquo;. Protégez vos données et devancez les attaquants.
               </p>
-              <div className="bg-primary/5 p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-primary/10">
-                <p className="font-bold text-primary italic text-sm md:text-base">&ldquo;L&apos;élite de la cybersécurité issue d&apos;ingénieurs diplômés en cyberdéfense pour blinder votre entreprise et vos données critiques.&rdquo;</p>
+              <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+                <p className="font-bold text-slate-800 italic text-sm leading-relaxed">
+                  &ldquo;L&apos;élite de la cybersécurité issue d&apos;ingénieurs diplômés d&apos;État et certifiés Cisco CyberOps pour blinder votre entreprise et vos données critiques.&rdquo;
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {featuresList.map((f, i) => (
-              <div key={i} className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] border border-gray-100 shadow-xl hover:shadow-2xl transition-all group">
-                <div className="w-12 h-12 md:w-14 md:h-14 bg-gray-50 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8 group-hover:bg-primary group-hover:text-white transition-all">
-                  <i className="fa fa-shield-halved text-base md:text-xl"></i>
+              <div key={i} className="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+                <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-700 mb-6 group-hover:bg-primary group-hover:text-white transition-all shadow-xs">
+                  <i className="fa fa-shield-halved text-base"></i>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black mb-4 uppercase tracking-tighter">{f.title}</h3>
-                <p className="text-sm md:text-base text-foreground/80 leading-relaxed">{f.desc}</p>
+                <h3 className="text-xl font-black mb-3 uppercase tracking-tight text-slate-900 group-hover:text-primary transition-colors">
+                  {f.title}
+                </h3>
+                <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
+                  {f.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -126,32 +153,68 @@ export default function CybersecurityService() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-16 md:py-32 bg-gray-50">
+      <section className="py-20 md:py-28 bg-slate-50/80 digital-grid border-t border-slate-200/60">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 md:mb-24">
-            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Tarification Cybersécurité</h6>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Nos Forfaits <br /> <span className="gradient-text">D&apos;Audit Cyber.</span></h2>
+          <div className="text-center mb-16 md:mb-20 max-w-3xl mx-auto">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
+              <span>{"//"} OFFRES_AUDIT_CYBER</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tighter uppercase text-slate-900">
+              Nos Forfaits <br />
+              <span className="gradient-text">D&apos;Audit Cyber.</span>
+            </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 max-w-6xl mx-auto">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {plansList.map((plan, i) => (
-              <div key={i} className={`bg-white p-8 md:p-12 rounded-[2.5rem] md:rounded-[3.5rem] shadow-xl border ${plan.popular ? 'border-primary' : 'border-gray-100'} hover:-translate-y-4 transition-all duration-500 flex flex-col justify-between`}>
-                <div>
-                  <h4 className="text-xl md:text-2xl font-black uppercase mb-4 tracking-tighter">{plan.title}</h4>
-                  <p className="text-xs md:text-sm text-foreground/60 mb-6 md:mb-8 font-bold">{plan.desc}</p>
-                  <div className="flex items-baseline mb-8 md:mb-10">
-                    {!("isCustomPrice" in plan && plan.isCustomPrice) && <span className="text-xl md:text-2xl font-black text-primary mr-1">$</span>}
-                    <span className="text-3xl md:text-4xl font-black text-primary">{plan.price}</span>
+              <div 
+                key={i} 
+                className={`bg-white p-8 md:p-10 rounded-3xl shadow-md transition-all duration-300 flex flex-col justify-between relative hover:-translate-y-1 ${
+                  plan.popular ? 'border-2 border-primary shadow-xl shadow-primary/15' : 'border border-slate-200/80'
+                }`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white px-3.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm">
+                    RECOMMANDÉ
                   </div>
-                  <ul className="space-y-3 md:space-y-4 mb-10 md:mb-12">
+                )}
+
+                <div>
+                  <div className="flex justify-between items-center mb-3">
+                    <span className="font-mono text-[10px] text-slate-400 font-bold">PACK_0{i+1}</span>
+                    <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">VALIDÉ</span>
+                  </div>
+
+                  <h3 className="text-xl font-black uppercase mb-2 tracking-tight text-slate-900">{plan.title}</h3>
+                  <p className="text-xs text-slate-500 mb-6 font-medium">{plan.desc}</p>
+
+                  <div className="flex items-baseline mb-6 pb-6 border-b border-slate-100">
+                    {!("isCustomPrice" in plan && plan.isCustomPrice) && (
+                      <span className="text-xl font-black text-primary mr-1 font-mono">$</span>
+                    )}
+                    <span className="text-3xl md:text-4xl font-black text-slate-900 font-mono tracking-tight">{plan.price}</span>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
                     {plan.features.map((f, j) => (
-                      <li key={j} className="flex items-center space-x-3 md:space-x-4 text-xs md:text-sm font-bold text-foreground/70">
-                        <div className="w-4 h-4 md:w-5 md:h-5 bg-primary/10 rounded-full flex items-center justify-center text-primary text-[8px] md:text-[10px]"><i className="fa fa-check"></i></div>
+                      <li key={j} className="flex items-center space-x-3 text-xs font-semibold text-slate-700">
+                        <div className="w-4 h-4 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-[8px] shrink-0">
+                          <i className="fa fa-check"></i>
+                        </div>
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <Link href="/reservation" className={`w-full py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs text-center inline-block transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/30' : 'bg-black text-white hover:bg-primary'}`}>
+
+                <Link 
+                  href="/reservation" 
+                  className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-center inline-block transition-all ${
+                    plan.popular 
+                      ? 'bg-primary hover:bg-primary-dark text-white shadow-lg shadow-primary/25' 
+                      : 'bg-slate-900 hover:bg-primary text-white'
+                  }`}
+                >
                   Sélectionner ce Pack
                 </Link>
               </div>
@@ -161,11 +224,25 @@ export default function CybersecurityService() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-32 bg-black text-white relative overflow-hidden">
-        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-6xl font-black mb-8 md:mb-10 uppercase tracking-tighter leading-tight md:leading-none">VOS SYSTÈMES SONT-ILS <br /> <span className="text-primary">RÉELLEMENT SÉCURISÉS ?</span></h2>
-          <Link href="/reservation" className="bg-primary text-white px-8 md:px-12 py-5 md:py-6 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform inline-block shadow-2xl shadow-primary/30 text-xs md:text-base">
-            Planifier un Audit Cyber
+      <section className="py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden border-t border-white/10">
+        <div className="absolute inset-0 digital-dots-dark opacity-30 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-6">
+            <span>● PROTOCOLE_SÉCURITÉ</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 uppercase tracking-tighter leading-tight">
+            VOS SYSTÈMES SONT-ILS <br />
+            <span className="text-primary">RÉELLEMENT SÉCURISÉS ?</span>
+          </h2>
+          <p className="text-white/70 text-base md:text-lg mb-8 leading-relaxed max-w-xl mx-auto">
+            Planifiez un audit préventif avec nos ingénieurs certifiés et éliminez toute vulnérabilité avant son exploitation.
+          </p>
+          <Link 
+            href="/reservation" 
+            className="bg-primary hover:bg-primary-dark text-white px-8 md:px-10 py-4 rounded-full font-black uppercase tracking-widest transition-all shadow-xl shadow-primary/30 text-xs md:text-sm inline-flex items-center space-x-2"
+          >
+            <span>Planifier un Audit Cyber</span>
+            <i className="fa fa-arrow-right text-xs" aria-hidden="true"></i>
           </Link>
         </div>
       </section>

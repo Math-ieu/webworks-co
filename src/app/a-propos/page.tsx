@@ -53,26 +53,37 @@ export default function About() {
   ]);
 
   return (
-    <div className="pt-40">
+    <div className="pt-28 md:pt-32">
       <JsonLd data={breadcrumbSchema} />
+
       {/* 1. Page Header */}
-      <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">À Propos <br /> <span className="gradient-text">De Nous.</span></h1>
-          <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+      <section className="bg-[#070b14] text-white py-16 md:py-24 mb-12 md:mb-16 relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 digital-grid-dark opacity-60 pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
+            <span>{"//"} ADN_&amp;_INGÉNIERIE_LOGICIELLE</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+            À Propos <span className="gradient-text">De Nous.</span>
+          </h1>
+
+          <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
+            <Link href="/" className="hover:text-primary transition-colors">root</Link>
             <span>/</span>
-            <span className="text-primary">À Propos</span>
+            <span className="text-primary font-bold">a-propos</span>
           </nav>
         </div>
       </section>
 
       {/* 2. About Content */}
-      <section className="pb-16 md:pb-32">
+      <section className="pb-16 md:pb-28">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-20">
-            <div className="lg:w-1/2 relative w-full aspect-video lg:aspect-square h-[300px] md:h-[500px]">
-              <div className="relative z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl w-full h-full">
+          <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-16">
+            <div className="lg:w-1/2 relative w-full h-[320px] md:h-[460px]">
+              <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl w-full h-full border border-slate-200">
                 <Image 
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" 
                   alt="Webworks Excellence" 
@@ -80,22 +91,32 @@ export default function About() {
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-white/80">
+                  <span>LOC: 33.5898° N, 7.6330° W // HQ CASABLANCA</span>
+                </div>
               </div>
-              <div className="absolute -bottom-10 -right-10 w-48 h-48 md:w-64 md:h-64 bg-primary/20 rounded-full blur-3xl -z-0" />
             </div>
+
             <div className="lg:w-1/2">
-              <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Histoire</h6>
-              <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 md:mb-8 leading-tight md:leading-none tracking-tighter uppercase">L&apos;excellence <br /> <span className="gradient-text">En Devenir.</span></h2>
-              <p className="text-lg md:text-xl text-foreground/80 mb-8 md:mb-10 leading-relaxed">
-                3 ingénieurs diplômés d&apos;État en Génie Informatique, IA et Cyberdéfense, nous combinons nos expertises pour vous offrir des solutions logicielles d&apos;élite, conçues avec la plus haute rigueur technique et sécurisées par design.
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
+                <span>{"//"} NOTRE_PARCOURS</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 leading-tight tracking-tighter text-slate-900 uppercase">
+                L&apos;excellence <br />
+                <span className="gradient-text">En Action.</span>
+              </h2>
+              <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed">
+                3 ingénieurs diplômés d&apos;État en Génie Informatique, IA et Cyberdéfense, nous unissons nos expertises pour offrir aux entreprises des solutions logicielles d&apos;élite, conçues avec la plus haute rigueur technique et sécurisées par design dès leur conception.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
                 {highlightsList.map((text, i) => (
-                  <div key={i} className="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl md:rounded-2xl">
-                    <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
-                      <i className="fa fa-check text-primary text-[10px]"></i>
+                  <div key={i} className="flex items-center space-x-3 p-3.5 bg-slate-50 rounded-xl border border-slate-200/60">
+                    <div className="w-6 h-6 bg-primary/10 rounded-lg flex items-center justify-center text-primary shrink-0">
+                      <i className="fa fa-check text-[10px]"></i>
                     </div>
-                    <span className="font-bold text-sm md:text-base">{text}</span>
+                    <span className="font-bold text-xs text-slate-800 uppercase tracking-wider">{text}</span>
                   </div>
                 ))}
               </div>
@@ -105,14 +126,14 @@ export default function About() {
       </section>
 
       {/* 3. Fact Section */}
-      <section className="py-16 md:py-24 bg-black text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
+      <section className="py-20 md:py-24 bg-[#070b14] text-white relative overflow-hidden border-y border-white/10">
+        <div className="absolute inset-0 digital-dots-dark opacity-35 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-4xl mx-auto">
             {factsList.map((fact, idx) => (
-              <div key={idx}>
-                <div className="text-3xl md:text-5xl font-black text-primary mb-1 md:mb-2">{fact.value}</div>
-                <div className="text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] text-white/40">{fact.label}</div>
+              <div key={idx} className="p-6 rounded-2xl bg-white/5 border border-white/10">
+                <div className="text-4xl md:text-5xl font-black font-mono tracking-tight text-white mb-2">{fact.value}</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-white/50">{fact.label}</div>
               </div>
             ))}
           </div>
@@ -120,55 +141,75 @@ export default function About() {
       </section>
 
       {/* 4. Team Section */}
-      <section className="py-16 md:py-32">
+      <section className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 md:mb-24">
-            <h6 className="text-primary font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-4 text-xs md:text-sm">Notre Équipe</h6>
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight md:leading-none tracking-tighter uppercase">Nos <span className="gradient-text">Développeurs.</span></h2>
+          <div className="text-center mb-16 md:mb-20 max-w-3xl mx-auto">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
+              <span>{"//"} INGÉNIEURS_CERTIFIÉS</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tighter uppercase text-slate-900">
+              Nos <span className="gradient-text">Experts.</span>
+            </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
             {teamMembers.map((member, idx) => (
-              <div key={idx} className="text-center group">
+              <div 
+                key={idx} 
+                className="group rounded-3xl p-6 md:p-8 bg-slate-50/70 border border-slate-200/80 hover:border-primary/40 hover:bg-white hover:shadow-xl transition-all duration-300 text-center"
+              >
                 <Link href={`/equipe/${member.slug}`} className="block">
-                  <div className="w-64 h-64 md:w-72 md:h-72 rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl mx-auto mb-8 md:mb-10 transition-transform group-hover:scale-105 duration-500 relative">
-                    <Image 
-                      src={member.img} 
-                      alt={member.name} 
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 300px"
-                    />
+                  <div className="relative mb-6 inline-block">
+                    <div className="w-56 h-56 md:w-64 md:h-64 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg mx-auto relative border border-slate-200">
+                      <Image 
+                        src={member.img} 
+                        alt={member.name} 
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 300px"
+                      />
+                    </div>
+                    <div className="absolute -bottom-3 -right-3 bg-primary text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-lg border border-white/20">
+                      <i className="fa fa-code text-xs"></i>
+                    </div>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-black mb-2 uppercase tracking-tighter transition-colors group-hover:text-primary">{member.name}</h3>
+                  <h3 className="text-xl md:text-2xl font-black mb-1 uppercase tracking-tight text-slate-900 group-hover:text-primary transition-colors">
+                    {member.name}
+                  </h3>
                 </Link>
-                <p className="text-primary font-bold uppercase tracking-widest text-[10px] md:text-xs mb-6">{member.role}</p>
-                <div className="flex flex-col items-center space-y-6">
-                  <div className="flex justify-center space-x-3 md:space-x-4">
+
+                <p className="text-primary font-mono font-bold uppercase tracking-wider text-xs mb-6">
+                  {member.role}
+                </p>
+
+                <div className="flex flex-col items-center space-y-4 pt-4 border-t border-slate-200/60">
+                  <div className="flex justify-center space-x-3">
                     <a 
                       href={member.linkedin} 
                       target="_blank" 
                       rel="nofollow noopener noreferrer"
                       aria-label={`Profil LinkedIn de ${member.name}`}
-                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all shadow-sm"
+                      className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-xs text-slate-700"
                     >
-                      <i className="fab fa-linkedin-in text-sm md:text-base" aria-hidden="true"></i>
+                      <i className="fab fa-linkedin-in text-sm" aria-hidden="true"></i>
                     </a>
                     <a 
                       href={member.github} 
                       target="_blank" 
                       rel="nofollow noopener noreferrer"
                       aria-label={`Profil GitHub de ${member.name}`}
-                      className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-gray-50 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm"
+                      className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all shadow-xs text-slate-700"
                     >
-                      <i className="fab fa-github text-sm md:text-base" aria-hidden="true"></i>
+                      <i className="fab fa-github text-sm" aria-hidden="true"></i>
                     </a>
                   </div>
                   <Link 
                     href={`/equipe/${member.slug}`}
                     aria-label={`Voir le profil complet de ${member.name}`}
-                    className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
+                    className="font-mono text-xs uppercase tracking-widest text-slate-500 hover:text-primary transition-colors inline-flex items-center space-x-1"
                   >
-                    Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]" aria-hidden="true"></i>
+                    <span>Voir le profil</span>
+                    <i className="fa fa-arrow-right text-[9px]" aria-hidden="true"></i>
                   </Link>
                 </div>
               </div>

@@ -44,20 +44,41 @@ export default function Team() {
   ]);
 
   return (
-    <div className="pt-32 md:pt-40 pb-16 md:pb-32">
+    <div className="pt-28 md:pt-32 pb-20 md:pb-32">
       <JsonLd data={breadcrumbSchema} />
-      <section className="container mx-auto px-4 md:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24">
-          <h1 className="text-4xl md:text-6xl font-black mb-4 md:mb-6 uppercase tracking-tighter">L&apos;équipe <br className="md:hidden" /> <span className="gradient-text">Webworks.</span></h1>
-          <p className="text-base md:text-xl text-foreground/60 leading-relaxed font-bold">Des experts passionnés par le code et l&apos;innovation, unis pour la réussite de vos projets.</p>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16">
+      {/* Page Header */}
+      <section className="bg-[#070b14] text-white py-16 md:py-24 mb-16 md:mb-20 relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 digital-grid-dark opacity-60 pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
+            <span>{"//"} INGÉNIEURS_DIPLÔMÉS_D_ÉTAT</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+            L&apos;équipe <span className="gradient-text">Webworks.</span>
+          </h1>
+
+          <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
+            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <span>/</span>
+            <span className="text-primary font-bold">equipe</span>
+          </nav>
+        </div>
+      </section>
+
+      <section className="container mx-auto px-4 md:px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
           {teamMembers.map((member, idx) => (
-            <div key={idx} className="text-center group">
+            <div 
+              key={idx} 
+              className="group rounded-3xl p-6 md:p-8 bg-slate-50/70 border border-slate-200/80 hover:border-primary/40 hover:bg-white hover:shadow-xl transition-all duration-300 text-center"
+            >
               <Link href={`/equipe/${member.slug}`} className="block">
-                <div className="relative mb-6 md:mb-8 inline-block">
-                  <div className="w-48 h-48 md:w-64 md:h-64 rounded-[2.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl transition-transform group-hover:scale-105 duration-500 relative">
+                <div className="relative mb-6 inline-block">
+                  <div className="w-56 h-56 md:w-64 md:h-64 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg mx-auto relative border border-slate-200">
                     <Image 
                       src={member.img} 
                       alt={member.name} 
@@ -66,22 +87,27 @@ export default function Team() {
                       sizes="(max-width: 768px) 100vw, 300px"
                     />
                   </div>
-                  <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 bg-primary text-white p-3 md:p-4 rounded-xl md:rounded-2xl shadow-xl">
-                    <i className="fa fa-code text-sm md:text-base"></i>
+                  <div className="absolute -bottom-3 -right-3 bg-primary text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-lg border border-white/20">
+                    <i className="fa fa-code text-xs"></i>
                   </div>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black mb-1 md:mb-2 uppercase tracking-tighter transition-colors group-hover:text-primary">{member.name}</h3>
+                <h3 className="text-xl md:text-2xl font-black mb-1 uppercase tracking-tight text-slate-900 group-hover:text-primary transition-colors">
+                  {member.name}
+                </h3>
               </Link>
-              <p className="text-primary font-black mb-4 md:mb-6 uppercase tracking-widest text-[10px] md:text-xs">{member.role}</p>
+
+              <p className="text-primary font-mono font-bold uppercase tracking-wider text-xs mb-6">
+                {member.role}
+              </p>
               
-              <div className="flex flex-col items-center space-y-6">
+              <div className="flex flex-col items-center space-y-4 pt-4 border-t border-slate-200/60">
                 <div className="flex justify-center space-x-3">
                   <a 
                     href={member.linkedin} 
                     target="_blank" 
                     rel="nofollow noopener noreferrer"
                     aria-label={`Profil LinkedIn de ${member.name}`}
-                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all shadow-sm"
+                    className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-xs text-slate-700"
                   >
                     <i className="fab fa-linkedin-in text-sm" aria-hidden="true"></i>
                   </a>
@@ -90,7 +116,7 @@ export default function Team() {
                     target="_blank" 
                     rel="nofollow noopener noreferrer"
                     aria-label={`Profil GitHub de ${member.name}`}
-                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm"
+                    className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all shadow-xs text-slate-700"
                   >
                     <i className="fab fa-github text-sm" aria-hidden="true"></i>
                   </a>
@@ -98,9 +124,10 @@ export default function Team() {
                 <Link 
                   href={`/equipe/${member.slug}`}
                   aria-label={`Voir le profil complet de ${member.name}`}
-                  className="text-[10px] md:text-xs font-black uppercase tracking-widest text-foreground/40 hover:text-primary transition-colors flex items-center group-hover:translate-x-1 duration-300"
+                  className="font-mono text-xs uppercase tracking-widest text-slate-500 hover:text-primary transition-colors inline-flex items-center space-x-1"
                 >
-                  Voir le profil <i className="fa fa-arrow-right ml-2 text-[8px]" aria-hidden="true"></i>
+                  <span>Voir le profil détaillé</span>
+                  <i className="fa fa-arrow-right text-[9px]" aria-hidden="true"></i>
                 </Link>
               </div>
             </div>

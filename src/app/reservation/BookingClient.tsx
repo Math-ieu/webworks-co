@@ -43,15 +43,25 @@ export default function BookingClient() {
   }
 
   return (
-    <div className="pt-40">
+    <div className="pt-28 md:pt-32">
       {/* 1. Page Header */}
-      <section className="bg-gray-50 py-16 md:py-24 mb-12 md:mb-20">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-4 md:mb-6">Réservez <br /> <span className="gradient-text">Votre Place.</span></h1>
-          <nav className="flex justify-center space-x-4 text-[10px] md:text-sm font-bold uppercase tracking-widest text-foreground/40">
-            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
+      <section className="bg-[#070b14] text-white py-16 md:py-24 mb-12 md:mb-16 relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 digital-grid-dark opacity-60 pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
+            <span>{"//"} CONSULTATION_STRATÉGIQUE_OFFERTE</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+            Réservez <span className="gradient-text">Votre Place.</span>
+          </h1>
+
+          <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
+            <Link href="/" className="hover:text-primary transition-colors">root</Link>
             <span>/</span>
-            <span className="text-primary">Réservation</span>
+            <span className="text-primary font-bold">reservation</span>
           </nav>
         </div>
       </section>
@@ -59,56 +69,165 @@ export default function BookingClient() {
       {/* 2. Booking Section */}
       <section className="pb-16 md:pb-32">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="bg-black rounded-[2.5rem] md:rounded-[4rem] p-8 md:p-24 relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full -mr-48 -mt-48 blur-[100px]" />
-            <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-20 relative z-10">
+          <div className="bg-[#070b14] rounded-3xl md:rounded-[3rem] p-8 md:p-16 lg:p-20 relative overflow-hidden shadow-2xl border border-white/10">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute inset-0 digital-grid-dark opacity-30 pointer-events-none" />
+
+            <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-16 relative z-10">
               <div className="lg:w-1/2">
-                <h2 className="text-white text-4xl md:text-7xl font-black leading-tight md:leading-none tracking-tighter mb-6 md:mb-8 uppercase">Planifiez <br /> <span className="text-primary">Maintenant.</span></h2>
-                <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-8 md:mb-10">
-                  Remplissez le formulaire ci-dessous pour réserver une consultation ou une intervention technique. Notre équipe vous répondra en moins de 24h.
+                <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-6">
+                  <span>● CADRAGE_TECHNIQUE</span>
+                </div>
+                <h2 className="text-white text-4xl sm:text-5xl md:text-7xl font-black leading-tight tracking-tighter mb-6 uppercase">
+                  Planifiez <br /> <span className="text-primary">Maintenant.</span>
+                </h2>
+                <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8">
+                  Remplissez le formulaire ci-dessous pour réserver un échange d&apos;ingénierie ou planifier une intervention technique. Nos ingénieurs diplômés d&apos;État vous répondent sous 24h ouvrées.
                 </p>
-                <div className="flex items-center space-x-4 md:space-x-6">
-                  <div className="w-12 h-12 md:w-16 md:h-16 bg-primary/20 rounded-xl md:rounded-2xl flex items-center justify-center text-primary text-xl md:text-2xl">
+
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary text-xl shrink-0">
                     <i className="fa fa-phone-alt"></i>
                   </div>
-                  <div className="text-white">
-                    <div className="text-[10px] md:text-xs font-black uppercase tracking-widest text-white/40 mb-1">Appel Direct</div>
-                    <div className="text-xl md:text-2xl font-black">+212 6 69 37 26 03</div>
+                  <div>
+                    <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-white/50 mb-0.5">
+                      Ligne Directe
+                    </div>
+                    <a href="tel:+212669372603" className="text-xl md:text-2xl font-mono font-black text-white hover:underline">
+                      +212 6 69 37 26 03
+                    </a>
                   </div>
                 </div>
               </div>
+
               <div className="lg:w-1/2 w-full">
-                <div className="bg-white p-8 md:p-14 rounded-[2rem] md:rounded-[3.5rem] shadow-2xl">
+                <div className="bg-white/95 backdrop-blur-xl p-6 md:p-10 rounded-3xl shadow-2xl border border-white/30">
+                  {/* Console Header */}
+                  <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+                      <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://booking-engine</span>
+                    </div>
+                    <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                      TLS_ENCRYPTED
+                    </span>
+                  </div>
+
                   {sent ? (
-                    <div className="text-center py-10 md:py-10 animate-in fade-in zoom-in duration-500">
-                      <div className="w-16 h-16 md:w-20 md:h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8 text-2xl md:text-3xl">
+                    <div className="text-center py-10 md:py-12 animate-in fade-in zoom-in duration-500">
+                      <div className="w-16 h-16 bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl">
                         <i className="fa fa-check"></i>
                       </div>
-                      <h3 className="text-xl md:text-2xl font-black mb-4 uppercase">Demande Reçue !</h3>
-                      <p className="text-foreground/60 font-bold mb-8 text-sm md:text-base">Nous reviendrons vers vous très bientôt.</p>
-                      <button onClick={() => setSent(false)} className="text-primary font-black uppercase tracking-widest text-[10px] md:text-xs underline">Nouvelle réservation</button>
+                      <div className="font-mono text-xs uppercase tracking-widest text-emerald-600 font-bold mb-2">
+                        {"//"} RÉSERVATION_CONFIRMÉE
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-black mb-3 uppercase tracking-tight text-slate-900">Demande Reçue !</h3>
+                      <p className="text-slate-600 font-medium mb-8 text-sm md:text-base max-w-sm mx-auto">
+                        Merci pour votre confiance. Nous reviendrons vers vous sous 24h pour caler le créneau.
+                      </p>
+                      <button 
+                        onClick={() => setSent(false)} 
+                        className="text-primary font-black uppercase tracking-widest text-xs underline"
+                      >
+                        Nouvelle réservation
+                      </button>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                        <input name="name" required type="text" placeholder="Nom" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
-                        <input name="email" required type="email" placeholder="Email" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                            Nom *
+                          </label>
+                          <input 
+                            name="name" 
+                            required 
+                            type="text" 
+                            placeholder="Votre Nom" 
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800" 
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                            Email *
+                          </label>
+                          <input 
+                            name="email" 
+                            required 
+                            type="email" 
+                            placeholder="votre@email.com" 
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800" 
+                          />
+                        </div>
                       </div>
-                      <input name="subject" required type="text" placeholder="Objet de votre demande" className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" />
-                      <select name="service" required className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold appearance-none text-sm md:text-base">
-                        <option value="">Type de Service</option>
-                        <option value="Web">Développement Web</option>
-                        <option value="Mobile">Développement Mobile</option>
-                        <option value="Desktop">IA & Logiciels Métiers</option>
-                        <option value="Logiciel">Audit & Cybersécurité</option>
-                      </select>
-                      <textarea name="message" required rows={4} placeholder="Détails de votre demande..." className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold resize-none text-sm md:text-base"></textarea>
-                      {error && <p className="text-red-500 font-bold text-xs md:text-sm">{error}</p>}
+
+                      <div>
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                          Objet de la demande *
+                        </label>
+                        <input 
+                          name="subject" 
+                          required 
+                          type="text" 
+                          placeholder="Ex: Cadrage nouveau projet SaaS..." 
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800" 
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                          Service concerné *
+                        </label>
+                        <select 
+                          name="service" 
+                          required 
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800"
+                        >
+                          <option value="">Sélectionnez un domaine d&apos;expertise</option>
+                          <option value="Web">Développement Web (Next.js / SaaS / E-commerce)</option>
+                          <option value="Mobile">Applications Mobiles (iOS &amp; Android)</option>
+                          <option value="Desktop">IA &amp; Logiciels Métiers (LLM / RAG / Big Data)</option>
+                          <option value="Logiciel">Audit &amp; Cybersécurité (Pentest / OWASP)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+                          Détails du projet *
+                        </label>
+                        <textarea 
+                          name="message" 
+                          required 
+                          rows={4} 
+                          placeholder="Décrivez vos contraintes, objectifs et délais estimés..." 
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium resize-none text-sm text-slate-800"
+                        ></textarea>
+                      </div>
+
+                      {error && (
+                        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 font-mono text-xs">
+                          [ERREUR]: {error}
+                        </div>
+                      )}
+
                       <button 
                         disabled={loading}
-                        className="w-full bg-primary text-white py-4 md:py-6 rounded-xl md:rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/30 disabled:opacity-50 text-xs md:text-sm"
+                        type="submit"
+                        className="w-full bg-primary hover:bg-primary-dark text-white py-3.5 rounded-xl font-black uppercase tracking-widest transition-all shadow-xl shadow-primary/25 hover:shadow-primary/40 active:scale-98 disabled:opacity-50 text-xs flex items-center justify-center space-x-2"
                       >
-                        {loading ? "Traitement..." : "Confirmer la Réservation"}
+                        {loading ? (
+                          <>
+                            <i className="fa fa-spinner fa-spin text-xs"></i>
+                            <span>Traitement...</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Confirmer la Réservation</span>
+                            <i className="fa fa-arrow-right text-xs"></i>
+                          </>
+                        )}
                       </button>
                     </form>
                   )}

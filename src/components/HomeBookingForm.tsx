@@ -44,61 +44,121 @@ export default function HomeBookingForm() {
 
   if (sent) {
     return (
-      <div className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-2xl text-center py-12 animate-in fade-in zoom-in duration-500">
-        <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+      <div className="bg-white/95 backdrop-blur-xl p-8 md:p-10 rounded-3xl shadow-2xl text-center py-12 animate-in fade-in zoom-in duration-500 border border-white/20">
+        <div className="w-16 h-16 bg-emerald-500/10 text-emerald-600 rounded-2xl border border-emerald-500/20 flex items-center justify-center mx-auto mb-6 text-2xl shadow-sm">
           <i className="fa fa-check"></i>
         </div>
-        <h3 className="text-xl md:text-2xl font-black mb-4 uppercase">Message Envoyé !</h3>
-        <p className="text-foreground/60 font-bold mb-8 text-sm md:text-base">Merci pour votre confiance. Nous vous recontacterons très prochainement.</p>
+        <div className="font-mono text-xs uppercase tracking-widest text-emerald-600 font-bold mb-2">
+          {"//"} TRANSMISSION RÉUSSIE
+        </div>
+        <h3 className="text-xl md:text-2xl font-black mb-3 uppercase tracking-tight text-slate-900">Message Envoyé !</h3>
+        <p className="text-slate-600 font-medium mb-8 text-sm md:text-base max-w-sm mx-auto">
+          Merci pour votre confiance. Nos ingénieurs vous recontacteront sous 24h ouvrées.
+        </p>
         <button 
           onClick={() => setSent(false)} 
-          className="text-primary font-black uppercase tracking-widest text-xs underline"
+          className="text-primary font-black uppercase tracking-widest text-xs hover:text-primary-dark underline inline-flex items-center space-x-1"
         >
-          Envoyer un autre message
+          <span>Envoyer une autre demande</span>
+          <i className="fa fa-arrow-right text-[10px]"></i>
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-2xl space-y-4 md:space-y-6">
-      <input 
-        name="name"
-        required
-        type="text" 
-        placeholder="Votre Nom"
-        className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" 
-      />
-      <input 
-        name="email"
-        required
-        type="email" 
-        placeholder="Votre Email"
-        className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" 
-      />
-      <input 
-        name="subject"
-        required
-        type="text" 
-        placeholder="Objet de votre demande"
-        className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold text-sm md:text-base" 
-      />
-      <textarea 
-        name="message"
-        required
-        rows={4} 
-        placeholder="Votre Projet..."
-        className="w-full bg-gray-50 border-none rounded-xl md:rounded-2xl py-4 md:py-5 px-6 md:px-8 outline-none focus:ring-2 focus:ring-primary/20 transition-all font-bold resize-none text-sm md:text-base"
-      ></textarea>
-      
-      {error && <p className="text-red-500 font-bold text-xs">{error}</p>}
-      
-      <button 
-        disabled={loading}
-        className="w-full bg-primary text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-widest hover:bg-black transition-all shadow-xl shadow-primary/30 text-xs md:text-sm disabled:opacity-50"
-      >
-        {loading ? "Envoi..." : "Envoyer"}
-      </button>
-    </form>
+    <div className="relative rounded-3xl bg-white/95 backdrop-blur-xl p-6 md:p-10 shadow-2xl border border-white/30">
+      {/* Console Window Header */}
+      <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+        <div className="flex items-center space-x-2">
+          <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
+          <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
+          <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://request-project</span>
+        </div>
+        <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+          TLS_ENCRYPTED
+        </span>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+            Nom complet *
+          </label>
+          <input 
+            name="name"
+            required
+            type="text" 
+            placeholder="Ex: Sarah Benjelloun"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800 placeholder:text-slate-400" 
+          />
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+            Adresse email *
+          </label>
+          <input 
+            name="email"
+            required
+            type="email" 
+            placeholder="sarah@entreprise.com"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800 placeholder:text-slate-400" 
+          />
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+            Objet de la mission *
+          </label>
+          <input 
+            name="subject"
+            required
+            type="text" 
+            placeholder="Ex: Refonte SaaS, Application Mobile, Audit Cyber..."
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800 placeholder:text-slate-400" 
+          />
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
+            Détails de votre besoin *
+          </label>
+          <textarea 
+            name="message"
+            required
+            rows={4} 
+            placeholder="Décrivez les objectifs, contraintes techniques et délais estimés de votre projet..."
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium resize-none text-sm text-slate-800 placeholder:text-slate-400"
+          ></textarea>
+        </div>
+        
+        {error && (
+          <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 font-mono text-xs">
+            [ERREUR]: {error}
+          </div>
+        )}
+        
+        <button 
+          disabled={loading}
+          type="submit"
+          className="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-black uppercase tracking-widest transition-all shadow-xl shadow-primary/25 hover:shadow-primary/40 active:scale-98 text-xs disabled:opacity-50 flex items-center justify-center space-x-2"
+        >
+          {loading ? (
+            <>
+              <i className="fa fa-spinner fa-spin text-xs"></i>
+              <span>Transmission en cours...</span>
+            </>
+          ) : (
+            <>
+              <span>Transmettre la demande de projet</span>
+              <i className="fa fa-arrow-right text-xs"></i>
+            </>
+          )}
+        </button>
+      </form>
+    </div>
   );
 }
+
