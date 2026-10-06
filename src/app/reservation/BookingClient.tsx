@@ -110,9 +110,6 @@ export default function BookingClient() {
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
                       <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://booking-engine</span>
                     </div>
-                    <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                      TLS_ENCRYPTED
-                    </span>
                   </div>
 
                   {sent ? (
