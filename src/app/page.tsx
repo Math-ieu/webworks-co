@@ -98,7 +98,7 @@ const servicesList = [
 const factsList = [
   { label: "Années d'Expérience", value: "5", tag: "EXP_LEVEL", icon: "check" },
   { label: "Ingénieurs Experts", value: "3", tag: "CERTIFIED_TEAM", icon: "users-gear" },
-  { label: "Projets Réalisés", value: "+200", tag: "CUMULATIVE_REPOS", icon: "code-branch" },
+  { label: "Projets Réalisés", value: "+200", tag: "CUMULATIVE_PROJECTS", icon: "code-branch" },
 ];
 
 export default function Home() {
