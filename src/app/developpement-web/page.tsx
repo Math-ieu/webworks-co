@@ -186,7 +186,6 @@ export default function WebService() {
                 <div>
                   <div className="flex justify-between items-center mb-3">
                     <span className="font-mono text-[10px] text-slate-400 font-bold">FORMULE_0{i+1}</span>
-                    <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">CLEF EN MAIN</span>
                   </div>
 
                   <h3 className="text-xl font-black uppercase mb-2 tracking-tight text-slate-900">{plan.title}</h3>
