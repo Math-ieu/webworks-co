@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
+import PricingSection from "@/components/PricingSection";
+import FaqSection from "@/components/FaqSection";
+import { mobilePlans } from "@/data/pricing";
+import { mobileFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
-  title: "Applications Mobiles | Webworks & Consulting",
+  title: "Création d'Applications Mobiles au Maroc & International | Webworks & Co",
   description:
-    "Création d'applications mobiles iOS & Android (React Native, Flutter) au Maroc et à l'international. Solutions mobiles performantes, fluides et sécurisées.",
+    "Développement d'applications mobiles iOS & Android (React Native, Flutter) à Casablanca, au Maroc et à l'international. Déploiement App Store et Google Play garanti.",
   alternates: {
     canonical: "https://www.webworks-co.dev/developpement-mobile",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/developpement-mobile",
+      "fr-FR": "https://www.webworks-co.dev/developpement-mobile",
+      "x-default": "https://www.webworks-co.dev/developpement-mobile",
+    },
   },
   openGraph: {
-    title: "Applications Mobiles | Webworks & Consulting",
+    title: "Applications Mobiles au Maroc & International | Webworks & Co",
     description:
-      "Votre agence web pour la création d'applications mobiles performantes. Un service informatique mobile d'élite au Maroc et à l'international.",
+      "Votre agence à Casablanca pour concevoir des applications mobiles performantes (iOS & Android). Présence au Maroc et déploiement mondial.",
     url: "https://www.webworks-co.dev/developpement-mobile",
     siteName: "Webworks & Consulting",
     images: [
@@ -24,32 +33,29 @@ export const metadata: Metadata = {
         alt: "Applications Mobiles - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Applications Mobiles | Webworks & Consulting",
+    title: "Applications Mobiles au Maroc & International | Webworks & Co",
     description:
-      "Votre agence web pour votre service informatique mobile : applications iOS & Android avec React Native au Maroc et ailleurs.",
+      "Création d'applications iOS & Android performantes (React Native, Flutter) au Maroc et à l'international.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
 const featuresList = [
-  { title: "iOS & Android", desc: "Développement natif ou hybride (React Native/Flutter) pour une présence totale." },
-  { title: "Interface Intuitive", desc: "UX/UI design pensé pour la simplicité et l'engagement utilisateur." },
-  { title: "Notifications Push", desc: "Gardez le contact avec vos utilisateurs en temps réel." },
-  { title: "Mode Hors-ligne", desc: "Fonctionnalités accessibles même sans connexion internet." },
-  { title: "Paiement Mobile", desc: "Intégration sécurisée des solutions de paiement locales et internationales." },
-  { title: "Maintenance App", desc: "Surveillance constante et mises à jour pour les nouveaux OS." },
+  { title: "iOS & Android Multiplateforme", desc: "Développement natif ou cross-platform (React Native/Flutter) pour une présence totale." },
+  { title: "Interface Intuitive & Ergonomie", desc: "Design UX/UI soigné, optimisé pour les usages mobiles modernes au Maroc et dans le monde." },
+  { title: "Notifications Push Ciblées", desc: "Engagement utilisateur en temps réel et fidélisation proactive." },
+  { title: "Mode Hors-ligne Résilient", desc: "Expérience fluide même en cas de connectivité réseau intermittente." },
+  { title: "Paiement Mobile Local & Global", desc: "Intégration sécurisée des passerelles marocaines (CMI) et globales (Apple Pay, Google Pay, Stripe)." },
+  { title: "Maintenance & Évolutivité Continue", desc: "Suivi continu, optimisations de versions et conformité aux exigences des stores d'apps." },
 ];
 
-const plansList = [
-  { title: "Pack MVP", price: "1000", desc: "Testez votre idée rapidement.", features: ["Plateforme unique (Android ou iOS)", "Fonctions de base", "Design UI standard", "Déploiement Store"], popular: false },
-  { title: "Pack Premium", price: "1800", desc: "Une application complète.", features: ["Multi-plateforme (iOS & Android)", "Notifications Push", "Paiement in-app", "Maintenance 3 mois"], popular: true },
-  { title: "Pack Enterprise", price: "Contact", desc: "Solution métier globale.", features: ["Synchronisation Backend", "Mode hors-ligne avancé", "Sécurité biométrique", "Support dédié"], popular: false },
-];
+
 
 export default function MobileService() {
   const serviceSchema = getServiceSchema({
@@ -155,75 +161,23 @@ export default function MobileService() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 md:py-28 bg-slate-50/80 digital-grid border-t border-slate-200/60">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 md:mb-20 max-w-3xl mx-auto">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-              <span>{"//"} FORFAITS_MOBILES</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tighter uppercase text-slate-900">
-              Nos Solutions <br />
-              <span className="gradient-text">Apps Mobiles.</span>
-            </h2>
-          </div>
+      <PricingSection
+        tag="// FORFAITS_MOBILES"
+        title="Nos Formules"
+        highlight="Apps Mobiles."
+        description="Des forfaits tout compris (iOS & Android) pour startups, PME et grands comptes au Maroc et à l'international."
+        plans={mobilePlans}
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {plansList.map((plan, i) => (
-              <div 
-                key={i} 
-                className={`bg-white p-8 md:p-10 rounded-3xl shadow-md transition-all duration-300 flex flex-col justify-between relative hover:-translate-y-1 ${
-                  plan.popular ? 'border-2 border-primary shadow-xl shadow-primary/15' : 'border border-slate-200/80'
-                }`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white px-3.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm">
-                    RECOMMANDÉ
-                  </div>
-                )}
-
-                <div>
-                  <div className="flex justify-between items-center mb-3">
-                    <span className="font-mono text-[10px] text-slate-400 font-bold">APP_PACK_0{i+1}</span>
-                    <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">CROSS-PLATFORM</span>
-                  </div>
-
-                  <h3 className="text-xl font-black uppercase mb-2 tracking-tight text-slate-900">{plan.title}</h3>
-                  <p className="text-xs text-slate-500 mb-6 font-medium">{plan.desc}</p>
-
-                  <div className="flex items-baseline mb-6 pb-6 border-b border-slate-100">
-                    {plan.price !== "Contact" && (
-                      <span className="text-xl font-black text-primary mr-1 font-mono">$</span>
-                    )}
-                    <span className="text-3xl md:text-4xl font-black text-slate-900 font-mono tracking-tight">{plan.price}</span>
-                  </div>
-
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((f, j) => (
-                      <li key={j} className="flex items-center space-x-3 text-xs font-semibold text-slate-700">
-                        <div className="w-4 h-4 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-[8px] shrink-0">
-                          <i className="fa fa-check"></i>
-                        </div>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link 
-                  href="/reservation" 
-                  className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-center inline-block transition-all ${
-                    plan.popular 
-                      ? 'bg-primary hover:bg-primary-dark text-white shadow-lg shadow-primary/25' 
-                      : 'bg-slate-900 hover:bg-primary text-white'
-                  }`}
-                >
-                  Lancer mon App
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* FAQ Section */}
+      <JsonLd data={getFAQSchema(mobileFaqs)} />
+      <FaqSection 
+        badge="// FAQ_SERVICE" 
+        title="Questions Fréquentes" 
+        highlight="Développement Mobile."
+        description="Technologies cross-platform (React Native / Flutter), soumission App Store, mode offline et modes de paiement."
+        faqs={mobileFaqs} 
+      />
 
       {/* CTA Section */}
       <section className="py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden border-t border-white/10">

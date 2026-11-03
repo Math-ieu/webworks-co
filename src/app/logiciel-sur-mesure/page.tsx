@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
+import PricingSection from "@/components/PricingSection";
+import FaqSection from "@/components/FaqSection";
+import { aiPlans } from "@/data/pricing";
+import { aiFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
-  title: "Intelligence Artificielle & Applications Métiers | Webworks & Consulting",
+  title: "IA & Logiciels Métiers sur Mesure au Maroc & International | Webworks & Co",
   description:
-    "Développement de logiciels métiers et intégration d'IA générative (LLM, RAG, agents autonomes) au Maroc et dans le monde par Webworks & Consulting.",
+    "Développement de logiciels d'entreprise et intégration d'IA (LLM, RAG, Big Data) pour entreprises au Maroc (Casablanca, Rabat) et organisations internationales.",
   alternates: {
     canonical: "https://www.webworks-co.dev/logiciel-sur-mesure",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/logiciel-sur-mesure",
+      "fr-FR": "https://www.webworks-co.dev/logiciel-sur-mesure",
+      "x-default": "https://www.webworks-co.dev/logiciel-sur-mesure",
+    },
   },
   openGraph: {
-    title: "IA & Applications Métiers | Webworks & Consulting",
+    title: "IA & Logiciels Métiers au Maroc & International | Webworks & Co",
     description:
-      "Votre agence web spécialisée en service informatique, IA de pointe et solutions logicielles sur mesure au Maroc et dans le monde.",
+      "Votre agence d'ingénierie logicielle pour concevoir vos outils d'entreprise et solutions d'IA générative au Maroc et dans le monde.",
     url: "https://www.webworks-co.dev/logiciel-sur-mesure",
     siteName: "Webworks & Consulting",
     images: [
@@ -24,14 +33,15 @@ export const metadata: Metadata = {
         alt: "IA & Applications Métiers - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "IA & Applications Métiers | Webworks & Consulting",
+    title: "IA & Logiciels Métiers au Maroc & International | Webworks & Co",
     description:
-      "Votre agence web pour un service informatique d'exception : intégration d'IA et logiciels métiers au Maroc et ailleurs.",
+      "Ingénierie logicielle d'exception : intégration d'IA et logiciels métiers au Maroc et à l'international.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
@@ -41,14 +51,11 @@ const featuresList = [
   { title: "Agents IA Autonomes", desc: "Conception d'agents capables de planifier, de chaîner des actions complexes et d'automatiser vos tâches de bout en bout." },
   { title: "Ingénierie Big Data", desc: "Pipelines de traitement de données de masse (ETL), architectures distribuées et bases vectorielles (RAG)." },
   { title: "Logiciels Métiers Riches", desc: "Systèmes CRM, ERP et outils d'aide à la décision à forte valeur ajoutée avec algorithmes prédictifs intégrés." },
-  { title: "Hébergement Local d'IA", desc: "Déploiement de modèles génératifs open-source sur vos serveurs privés (On-Premise) pour une confidentialité absolue." },
-  { title: "Visualisation de Données", desc: "Tableaux de bord analytiques performants et réactifs pour piloter vos métriques stratégiques en temps réel." },
+  { title: "Hébergement Local & Confidentialité (CNDP)", desc: "Déploiement sur vos serveurs privés au Maroc ou en Cloud sécurisé pour une conformité absolue (Loi 09-08, RGPD)." },
+  { title: "Visualisation de Données & BI", desc: "Tableaux de bord analytiques performants et réactifs pour piloter vos métriques stratégiques en temps réel." },
 ];
 
-const plansList = [
-  { title: "Pack Standard AI", price: "800", desc: "Idéal pour intégrer un modèle de base ou automatiser un flux métier.", features: ["Intégration API LLM (OpenAI/Claude)", "Interface web utilisateur fluide", "Base de données relationnelle sécurisée", "Support de démarrage 2 mois"], popular: false },
-  { title: "Pack Pro Enterprise", price: "1500", desc: "Application métier IA complète et agents de production.", features: ["Agent IA autonome avec workflow complexe", "Intégration RAG (base de connaissances interne)", "Base vectorielle performante dédiée", "Support & maintenance prioritaire 6 mois"], popular: true },
-];
+
 
 export default function DesktopService() {
   const serviceSchema = getServiceSchema({
@@ -153,73 +160,23 @@ export default function DesktopService() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 md:py-28 bg-slate-50/80 digital-grid border-t border-slate-200/60">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 md:mb-20 max-w-3xl mx-auto">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-              <span>{"//"} FORFAITS_LOGICIEL_&amp;_IA</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tighter uppercase text-slate-900">
-              Nos Solutions <br />
-              <span className="gradient-text">Ingénierie &amp; IA.</span>
-            </h2>
-          </div>
+      <PricingSection
+        tag="// FORFAITS_LOGICIEL_&_IA"
+        title="Nos Solutions"
+        highlight="Ingénierie & IA."
+        description="Forfaits transparents pour intégrations IA, bases RAG souveraines et logiciels d'entreprise au Maroc et à l'international."
+        plans={aiPlans}
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {plansList.map((plan, i) => (
-              <div 
-                key={i} 
-                className={`bg-white p-8 md:p-10 rounded-3xl shadow-md transition-all duration-300 flex flex-col justify-between relative hover:-translate-y-1 ${
-                  plan.popular ? 'border-2 border-primary shadow-xl shadow-primary/15' : 'border border-slate-200/80'
-                }`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white px-3.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm">
-                    RECOMMANDÉ
-                  </div>
-                )}
-
-                <div>
-                  <div className="flex justify-between items-center mb-3">
-                    <span className="font-mono text-[10px] text-slate-400 font-bold">AI_SUITE_0{i+1}</span>
-                    <span className="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">PRODUCTION READY</span>
-                  </div>
-
-                  <h3 className="text-xl font-black uppercase mb-2 tracking-tight text-slate-900">{plan.title}</h3>
-                  <p className="text-xs text-slate-500 mb-6 font-medium">{plan.desc}</p>
-
-                  <div className="flex items-baseline mb-6 pb-6 border-b border-slate-100">
-                    <span className="text-xl font-black text-primary mr-1 font-mono">$</span>
-                    <span className="text-3xl md:text-4xl font-black text-slate-900 font-mono tracking-tight">{plan.price}</span>
-                  </div>
-
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((f, j) => (
-                      <li key={j} className="flex items-center space-x-3 text-xs font-semibold text-slate-700">
-                        <div className="w-4 h-4 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-[8px] shrink-0">
-                          <i className="fa fa-check"></i>
-                        </div>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link 
-                  href="/reservation" 
-                  className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-center inline-block transition-all ${
-                    plan.popular 
-                      ? 'bg-primary hover:bg-primary-dark text-white shadow-lg shadow-primary/25' 
-                      : 'bg-slate-900 hover:bg-primary text-white'
-                  }`}
-                >
-                  Commander ce Pack IA
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* FAQ Section */}
+      <JsonLd data={getFAQSchema(aiFaqs)} />
+      <FaqSection 
+        badge="// FAQ_SERVICE" 
+        title="Questions Fréquentes" 
+        highlight="IA & Logiciels Métiers."
+        description="Confidentialité des données d'entreprise (CNDP / RGPD), intégrations LLM & RAG, hébergement souverain et délais d'implémentation."
+        faqs={aiFaqs} 
+      />
 
       {/* CTA Section */}
       <section className="py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden border-t border-white/10">

@@ -37,12 +37,12 @@ const teamMembersFr: TeamMember[] = [
   {
     slug: "jacob-wilson",
     name: "Jacob Wilson",
-    role: "Full-Stack Dev",
-    fullRole: "Expert Full-Stack & Spécialiste Cyberdéfense",
+    role: "Ingénieur Développement Web & Mobile",
+    fullRole: "Ingénieur en Développement Web & Applications Mobiles",
     img: "/img/Jacob.jpg",
     linkedin: "https://www.linkedin.com/in/sewah-akouete-jacob-wilson/",
     github: "https://github.com/derbyneon",
-    bio: "Ingénieur Full-Stack & Cyberdéfense certifié (Meta, Google, Cisco). Conception de solutions logicielles et sécurisation d'architectures web et cloud.",
+    bio: "Ingénieur certifié en Développement Web & Applications Mobiles (Meta, IBM, Cisco). Conception d'architectures web réactives, d'applications iOS & Android et de solutions cloud sécurisées.",
     education: [
       {
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
@@ -80,26 +80,25 @@ const teamMembersFr: TeamMember[] = [
       { name: "IBM Data Science", issuer: "IBM" },
       { name: "Oracle SQL Databases", issuer: "LearnQuest" }
     ],
-    skills: ["React/Next.js", "Node.js", "Python", "Cybersecurity", "Cloud Architecture", "SQL/NoSQL"],
+    skills: ["React/Next.js", "React Native", "Node.js", "TypeScript", "Cloud Architecture", "SQL/NoSQL"],
     professionalSkills: [
-      { name: "Python", percentage: 90, description: "Expert en Python pour le backend, la data science et le machine learning." },
-      { name: "React / Next.js", percentage: 85, description: "Maîtrise du développement d'applications web modernes et performantes." },
-      { name: "Java (Spring Boot / JEE)", percentage: 80, description: "Développement d'applications backend robustes et entreprise avec Spring Boot et JEE." },
-      { name: "Docker", percentage: 80, description: "Conteneurisation et orchestration d'applications pour un déploiement stable." },
-      { name: "Cybersecurity", percentage: 85, description: "Analyse de risques, détection d'intrusions et sécurisation des infrastructures." },
-      { name: "SQL/NoSQL", percentage: 85, description: "Conception et optimisation de bases de données relationnelles et non-relationnelles." },
-      { name: "DevOps / Cloud", percentage: 80, description: "Mise en place de pipelines CI/CD et gestion d'infrastructures cloud." }
+      { name: "React / Next.js", percentage: 90, description: "Maîtrise du développement d'applications web modernes et performantes." },
+      { name: "React Native & Mobile", percentage: 85, description: "Conception d'applications mobiles iOS & Android multiplateformes fluides et réactives." },
+      { name: "Node.js & TypeScript", percentage: 85, description: "Architecture backend, APIs scalables et logique serveur haute disponibilité." },
+      { name: "Python", percentage: 80, description: "Développement de microservices, automatisation et scripts d'intégration." },
+      { name: "Cloud & DevOps", percentage: 80, description: "Déploiement continu, conteneurisation Docker et hébergement cloud." },
+      { name: "SQL/NoSQL", percentage: 85, description: "Conception et optimisation de bases de données relationnelles et non-relationnelles." }
     ]
   },
   {
     slug: "komivi-agbeviade",
     name: "Komivi AGBEVIADE",
-    role: "Full-Stack Dev",
-    fullRole: "Ingénieur Full-Stack & Analyste Big Data",
+    role: "Ingénieur IA & Logiciels Métiers",
+    fullRole: "Ingénieur en Intelligence Artificielle & Logiciels Métiers",
     img: "/img/Jo.jpg",
     linkedin: "https://www.linkedin.com/in/j-komivi-agbeviade/",
     github: "https://github.com/Joach27",
-    bio: "Ingénieur Full-Stack & Big Data certifié (IBM, Meta). Spécialiste de l'architecture logicielle, du machine learning et des applications réactives.",
+    bio: "Ingénieur certifié en IA & Big Data (IBM, Meta). Spécialiste de l'architecture logicielle, du traitement de données massives et de l'intégration de modèles d'IA générative.",
     education: [
       {
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
@@ -137,26 +136,25 @@ const teamMembersFr: TeamMember[] = [
       { name: "IBM Data Science", issuer: "IBM" },
       { name: "Oracle SQL Databases", issuer: "LearnQuest" }
     ],
-    skills: ["Next.js", "TypeScript", "Machine Learning", "Big Data", "Network Security", "Docker/Kubernetes"],
+    skills: ["Machine Learning & LLM", "Big Data (Spark/Hadoop)", "Python", "Logiciels Métiers", "Next.js", "Docker"],
     professionalSkills: [
-      { name: "Python", percentage: 90, description: "Expert en Python pour le backend, la data science et le machine learning." },
-      { name: "React / Next.js", percentage: 85, description: "Maîtrise du développement d'applications web modernes et performantes." },
-      { name: "Java (Spring Boot / JEE)", percentage: 80, description: "Développement d'applications backend robustes et entreprise avec Spring Boot et JEE." },
-      { name: "Docker", percentage: 80, description: "Conteneurisation et orchestration d'applications pour un déploiement stable." },
-      { name: "SQL/NoSQL", percentage: 85, description: "Conception et optimisation de bases de données relationnelles et non-relationnelles." },
-      { name: "Big Data", percentage: 80, description: "Traitement massif de données avec Hadoop et Spark." },
-      { name: "Power BI", percentage: 75, description: "Création de dashboards interactifs pour l'aide à la décision." }
+      { name: "Python & Machine Learning", percentage: 92, description: "Conception, entraînement et intégration de modèles de Machine Learning et d'IA générative." },
+      { name: "Big Data (Hadoop / Spark)", percentage: 88, description: "Traitement massif et analyse de flux de données complexes à grande échelle." },
+      { name: "Logiciels Métiers & APIs", percentage: 85, description: "Développement de logiciels d'entreprise sur mesure et automatisation de processus métiers." },
+      { name: "React / Next.js", percentage: 82, description: "Interfaces dashboards décisionnels interactifs et applications web analytiques." },
+      { name: "Power BI & Data Viz", percentage: 85, description: "Création de tableaux de bord décisionnels interactifs pour le pilotage d'entreprise." },
+      { name: "Docker & Cloud", percentage: 80, description: "Conteneurisation et déploiement d'environnements data et IA réplicables." }
     ]
   },
   {
     slug: "mathieu-akakpo-djakpata",
     name: "Mathieu AKAKPO-DJAKPATA",
-    role: "Full-Stack Dev",
-    fullRole: "Ingénieur Full-Stack & Expert en Sécurité",
+    role: "Ingénieur Audit & Cybersécurité",
+    fullRole: "Ingénieur en Audit, Cybersécurité & DevSecOps",
     img: "/img/Mathieu.jpg",
     linkedin: "https://www.linkedin.com/in/mathieu-akakpo-djakpata",
     github: "https://github.com/Math-ieu",
-    bio: "Ingénieur Full-Stack & expert sécurité certifié (Meta, IBM, Cisco). Conception d'écosystèmes digitaux innovants, d'IA et d'infrastructures résilientes.",
+    bio: "Ingénieur certifié en Cybersécurité & Audit (Cisco, Google, ISC2). Spécialiste en tests d'intrusion (pentest), durcissement d'infrastructures et conformité OWASP Top 10.",
     education: [
       {
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
@@ -194,15 +192,14 @@ const teamMembersFr: TeamMember[] = [
       { name: "IBM Data Science", issuer: "IBM" },
       { name: "Oracle SQL Databases", issuer: "LearnQuest" }
     ],
-    skills: ["Full-Stack Development", "Data Engineering", "Penetration Testing", "API Design", "AI Integration", "DevSecOps"],
+    skills: ["Audit & Pentest", "Cybersécurité OWASP", "DevSecOps", "Django / Python", "Sécurité Cloud", "Next.js"],
     professionalSkills: [
-      { name: "Python", percentage: 90, description: "Expert en Python pour le backend, la data science et le machine learning." },
-      { name: "Django REST Framework", percentage: 85, description: "Construction d'APIs REST sécurisées et scalables avec Django." },
-      { name: "Java (Spring Boot / JEE)", percentage: 80, description: "Développement d'applications backend robustes et entreprise avec Spring Boot et JEE." },
-      { name: "React / Next.js", percentage: 80, description: "Développement d'interfaces frontend réactives et modernes." },
-      { name: "Cybersecurity", percentage: 90, description: "Tests de pénétration, sécurité applicative et conformité ISO 27001." },
-      { name: "Docker", percentage: 80, description: "Gestion de conteneurs pour une livraison continue fiable." },
-      { name: "SQL/NoSQL", percentage: 85, description: "Gestion de bases de données complexes pour applications à grande échelle." }
+      { name: "Audit & Pentest (Tests d'intrusion)", percentage: 92, description: "Évaluation offensive, détection des vulnérabilités critiques et conformité OWASP Top 10." },
+      { name: "Sécurité Applicative & Hardening", percentage: 90, description: "Sécurisation en profondeur des architectures logicielles, PKI et cryptographie." },
+      { name: "Python & Django REST", percentage: 88, description: "Développement d'architectures backend sécurisées et d'APIs résilientes." },
+      { name: "DevSecOps & CI/CD Sécurisé", percentage: 85, description: "Intégration continue de contrôles de sécurité et durcissement de pipelines de production." },
+      { name: "Gouvernance & ISO 27001 (EBIOS)", percentage: 85, description: "Analyse des risques d'information et conformité aux standards internationaux." },
+      { name: "Docker & Cloud Security", percentage: 80, description: "Gestion de conteneurs sécurisés et protection d'environnements cloud." }
     ]
   }
 ];

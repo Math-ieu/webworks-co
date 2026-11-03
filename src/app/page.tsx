@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import HomeBookingForm from "@/components/HomeBookingForm";
+import FaqSection from "@/components/FaqSection";
+import { defaultFaqs } from "@/data/faqs";
+import JsonLd, { getFAQSchema } from "@/components/JsonLd";
 import { getTeamMembers } from "@/data/team";
 
 const certItems = [
@@ -163,7 +166,7 @@ export default function Home() {
               <span className="hidden sm:inline text-white/20">•</span>
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                AUDITS OWASP CERTIFIÉS
+                AUDITS OWASP &amp; CONFORMITÉ DGSSI
               </span>
               <span className="hidden sm:inline text-white/20">•</span>
               <span className="flex items-center gap-2">
@@ -343,16 +346,19 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* Quick Contact Pill */}
-              <div className="bg-gradient-to-r from-primary to-primary-dark p-6 rounded-2xl flex items-center space-x-4 shadow-xl shadow-primary/25 text-white">
-                <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white text-xl shrink-0">
-                  <i className="fa fa-phone-alt"></i>
+              {/* Quick Contact Card */}
+              <div className="bg-primary p-5 md:p-6 rounded-2xl flex items-center space-x-4 shadow-lg shadow-primary/20 text-white">
+                <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-white text-xl shrink-0">
+                  <i className="fa fa-phone-alt" aria-hidden="true"></i>
                 </div>
                 <div>
-                  <p className="text-white/70 font-mono text-[10px] uppercase tracking-widest font-semibold">
+                  <p className="text-white/80 font-mono text-[10px] uppercase tracking-widest font-semibold">
                     Ligne Directe Ingénierie
                   </p>
-                  <a href="tel:+21269372603" className="text-white text-xl md:text-2xl font-black font-mono tracking-tight hover:underline">
+                  <a
+                    href="tel:+212669372603"
+                    className="text-white text-xl md:text-2xl font-black font-mono tracking-tight hover:underline"
+                  >
                     +212 6 69 37 26 03
                   </a>
                 </div>
@@ -570,6 +576,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 8. FAQ Section (Maroc & International) */}
+      <JsonLd data={getFAQSchema(defaultFaqs)} />
+      <FaqSection />
     </div>
   );
 }

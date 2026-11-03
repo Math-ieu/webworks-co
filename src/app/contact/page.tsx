@@ -3,15 +3,20 @@ import ContactClient from "./ContactClient";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Contactez-nous | Webworks & Consulting",
+  title: "Contact & Devis Gratuit | Agence Webworks & Co Casablanca",
   description:
-    "Contactez Webworks & Consulting à Casablanca (Maroc) ou en ligne pour votre devis gratuit : développement web, mobile, IA ou audit cybersécurité.",
+    "Contactez l'agence Webworks à Casablanca (Maarif) ou en ligne pour un devis gratuit sous 24h : développement web, mobile, IA et audit cybersécurité au Maroc et à l'international.",
   alternates: {
     canonical: "https://www.webworks-co.dev/contact",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/contact",
+      "fr-FR": "https://www.webworks-co.dev/contact",
+      "x-default": "https://www.webworks-co.dev/contact",
+    },
   },
   openGraph: {
-    title: "Contactez-nous | Webworks & Consulting",
-    description: "Discutez de votre projet digital avec notre agence web et service informatique d'élite à Casablanca et à l'international.",
+    title: "Contact & Devis Gratuit | Webworks & Co Casablanca",
+    description: "Discutez de votre projet digital avec notre équipe d'ingénieurs à Casablanca (Maroc) et à l'international.",
     url: "https://www.webworks-co.dev/contact",
     siteName: "Webworks & Consulting",
     images: [
@@ -22,13 +27,14 @@ export const metadata: Metadata = {
         alt: "Contact - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contactez-nous | Webworks & Consulting",
-    description: "Contactez notre agence web et service informatique d'élite pour une consultation gratuite.",
+    title: "Contact & Devis Gratuit | Webworks & Co Casablanca",
+    description: "Contactez notre agence d'ingénierie logicielle pour une consultation gratuite sous 24h.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };

@@ -5,14 +5,19 @@ import { getTeamMembers } from "@/data/team";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "À Propos | Webworks & Consulting",
+  title: "À Propos de Webworks & Co | Agence d'Ingénierie à Casablanca & International",
   description:
-    "Découvrez Webworks & Consulting : agence d'ingénierie logicielle, IA et cybersécurité basée à Casablanca (Maroc), accompagnant des clients du monde entier.",
+    "Découvrez Webworks & Co : agence d'ingénierie logicielle, IA et cybersécurité fondée par des ingénieurs d'État à Casablanca (Maroc), accompagnant des clients locaux et mondiaux.",
   alternates: {
     canonical: "https://www.webworks-co.dev/a-propos",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/a-propos",
+      "fr-FR": "https://www.webworks-co.dev/a-propos",
+      "x-default": "https://www.webworks-co.dev/a-propos",
+    },
   },
   openGraph: {
-    title: "À Propos | Webworks & Consulting",
+    title: "À Propos de Webworks & Co | Casablanca & International",
     description:
       "Notre agence d'élite à Casablanca et à l'international conjugue Ingénierie Logicielle, IA de pointe et Cybersécurité.",
     url: "https://www.webworks-co.dev/a-propos",
@@ -25,14 +30,15 @@ export const metadata: Metadata = {
         alt: "À Propos - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "À Propos | Webworks & Consulting",
+    title: "À Propos de Webworks & Co | Casablanca & International",
     description:
-      "Découvrez l'histoire de notre agence web et entreprise de service informatique d'élite au Maroc et dans le monde.",
+      "Ingénieurs d'État certifiés au service de vos projets digitaux au Maroc et dans le monde.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };

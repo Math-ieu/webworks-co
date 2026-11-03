@@ -3,16 +3,21 @@ import Link from "next/link";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Nos Services | Webworks & Consulting",
+  title: "Nos Services d'Ingénierie & Numérique | Webworks & Co Casablanca",
   description:
-    "Découvrez nos prestations de service informatique et agence web : développement web & mobile, IA générative, logiciels métiers et cybersécurité.",
+    "Prestations d'élite au Maroc et à l'international : développement web Next.js, applications mobiles, IA & Big Data et audit cybersécurité OWASP/DGSSI.",
   alternates: {
     canonical: "https://www.webworks-co.dev/services",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/services",
+      "fr-FR": "https://www.webworks-co.dev/services",
+      "x-default": "https://www.webworks-co.dev/services",
+    },
   },
   openGraph: {
-    title: "Nos Services | Webworks & Consulting",
+    title: "Nos Services d'Ingénierie & Numérique | Webworks & Co",
     description:
-      "Agence web et service informatique d'élite : découvrez nos solutions sur mesure pour votre croissance digitale et votre sécurité.",
+      "Agence web et cabinet de cybersécurité d'élite à Casablanca et à l'international : découvrez nos 4 pôles d'expertise logicielle.",
     url: "https://www.webworks-co.dev/services",
     siteName: "Webworks & Consulting",
     images: [
@@ -23,14 +28,15 @@ export const metadata: Metadata = {
         alt: "Nos Services - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nos Services | Webworks & Consulting",
+    title: "Nos Services d'Ingénierie & Numérique | Webworks & Co",
     description:
-      "Votre agence web et de service informatique d'élite : développement web, mobile, IA et cybersécurité.",
+      "Votre agence web et d'ingénierie logicielle d'élite : développement web, mobile, IA et cybersécurité au Maroc et dans le monde.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };

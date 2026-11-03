@@ -5,14 +5,19 @@ import { getTeamMembers } from "@/data/team";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Notre Équipe | Webworks & Consulting",
+  title: "Notre Équipe d'Ingénieurs Certifiés | Webworks & Co Casablanca",
   description:
-    "Rencontrez l'équipe Webworks : ingénieurs diplômés d'État certifiés en IA, Big Data et cyberdéfense (INSA, HESTIM) à votre service au Maroc et ailleurs.",
+    "Rencontrez l'équipe d'ingénieurs d'État diplômés (INSA, HESTIM) et certifiés (Meta, IBM, Cisco) de Webworks & Co à Casablanca, au service de vos projets au Maroc et dans le monde.",
   alternates: {
     canonical: "https://www.webworks-co.dev/equipe",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/equipe",
+      "fr-FR": "https://www.webworks-co.dev/equipe",
+      "x-default": "https://www.webworks-co.dev/equipe",
+    },
   },
   openGraph: {
-    title: "Notre Équipe | Webworks & Consulting",
+    title: "Notre Équipe d'Ingénieurs Certifiés | Webworks & Co",
     description:
       "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation au Maroc et dans le monde.",
     url: "https://www.webworks-co.dev/equipe",
@@ -25,7 +30,8 @@ export const metadata: Metadata = {
         alt: "Notre Équipe - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {

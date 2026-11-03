@@ -165,6 +165,19 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Geographic Hubs Strip */}
+        <div className="py-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] font-mono text-white/50 text-center md:text-left">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span className="text-primary font-bold">MAROC :</span>
+            <span>Casablanca • Rabat • Tanger • Marrakech • Fès • Agadir</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
+            <span className="hidden md:inline text-white/20">|</span>
+            <span className="text-primary font-bold">INTERNATIONAL :</span>
+            <span>France • États-Unis • Canada • Europe • Worldwide</span>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] md:text-[11px] font-mono uppercase tracking-wider text-white/40 gap-4 text-center md:text-left">
           <p>&copy; {currentYear} WEBWORKS &amp; CO • TOUS DROITS RÉSERVÉS</p>

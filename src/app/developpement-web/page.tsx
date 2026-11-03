@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import JsonLd, { getBreadcrumbSchema, getServiceSchema } from "@/components/JsonLd";
+import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
+import PricingSection from "@/components/PricingSection";
+import FaqSection from "@/components/FaqSection";
+import { webPlans } from "@/data/pricing";
+import { webFaqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
-  title: "Développement Web | Webworks & Consulting",
+  title: "Développement Web à Casablanca & International | Webworks & Co",
   description:
-    "Création de sites vitrines, e-commerce et applications SaaS sur mesure avec Next.js. Agence web experte à Casablanca (Maroc) et à l'international.",
+    "Création de sites vitrines, e-commerce (CMI, Stripe) et plateformes SaaS sur mesure avec Next.js. Agence web d'élite à Casablanca (Maroc) et à l'international.",
   alternates: {
     canonical: "https://www.webworks-co.dev/developpement-web",
+    languages: {
+      "fr-MA": "https://www.webworks-co.dev/developpement-web",
+      "fr-FR": "https://www.webworks-co.dev/developpement-web",
+      "x-default": "https://www.webworks-co.dev/developpement-web",
+    },
   },
   openGraph: {
-    title: "Développement Web | Webworks & Consulting",
+    title: "Développement Web à Casablanca & International | Webworks & Co",
     description:
-      "Des applications et sites web conçus sur mesure par notre agence web pour propulser votre activité au Maroc et dans le monde.",
+      "Des applications et sites web conçus sur mesure par notre agence web pour propulser votre activité au Maroc et dans le monde entier.",
     url: "https://www.webworks-co.dev/developpement-web",
     siteName: "Webworks & Consulting",
     images: [
@@ -24,32 +33,29 @@ export const metadata: Metadata = {
         alt: "Développement Web - Webworks & Consulting",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_MA",
+    alternateLocale: ["fr_FR", "en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Développement Web | Webworks & Consulting",
+    title: "Développement Web à Casablanca & International | Webworks & Co",
     description:
-      "Votre agence web de premier plan pour votre service informatique : développement web et SaaS au Maroc et à l'international.",
+      "Votre agence web de premier plan : développement web, e-commerce et SaaS au Maroc et à l'international.",
     images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
   },
 };
 
 const featuresList = [
-  { title: "Design Responsive", desc: "Adaptation parfaite sur tous les écrans (mobile, tablette, desktop)." },
-  { title: "Performance & Vitesse", desc: "Optimisation du temps de chargement pour une expérience fluide." },
-  { title: "SEO Optimisé", desc: "Structure pensée pour un meilleur référencement sur Google." },
-  { title: "Sécurité Maximale", desc: "Protection contre les cyberattaques et certificats SSL inclus." },
-  { title: "E-commerce & SaaS", desc: "Boutiques en ligne et applications métiers complexes." },
-  { title: "Support Continu", desc: "Maintenance et mises à jour régulières de votre plateforme." },
+  { title: "Design Responsive & Fluide", desc: "Adaptation parfaite sur tous les écrans (mobile, tablette, desktop)." },
+  { title: "Performance & Vitesse Éclair", desc: "Optimisation Core Web Vitals pour une expérience utilisateur instantanée." },
+  { title: "SEO Local & International", desc: "Balisage et architecture conçus pour dominer Google au Maroc et à l'étranger." },
+  { title: "Sécurité & Hardening", desc: "Protection active contre les cyberattaques, conformité OWASP et SSL inclus." },
+  { title: "E-commerce Local & Global", desc: "Intégration des passerelles marocaines (CMI) et internationales (Stripe, multi-devises MAD/EUR)." },
+  { title: "Accompagnement & Suivi Dédié", desc: "Ateliers à Casablanca, gestion de projet agile et support continu 6j/7." },
 ];
 
-const plansList = [
-  { title: "Pack Vitrine", price: "500", desc: "Idéal pour présenter votre activité.", features: ["Jusqu'à 5 pages", "Design Responsive", "Formulaire de contact", "SEO Google Basique"], popular: false },
-  { title: "Pack E-commerce", price: "1200", desc: "Vendez vos produits en ligne.", features: ["Boutique complète", "Gestion des stocks", "Paiement sécurisé", "Formation admin"], popular: true },
-  { title: "Sur Mesure", price: "Contact", desc: "Applications métiers complexes.", features: ["Architecture SaaS", "API & Intégrations", "Sécurité avancée", "Accompagnement dédié"], popular: false },
-];
+
 
 export default function WebService() {
   const serviceSchema = getServiceSchema({
@@ -157,74 +163,23 @@ export default function WebService() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 md:py-28 bg-slate-50/80 digital-grid border-t border-slate-200/60">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 md:mb-20 max-w-3xl mx-auto">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-              <span>{"//"} FORFAITS_WEB</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tighter uppercase text-slate-900">
-              Nos Formules <br />
-              <span className="gradient-text">Sur Mesure.</span>
-            </h2>
-          </div>
+      <PricingSection
+        tag="// FORFAITS_WEB"
+        title="Nos Formules"
+        highlight="Sur Mesure."
+        description="Tarifs transparents pour les entreprises au Maroc et à l'international. Choisissez votre devise préférée."
+        plans={webPlans}
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {plansList.map((plan, i) => (
-              <div 
-                key={i} 
-                className={`bg-white p-8 md:p-10 rounded-3xl shadow-md transition-all duration-300 flex flex-col justify-between relative hover:-translate-y-1 ${
-                  plan.popular ? 'border-2 border-primary shadow-xl shadow-primary/15' : 'border border-slate-200/80'
-                }`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white px-3.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm">
-                    RECOMMANDÉ
-                  </div>
-                )}
-
-                <div>
-                  <div className="flex justify-between items-center mb-3">
-                    <span className="font-mono text-[10px] text-slate-400 font-bold">FORMULE_0{i+1}</span>
-                  </div>
-
-                  <h3 className="text-xl font-black uppercase mb-2 tracking-tight text-slate-900">{plan.title}</h3>
-                  <p className="text-xs text-slate-500 mb-6 font-medium">{plan.desc}</p>
-
-                  <div className="flex items-baseline mb-6 pb-6 border-b border-slate-100">
-                    {plan.price !== "Contact" && (
-                      <span className="text-xl font-black text-primary mr-1 font-mono">$</span>
-                    )}
-                    <span className="text-3xl md:text-4xl font-black text-slate-900 font-mono tracking-tight">{plan.price}</span>
-                  </div>
-
-                  <ul className="space-y-3 mb-8">
-                    {plan.features.map((f, j) => (
-                      <li key={j} className="flex items-center space-x-3 text-xs font-semibold text-slate-700">
-                        <div className="w-4 h-4 bg-emerald-500/10 text-emerald-600 rounded-full flex items-center justify-center text-[8px] shrink-0">
-                          <i className="fa fa-check"></i>
-                        </div>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link 
-                  href="/reservation" 
-                  className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-center inline-block transition-all ${
-                    plan.popular 
-                      ? 'bg-primary hover:bg-primary-dark text-white shadow-lg shadow-primary/25' 
-                      : 'bg-slate-900 hover:bg-primary text-white'
-                  }`}
-                >
-                  Démarrer le projet
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* FAQ Section */}
+      <JsonLd data={getFAQSchema(webFaqs)} />
+      <FaqSection 
+        badge="// FAQ_SERVICE" 
+        title="Questions Fréquentes" 
+        highlight="Développement Web."
+        description="Tout ce que vous devez savoir sur nos technologies, nos méthodes de paiement (CMI / Stripe) et nos garanties de livraison."
+        faqs={webFaqs} 
+      />
 
       {/* CTA Section */}
       <section className="py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden border-t border-white/10">
