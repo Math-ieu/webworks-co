@@ -51,17 +51,17 @@ export default function ContactClient() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} CANAL_DE_COMMUNICATION_DIRECT</span>
+            <span>CASABLANCA • RÉPONSE SOUS 24H OUVRÉES</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
             Contactez <span className="gradient-text">Nous.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <span className="text-primary font-bold">contact</span>
+            <span className="text-primary font-bold">Contact</span>
           </nav>
         </div>
       </section>
@@ -106,7 +106,7 @@ export default function ContactClient() {
                   <a
                     href="https://wa.me/212669372603?text=Bonjour%20Webworks%2C%20je%20souhaite%20discuter%20d%27un%20projet"
                     target="_blank"
-                    rel="nofollow noopener noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:bg-[#20b858] transition-all"
                   >
                     <i className="fab fa-whatsapp text-sm"></i>
@@ -118,14 +118,10 @@ export default function ContactClient() {
             
             <div className="lg:w-2/3">
               <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-slate-200/80">
-                {/* Console Window Header */}
                 <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
-                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
-                    <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://direct-message</span>
-                  </div>
+                  <span className="font-mono text-[11px] text-primary font-bold uppercase tracking-wider">
+                    Envoyer un message à notre équipe
+                  </span>
                 </div>
 
                 {sent ? (
@@ -224,6 +220,14 @@ export default function ContactClient() {
                         </>
                       )}
                     </button>
+
+                    <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+                      Vos informations restent strictement confidentielles (Loi 09-08 / CNDP) et servent uniquement à traiter votre demande.{" "}
+                      <Link href="/mentions-legales" className="text-primary hover:underline font-semibold">
+                        En savoir plus
+                      </Link>
+                      .
+                    </p>
                   </form>
                 )}
               </div>

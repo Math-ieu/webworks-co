@@ -4,7 +4,7 @@ export default function WhatsAppFloatingButton() {
       <a
         href="https://wa.me/212669372603?text=Bonjour%20Webworks%2C%20je%20souhaite%20discuter%20d%27un%20projet"
         target="_blank"
-        rel="nofollow noopener noreferrer"
+        rel="noopener noreferrer"
         aria-label="Contacter Webworks sur WhatsApp"
         className="group relative flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-2xl shadow-[#25D366]/40 hover:shadow-[#25D366]/70 hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#25D366]/30"
       >

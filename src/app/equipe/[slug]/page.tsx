@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,31 +20,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const member = getTeamMembers().find((m) => m.slug === slug);
   if (!member) return {};
-  return {
-    title: `${member.name} | Notre Équipe`,
+
+  return buildMetadata({
+    title: `${member.name} — ${member.role} | Webworks & Consulting`,
     description: member.bio,
-    alternates: {
-      canonical: `https://www.webworks-co.dev/equipe/${slug}`,
-    },
-    openGraph: {
-      title: `${member.name} | Webworks & Consulting`,
-      description: member.bio,
-      url: `https://www.webworks-co.dev/equipe/${slug}`,
-      images: [
-        {
-          url: `https://www.webworks-co.dev${member.img}`,
-          alt: member.name,
-        },
-      ],
-      type: "profile",
-    },
-    twitter: {
-      card: "summary",
-      title: `${member.name} | Webworks & Consulting`,
-      description: member.bio,
-      images: [`https://www.webworks-co.dev${member.img}`],
-    },
-  };
+    path: `/equipe/${slug}`,
+    ogTitle: `${member.name} | Webworks & Consulting`,
+    ogDescription: member.bio,
+    ogAlt: `${member.name} - ${member.role}`,
+    image: `https://www.webworks-co.dev${member.img}`,
+    imageWidth: 800,
+    imageHeight: 800,
+    type: "profile",
+  });
 }
 
 export default async function TeamMemberPage({ params }: Props) {
@@ -131,7 +120,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 <a
                   href={member.linkedin}
                   target="_blank"
-                  rel="nofollow noopener noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={`Profil LinkedIn de ${member.name}`}
                   className="flex items-center justify-center space-x-3 bg-[#0077b5] text-white w-full py-4 rounded-[1.8rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-[#0077b5]/20 text-xs md:text-sm"
                 >
@@ -142,7 +131,7 @@ export default async function TeamMemberPage({ params }: Props) {
                 <a
                   href={member.github}
                   target="_blank"
-                  rel="nofollow noopener noreferrer"
+                  rel="noopener noreferrer"
                   aria-label={`Profil GitHub de ${member.name}`}
                   className="flex items-center justify-center space-x-3 bg-foreground text-white w-full py-4 rounded-[1.8rem] font-black uppercase tracking-widest hover:scale-[1.02] transition-transform shadow-xl shadow-foreground/20 text-xs md:text-sm"
                 >
@@ -230,26 +219,29 @@ export default async function TeamMemberPage({ params }: Props) {
 
         {/* Professional Skills Section */}
         <section className="py-20 border-t border-gray-100">
-          <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-5xl font-black mb-2 uppercase tracking-tight">Compétences Professionnelles</h2>
-            <p className="text-primary font-medium italic text-lg opacity-80">Mon Talent</p>
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-black mb-3 uppercase tracking-tight">
+              Domaines de Maîtrise
+            </h2>
+            <p className="text-slate-500 font-medium text-base">
+              Technologies et méthodes mises en œuvre sur les projets clients
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {member.professionalSkills.map((skill, idx) => (
-              <div key={idx}>
-                <div className="flex justify-between items-end mb-4">
-                  <h4 className="text-xl font-black uppercase tracking-tighter">{skill.name}</h4>
-                  <span className="text-primary font-black text-sm">{skill.percentage}%</span>
-                </div>
-                <div className="h-0.5 w-full bg-gray-100 relative mb-6">
-                  <div
-                    className="absolute top-0 left-0 h-full bg-primary"
-                    style={{ width: `${skill.percentage}%` }}
-                  >
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-primary rounded-full border-2 border-white shadow-md"></div>
+              <div
+                key={idx}
+                className="p-7 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all"
+              >
+                <div className="flex items-center space-x-3 mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <i className="fa fa-check text-xs" aria-hidden="true" />
                   </div>
+                  <h4 className="text-lg font-black uppercase tracking-tight text-slate-900">
+                    {skill.name}
+                  </h4>
                 </div>
-                <p className="text-sm text-foreground/60 leading-relaxed font-medium">
+                <p className="text-sm text-slate-600 leading-relaxed font-medium">
                   {skill.description}
                 </p>
               </div>

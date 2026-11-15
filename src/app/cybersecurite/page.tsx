@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
@@ -6,45 +5,15 @@ import PricingSection from "@/components/PricingSection";
 import FaqSection from "@/components/FaqSection";
 import { cyberPlans } from "@/data/pricing";
 import { cyberFaqs } from "@/data/faqs";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Audit & Cybersécurité au Maroc & International | Webworks & Co",
+export const metadata = buildMetadata({
+  title: "Audit Cybersécurité, Pentest & Conformité Loi 09-08 au Maroc | Webworks & Co",
   description:
-    "Cabinet d'audit cybersécurité, tests d'intrusion (pentest) et conformité DGSSI / CNDP (Loi 09-08) & OWASP / ISO 27001 à Casablanca, au Maroc et à l'international.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/cybersecurite",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/cybersecurite",
-      "fr-FR": "https://www.webworks-co.dev/cybersecurite",
-      "x-default": "https://www.webworks-co.dev/cybersecurite",
-    },
-  },
-  openGraph: {
-    title: "Audit & Cybersécurité au Maroc & International | Webworks & Co",
-    description:
-      "Votre agence d'élite en cybersécurité : tests d'intrusion, audits de conformité DGSSI/CNDP et OWASP au Maroc et à l'international.",
-    url: "https://www.webworks-co.dev/cybersecurite",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "Audit & Cybersécurité - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Audit & Cybersécurité au Maroc & International | Webworks & Co",
-    description:
-      "Votre cabinet d'audit et cybersécurité pour protéger vos applications et systèmes au Maroc et dans le monde.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Audits de sécurité applicative OWASP, tests d'intrusion (pentest) et accompagnement conformité CNDP (Loi 09-08) / DGSSI pour entreprises à Casablanca et au Maroc.",
+  path: "/cybersecurite",
+  ogAlt: "Audit Cybersécurité et Pentest au Maroc - Webworks & Consulting",
+});
 
 const featuresList = [
   { title: "Test d'Intrusion (Pentesting)", desc: "Simulations réelles de cyberattaques pour identifier et corriger les failles avant les pirates." },
@@ -83,19 +52,19 @@ export default function CybersecurityService() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} SERVICE_04 • CYBER_DEFENSE</span>
+            <span>CASABLANCA • AUDIT OWASP &amp; LOI 09-08</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            Audit &amp; <span className="gradient-text">Cybersécurité.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            Audit &amp; Cybersécurité <span className="gradient-text">au Maroc.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-primary transition-colors">services</Link>
+            <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
             <span>/</span>
-            <span className="text-primary font-bold">cybersecurite</span>
+            <span className="text-primary font-bold">Cybersécurité</span>
           </nav>
         </div>
       </section>
@@ -115,8 +84,8 @@ export default function CybersecurityService() {
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-white/80">
-                  <span>AUDIT_NODE: CASABLANCA_LAB // PENTEST_ACTIVE</span>
+                <div className="bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-white/80 absolute">
+                  <span>CASABLANCA • AUDIT APPLICATIF &amp; CONFORMITÉ</span>
                 </div>
               </div>
             </div>
@@ -129,12 +98,17 @@ export default function CybersecurityService() {
                 Sécurisez vos actifs <br />
                 <span className="gradient-text">Contre toutes les menaces.</span>
               </h2>
-              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-8">
-                La sécurité n&apos;est pas une option, c&apos;est une fondation. Spécialisés en ingénierie de cyberdéfense, nous menons des audits de vulnérabilités approfondis, des tests d&apos;intrusion (pentesting) réalistes, et concevons des architectures logicielles &ldquo;Secure by Design&rdquo;. Protégez vos données et devancez les attaquants.
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-6">
+                Nous évaluons concrètement la sécurité de vos sites web, APIs et serveurs avant qu&apos;une faille ne soit exploitée. Vous recevez un rapport clair avec preuves techniques et correctifs précis, sous accord de confidentialité (NDA) dès le premier échange.
               </p>
+              <div className="mb-6 text-xs font-bold">
+                <Link href="/guides/conformite-loi-09-08-cndp-entreprise-maroc" className="text-primary hover:underline">
+                  Guide : Mise en conformité Loi 09-08 / CNDP au Maroc →
+                </Link>
+              </div>
               <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
-                <p className="font-bold text-slate-800 italic text-sm leading-relaxed">
-                  &ldquo;L&apos;élite de la cybersécurité issue d&apos;ingénieurs diplômés d&apos;État et certifiés Cisco CyberOps pour blinder votre entreprise et vos données critiques.&rdquo;
+                <p className="font-bold text-slate-800 text-sm leading-relaxed">
+                  Audits menés par des ingénieurs diplômés en cyberdéfense (INSA Hauts-de-France) et certifiés Cisco CyberOps Associate, Google Cybersecurity et ISC2 CC.
                 </p>
               </div>
             </div>

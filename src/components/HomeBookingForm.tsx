@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function HomeBookingForm() {
   const [loading, setLoading] = useState(false);
@@ -68,14 +69,11 @@ export default function HomeBookingForm() {
 
   return (
     <div className="relative rounded-3xl bg-white/95 backdrop-blur-xl p-6 md:p-10 shadow-2xl border border-white/30">
-      {/* Console Window Header */}
+      {/* Form Header */}
       <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-        <div className="flex items-center space-x-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
-          <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://request-project</span>
-        </div>
+        <span className="font-mono text-[11px] text-primary font-bold uppercase tracking-wider">
+          Devis &amp; Cadrage Gratuit • Réponse sous 24h
+        </span>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -87,20 +85,20 @@ export default function HomeBookingForm() {
             name="name"
             required
             type="text" 
-            placeholder="Ex: Sarah Benjelloun"
+            placeholder="Votre nom et prénom"
             className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800 placeholder:text-slate-400" 
           />
         </div>
 
         <div>
           <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-1.5 font-semibold">
-            Adresse email *
+            Adresse email professionnelle *
           </label>
           <input 
             name="email"
             required
             type="email" 
-            placeholder="sarah@entreprise.com"
+            placeholder="nom@entreprise.ma"
             className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3.5 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800 placeholder:text-slate-400" 
           />
         </div>
@@ -154,6 +152,14 @@ export default function HomeBookingForm() {
             </>
           )}
         </button>
+
+        <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+          Vos données sont utilisées uniquement pour répondre à votre demande, conformément à la Loi 09-08 (CNDP).{" "}
+          <Link href="/mentions-legales" className="text-primary hover:underline font-semibold">
+            Politique de confidentialité
+          </Link>
+          .
+        </p>
       </form>
     </div>
   );

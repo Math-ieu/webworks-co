@@ -3,9 +3,11 @@ import Link from "next/link";
 const usefulLinks = [
   { name: "Accueil", href: "/" },
   { name: "À propos", href: "/a-propos" },
+  { name: "Guides Maroc", href: "/guides" },
   { name: "Notre Équipe", href: "/equipe" },
   { name: "Réserver un projet", href: "/reservation" },
   { name: "Contact", href: "/contact" },
+  { name: "Mentions Légales & CNDP", href: "/mentions-legales" },
 ];
 
 const serviceLinks = [
@@ -43,7 +45,7 @@ export default function Footer() {
             </div>
 
             <p className="text-white/60 leading-relaxed text-xs md:text-sm">
-              Ingénierie logicielle avancée, intelligence artificielle et cybersécurité d&apos;élite. Nous concevons des architectures pérennes et hautement sécurisées pour les organisations exigeantes.
+              Agence d&apos;ingénierie web, applications mobiles, automatisation IA et cybersécurité basée à Casablanca. Accompagnement transparent, code source cédé à 100 % et support réactif au Maroc et à l&apos;international.
             </p>
 
             {/* Direct Connect Buttons */}
@@ -51,7 +53,7 @@ export default function Footer() {
               <a
                 href="https://wa.me/212669372603?text=Bonjour%20Webworks%2C%20je%20souhaite%20discuter%20d%27un%20projet"
                 target="_blank"
-                rel="nofollow noopener noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Contacter Webworks sur WhatsApp"
                 className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/20 hover:bg-[#25D366] hover:text-white transition-all text-xs font-semibold"
               >
@@ -62,7 +64,7 @@ export default function Footer() {
               <a
                 href="https://github.com/Math-ieu"
                 target="_blank"
-                rel="nofollow noopener noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub des experts Webworks"
                 className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white/5 text-white/80 border border-white/10 hover:bg-white hover:text-black transition-all text-xs font-semibold"
               >
@@ -73,7 +75,7 @@ export default function Footer() {
               <a
                 href="https://www.linkedin.com/in/mathieu-akakpo-djakpata"
                 target="_blank"
-                rel="nofollow noopener noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Profil LinkedIn de Mathieu AKAKPO-DJAKPATA"
                 className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#0077b5]/10 text-[#0077b5] border border-[#0077b5]/20 hover:bg-[#0077b5] hover:text-white transition-all text-xs font-semibold"
               >
@@ -180,11 +182,15 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] md:text-[11px] font-mono uppercase tracking-wider text-white/40 gap-4 text-center md:text-left">
-          <p>&copy; {currentYear} WEBWORKS &amp; CO • TOUS DROITS RÉSERVÉS</p>
-          <div className="flex items-center space-x-4">
+          <p>&copy; {currentYear} WEBWORKS &amp; CONSULTING • CASABLANCA, MAROC</p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/mentions-legales" className="text-white/60 hover:text-primary transition-colors">
+              Mentions Légales &amp; Loi 09-08
+            </Link>
+            <span className="text-white/20">•</span>
             <span className="flex items-center space-x-1.5 text-white/60">
               <i className="fa fa-shield-halved text-emerald-400"></i>
-              <span>TLS 1.3 ENCRYPTED • ZERO TRUST</span>
+              <span>Propriété du code 100% client</span>
             </span>
           </div>
         </div>

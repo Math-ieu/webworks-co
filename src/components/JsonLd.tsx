@@ -22,9 +22,9 @@ export function getOrganizationSchema() {
     alternateName: ["Webworks & Co", "Webworks", "Webworks Casablanca"],
     url: "https://www.webworks-co.dev",
     logo: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-    image: "https://www.webworks-co.dev/img/hero-bg.png",
+    image: "https://www.webworks-co.dev/img/og-image.png",
     description:
-      "Webworks & Consulting est une agence web et entreprise d'ingénierie logicielle d'élite basée à Casablanca (Maroc) et opérant à l'international, spécialisée en développement web Next.js, applications mobiles React Native, intelligence artificielle et cybersécurité.",
+      "Webworks & Consulting est une agence web et d'ingénierie logicielle basée à Casablanca (Maroc), spécialisée en création de sites web Next.js, e-commerce CMI, applications mobiles React Native, intégration IA et cybersécurité.",
     telephone: "+212669372603",
     email: "contact@webworks-co.dev",
     priceRange: "$$",
@@ -208,5 +208,37 @@ export function getFAQSchema(faqs: { question: string; answer: string }[]) {
         text: faq.answer,
       },
     })),
+  };
+}
+
+export function getArticleSchema({
+  headline,
+  description,
+  url,
+  datePublished,
+  dateModified,
+}: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    url,
+    image: "https://www.webworks-co.dev/img/og-image.png",
+    datePublished,
+    dateModified,
+    inLanguage: "fr",
+    author: {
+      "@id": "https://www.webworks-co.dev/#organization",
+    },
+    publisher: {
+      "@id": "https://www.webworks-co.dev/#organization",
+    },
   };
 }

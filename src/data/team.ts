@@ -50,11 +50,9 @@ const teamMembersFr: TeamMember[] = [
         period: "2024 - 2026",
         location: "Haut de France",
         highlights: [
-          "Signature Numérique (Hachage), PKI des Certificats numériques.",
-          "Système de gestion de sécurité de l'information avec la méthode e-BIOS (ISO 27001).",
-          "Systèmes de détection d'intrusion (Suricata, Zeek, OSSEC).",
-          "Sécurité dans le cloud (SIEM Wazuh, ELK).",
-          "Gouvernance, Risque et Conformité."
+          "Architecture de systèmes d'information sécurisés (e-BIOS / ISO 27001).",
+          "Infrastructures à clés publiques (PKI), signature numérique et contrôle d'accès.",
+          "Détection d'intrusion et sécurité des environnements cloud.",
         ]
       },
       {
@@ -63,11 +61,9 @@ const teamMembersFr: TeamMember[] = [
         period: "2021 - 2026",
         location: "Casablanca, Maroc",
         highlights: [
-          "Développement et entraînement des modèles de Machine Learning & Deep Learning.",
-          "Administration systèmes (Linux, Windows).",
-          "Big Data (Hadoop, Apache Spark, NoSQL HBase/MongoDB).",
-          "Virtualisation et Cloud Computing.",
-          "DevOps (CI/CD, Github actions, Jenkins, AWS)."
+          "Conception d'applications web full-stack React / Next.js et Node.js.",
+          "Développement d'applications mobiles iOS & Android avec React Native.",
+          "Déploiement continu (CI/CD, Docker, AWS) et bases SQL/NoSQL.",
         ]
       }
     ],
@@ -104,13 +100,11 @@ const teamMembersFr: TeamMember[] = [
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
         institution: "INSA Hauts-de-France (Université Polytechnique Hauts-de-France)",
         period: "2024 - 2026",
-        location: "Haut de France",
+        location: "Hauts-de-France, France",
         highlights: [
-          "Signature Numérique (Hachage), PKI des Certificats numériques.",
-          "Système de gestion de sécurité de l'information avec la méthode e-BIOS (ISO 27001).",
-          "Systèmes de détection d'intrusion (Suricata, Zeek, OSSEC).",
-          "Sécurité dans le cloud (SIEM Wazuh, ELK).",
-          "Gouvernance, Risque et Conformité."
+          "Sécurisation des flux de données, gouvernance et gestion des risques (ISO 27001).",
+          "Supervision et protection d'architectures cloud et conteneurisées.",
+          "Conformité réglementaire et protection des données personnelles.",
         ]
       },
       {
@@ -119,11 +113,9 @@ const teamMembersFr: TeamMember[] = [
         period: "2021 - 2026",
         location: "Casablanca, Maroc",
         highlights: [
-          "Développement et entraînement des modèles de Machine Learning & Deep Learning.",
-          "Administration systèmes (Linux, Windows).",
-          "Big Data (Hadoop, Apache Spark, NoSQL HBase/MongoDB).",
-          "Virtualisation et Cloud Computing.",
-          "DevOps (CI/CD, Github actions, Jenkins, AWS)."
+          "Entraînement et intégration de modèles de Machine Learning, Deep Learning et LLM.",
+          "Pipelines Big Data distribués (Apache Spark, Hadoop, NoSQL MongoDB/HBase).",
+          "Tableaux de bord décisionnels Power BI et automatisation de logiciels métiers.",
         ]
       }
     ],
@@ -160,13 +152,11 @@ const teamMembersFr: TeamMember[] = [
         degree: "Master d'État français en cyberdéfense et sécurité de l'information",
         institution: "INSA Hauts-de-France (Université Polytechnique Hauts-de-France)",
         period: "2024 - 2026",
-        location: "Haut de France",
+        location: "Hauts-de-France, France",
         highlights: [
-          "Signature Numérique (Hachage), PKI des Certificats numériques.",
-          "Système de gestion de sécurité de l'information avec la méthode e-BIOS (ISO 27001).",
-          "Systèmes de détection d'intrusion (Suricata, Zeek, OSSEC).",
-          "Sécurité dans le cloud (SIEM Wazuh, ELK).",
-          "Gouvernance, Risque et Conformité."
+          "Détection d'intrusion et analyse de menaces (Suricata, Zeek, OSSEC, SIEM Wazuh/ELK).",
+          "Analyse des risques et conformité ISO 27001 avec la méthode EBIOS.",
+          "Cryptographie appliquée, PKI et sécurisation des infrastructures cloud.",
         ]
       },
       {
@@ -175,11 +165,9 @@ const teamMembersFr: TeamMember[] = [
         period: "2021 - 2026",
         location: "Casablanca, Maroc",
         highlights: [
-          "Développement et entraînement des modèles de Machine Learning & Deep Learning.",
-          "Administration systèmes (Linux, Windows).",
-          "Big Data (Hadoop, Apache Spark, NoSQL HBase/MongoDB).",
-          "Virtualisation et Cloud Computing.",
-          "DevOps (CI/CD, Github actions, Jenkins, AWS)."
+          "Développement backend sécurisé en Python / Django REST et Next.js.",
+          "Administration systèmes Linux/Windows et durcissement de serveurs.",
+          "Pipelines DevSecOps automatisés (GitHub Actions, Docker, AWS).",
         ]
       }
     ],

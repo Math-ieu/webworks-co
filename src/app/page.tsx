@@ -5,6 +5,8 @@ import FaqSection from "@/components/FaqSection";
 import { defaultFaqs } from "@/data/faqs";
 import JsonLd, { getFAQSchema } from "@/components/JsonLd";
 import { getTeamMembers } from "@/data/team";
+import { KEY_COMMITMENTS, TRUST_GUARANTEES, WORK_METHOD_STEPS } from "@/data/company";
+import { guides } from "@/data/guides";
 
 const certItems = [
   {
@@ -33,9 +35,9 @@ const certItems = [
 const serviceTopItems = [
   {
     id: "01",
-    tag: "WEB_CORE",
+    tag: "SITES & E-COMMERCE CMI",
     title: "Développement Web",
-    desc: "Architectures SaaS, Next.js et plateformes web à haute performance.",
+    desc: "Sites vitrines rapides, boutiques en ligne (CMI / Stripe) et plateformes SaaS pensés pour convertir.",
     icon: "code",
     href: "/developpement-web",
     img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
@@ -43,9 +45,9 @@ const serviceTopItems = [
   },
   {
     id: "02",
-    tag: "MOBILE_OS",
+    tag: "IOS & ANDROID",
     title: "Applications Mobiles",
-    desc: "Solutions iOS & Android intuitives, scalables et résilientes.",
+    desc: "Apps iOS & Android fluides, mode hors-ligne et publication complète sur App Store et Google Play.",
     icon: "mobile-screen-button",
     href: "/developpement-mobile",
     img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80",
@@ -53,9 +55,9 @@ const serviceTopItems = [
   },
   {
     id: "03",
-    tag: "AI_SUITE",
+    tag: "IA & OUTILS MÉTIERS",
     title: "IA & Logiciels Métiers",
-    desc: "Intégration d'IA générative, pipelines d'automatisation et progiciels.",
+    desc: "Automatisation des tâches, assistants IA privés sur vos données et CRM/ERP sur mesure.",
     icon: "brain",
     href: "/logiciel-sur-mesure",
     img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
@@ -65,43 +67,37 @@ const serviceTopItems = [
 
 const servicesList = [
   {
-    tag: "// ARCHITECTURE & CLOUD",
-    stack: "Next.js • React • TypeScript • Node.js",
+    tag: "WEB & E-COMMERCE",
+    stack: "Next.js • React • TypeScript • Paiement CMI & Stripe",
     title: "Développement Web",
-    desc: "Applications web sur mesure, sécurisées et hautement performantes adaptées aux exigences des entreprises en croissance.",
+    desc: "Sites d'entreprise optimisés pour Google, boutiques e-commerce avec paiement marocain CMI et plateformes web rapides.",
     icon: "code",
     href: "/developpement-web",
   },
   {
-    tag: "// CROSS-PLATFORM & NATIVE",
-    stack: "React Native • Flutter • iOS • Android",
+    tag: "IOS & ANDROID",
+    stack: "React Native • Flutter • App Store • Google Play",
     title: "Applications Mobiles",
-    desc: "Apps iOS & Android natives et hybrides intuitives, réactives et optimisées pour une expérience utilisateur irréprochable.",
+    desc: "Applications mobiles multiplateformes robustes, connectées à vos outils et publiées clé en main sur les stores.",
     icon: "mobile-screen-button",
     href: "/developpement-mobile",
   },
   {
-    tag: "// DATA & MACHINE LEARNING",
-    stack: "Python • LLM • Big Data • REST & GraphQL",
+    tag: "IA & AUTOMATISATION",
+    stack: "Python • LLM & RAG Privé • Tableaux de bord BI",
     title: "IA & Logiciels Métiers",
-    desc: "Automatisation de processus complexes, intégration de modèles d'IA et logiciels métiers personnalisés selon vos flux de travail.",
+    desc: "Logiciels de gestion sur mesure et agents IA sécurisés pour automatiser vos devis, factures et suivis clients.",
     icon: "brain",
     href: "/logiciel-sur-mesure",
   },
   {
-    tag: "// SECURITY & HARDENING",
-    stack: "OWASP Top 10 • Pentest • DevSecOps • Hardening",
+    tag: "SÉCURITÉ & CONFORMITÉ",
+    stack: "Audits OWASP • Pentest • Conformité Loi 09-08 & DGSSI",
     title: "Audit & Cybersécurité",
-    desc: "Audits de vulnérabilités, tests d'intrusion méthodiques et sécurisation de code source pour protéger vos actifs critiques.",
+    desc: "Tests d'intrusion, sécurisation de code source et mise en conformité pour protéger vos données et celles de vos clients.",
     icon: "shield-halved",
     href: "/cybersecurite",
   },
-];
-
-const factsList = [
-  { label: "Années d'Expérience", value: "5", tag: "EXP_LEVEL", icon: "check" },
-  { label: "Ingénieurs Experts", value: "3", tag: "CERTIFIED_TEAM", icon: "users-gear" },
-  { label: "Projets Réalisés", value: "+200", tag: "CUMULATIVE_PROJECTS", icon: "code-branch" },
 ];
 
 export default function Home() {
@@ -117,7 +113,7 @@ export default function Home() {
             src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80" 
             fill 
             className="object-cover opacity-25" 
-            alt="Hero Background" 
+            alt="Agence de développement web et cybersécurité à Casablanca" 
             priority
             sizes="100vw"
           />
@@ -129,16 +125,16 @@ export default function Home() {
           <div className="max-w-4xl mx-auto">
             {/* Agency Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-primary text-xs font-semibold tracking-wider mb-6 backdrop-blur-md animate-in fade-in slide-in-from-bottom duration-500">
-              <span className="text-primary font-bold uppercase tracking-widest text-[11px]">Ingénierie Logicielle &amp; Cybersécurité</span>
+              <span className="text-primary font-bold uppercase tracking-widest text-[11px]">Agence Web, Logiciels &amp; Cybersécurité • Casablanca</span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white mb-6 md:mb-8 leading-[1.05] tracking-tighter [text-wrap:balance] animate-in fade-in slide-in-from-bottom duration-700 delay-150">
-              CONCEVEZ L&apos;AVENIR <br />
-              <span className="gradient-text">SÉCURISÉ.</span>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-6 md:mb-8 leading-[1.08] tracking-tighter [text-wrap:balance] animate-in fade-in slide-in-from-bottom duration-700 delay-150">
+              SITES WEB, APPS &amp; LOGICIELS <br />
+              <span className="gradient-text">SÉCURISÉS AU MAROC.</span>
             </h1>
 
-            <p className="text-base sm:text-lg md:text-xl text-white/70 mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed [text-wrap:balance] animate-in fade-in slide-in-from-bottom duration-700 delay-300">
-              Webworks &amp; Co propulse vos ambitions avec des solutions logicielles d&apos;élite, l&apos;intégration d&apos;IA sur mesure et une rigueur de cybersécurité éprouvée, à Casablanca et à l&apos;international.
+            <p className="text-base sm:text-lg md:text-xl text-white/75 mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed [text-wrap:balance] animate-in fade-in slide-in-from-bottom duration-700 delay-300">
+              3 ingénieurs diplômés d&apos;État à Casablanca vous accompagnent de l&apos;idée à la mise en ligne : sites Next.js rapides, e-commerce avec paiement CMI, applications mobiles et sécurisation de vos données.
             </p>
 
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 animate-in fade-in slide-in-from-bottom duration-700 delay-500 w-full sm:w-auto">
@@ -146,32 +142,32 @@ export default function Home() {
                 href="/reservation"
                 className="w-full sm:w-auto bg-primary hover:bg-primary-dark text-white px-8 md:px-10 py-4 rounded-full font-black uppercase tracking-widest transition-all shadow-2xl shadow-primary/40 hover:shadow-primary/60 active:scale-95 text-center text-xs md:text-sm inline-flex items-center justify-center space-x-2"
               >
-                <span>Lancer un projet</span>
+                <span>Demander un devis gratuit</span>
                 <i className="fa fa-arrow-right text-xs" aria-hidden="true"></i>
               </Link>
               <Link
                 href="/services"
                 className="w-full sm:w-auto bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/15 text-white px-8 md:px-10 py-4 rounded-full font-black uppercase tracking-widest hover:border-white/30 transition-all text-center text-xs md:text-sm"
               >
-                Nos Services
+                Voir nos tarifs &amp; services
               </Link>
             </div>
 
             {/* Bottom Digital Indicators */}
-            <div className="pt-10 md:pt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-mono text-[11px] text-white/50 uppercase tracking-wider border-t border-white/10 mt-10 md:mt-14 animate-in fade-in duration-1000 delay-700">
+            <div className="pt-10 md:pt-14 flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-mono text-[11px] text-white/60 uppercase tracking-wider border-t border-white/10 mt-10 md:mt-14 animate-in fade-in duration-1000 delay-700">
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                CASABLANCA &amp; INTERNATIONAL
+                CASABLANCA • RABAT • MAROC
               </span>
               <span className="hidden sm:inline text-white/20">•</span>
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                AUDITS OWASP &amp; CONFORMITÉ DGSSI
+                PAIEMENT CMI &amp; STRIPE
               </span>
               <span className="hidden sm:inline text-white/20">•</span>
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                NEXT.JS • REACT NATIVE • IA
+                100% CODE CÉDÉ AU CLIENT
               </span>
             </div>
           </div>
@@ -235,14 +231,14 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-14 md:mb-20 max-w-3xl mx-auto">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-              <span>{"//"} COMPÉTENCES_AUDITÉES</span>
+              <span>COMPÉTENCES VÉRIFIABLES</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight tracking-tighter uppercase text-slate-900">
-              NOTRE EXPERTISE <br />
-              <span className="gradient-text">VALIDÉE.</span>
+              DES CERTIFICATIONS <br />
+              <span className="gradient-text">VÉRIFIABLES EN LIGNE.</span>
             </h2>
             <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed [text-wrap:balance]">
-              Chacun de nos ingénieurs détient des certifications d&apos;élite reconnues mondialement auprès des plus grands leaders de l&apos;industrie technologique (Cisco, Meta, IBM).
+              Chaque badge ci-dessous est authentifié publiquement sur Credly (Cisco, Meta, IBM) pour garantir notre maîtrise technique avant même de démarrer votre projet.
             </p>
           </div>
 
@@ -252,7 +248,7 @@ export default function Home() {
                 key={idx} 
                 href={cert.credly} 
                 target="_blank" 
-                rel="nofollow noopener noreferrer" 
+                rel="noopener noreferrer" 
                 className="group bg-white p-6 md:p-8 rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-200/80 hover:border-primary/50 flex flex-col items-center text-center hover:-translate-y-1 relative"
               >
                 {/* Tech Code Marker */}
@@ -308,7 +304,7 @@ export default function Home() {
                 
                 {/* Location Badge */}
                 <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-white/10 font-mono text-[11px] text-white/80">
-                  <span>LOC: 33.5898° N, 7.6330° W // HQ CASABLANCA</span>
+                  <span>MAARIF, CASABLANCA • RENDEZ-VOUS EN PRÉSENTIEL OU VISIO</span>
                 </div>
               </div>
               <div className="absolute -bottom-8 -right-8 w-56 h-56 bg-primary/15 rounded-full blur-3xl -z-0" />
@@ -317,31 +313,24 @@ export default function Home() {
             {/* About Content */}
             <div className="lg:w-1/2">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-                <span>{"//"} ARCHITECTURE &amp; RIGUEUR</span>
+                <span>POURQUOI TRAVAILLER AVEC NOUS</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 leading-tight tracking-tighter text-slate-900 uppercase">
-                VOUS POUVEZ COMPTER <br />
-                <span className="gradient-text">SUR NOUS.</span>
+                DES ENGAGEMENTS <br />
+                <span className="gradient-text">CLAIRS &amp; VÉRIFIABLES.</span>
               </h2>
               <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed">
-                3 ingénieurs diplômés d&apos;État et certifiés, passionnés par l&apos;innovation, unis pour offrir des solutions logicielles et une cybersécurité d&apos;une qualité technique irréprochable. Nous transformons la complexité en architectures robustes et pérennes.
+                Pas de sous-traitance opaque ni de promesses exagérées : vous échangez directement avec les 3 ingénieurs qui conçoivent, développent et sécurisent votre projet à Casablanca.
               </p>
 
-              {/* Security Modules */}
-              <div className="space-y-4 mb-10">
-                {[
-                  { tag: "SECURE_BY_DESIGN", text: "Ingénierie de sécurité d'élite intégrée dès l'architecture" },
-                  { tag: "ZERO_TRUST_DEV", text: "Solutions développées selon les standards OWASP et DevSecOps" },
-                  { tag: "24/7_RESILIENCE", text: "Haute disponibilité, monitoring proactif et support réactif" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start space-x-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+              {/* Trust Guarantees */}
+              <div className="space-y-3.5 mb-10">
+                {TRUST_GUARANTEES.map((item, i) => (
+                  <div key={i} className="flex items-start space-x-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
                     <div className="w-6 h-6 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 mt-0.5">
                       <i className="fa fa-check text-[10px]"></i>
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono text-primary font-bold block">{item.tag}</span>
-                      <span className="text-sm font-bold text-slate-800">{item.text}</span>
-                    </div>
+                    <span className="text-sm font-semibold text-slate-800">{item}</span>
                   </div>
                 ))}
               </div>
@@ -368,18 +357,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Facts Section */}
+      {/* 4. Verifiable Commitments Section */}
       <section className="py-20 md:py-24 bg-[#070b14] text-white relative overflow-hidden">
         {/* Glow Lines Top & Bottom */}
         <div className="h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
         <div className="absolute inset-0 digital-dots-dark opacity-40 pointer-events-none" />
 
         <div className="container mx-auto px-4 md:px-6 relative z-10 py-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto">
-            {factsList.map((fact, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto">
+            {KEY_COMMITMENTS.map((fact, idx) => (
               <div key={idx} className="text-center group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/40 transition-all">
                 <div className="font-mono text-[10px] text-primary mb-3 font-semibold">
-                  [{fact.tag}]
+                  {fact.tag}
                 </div>
                 <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary text-xl mx-auto mb-4 group-hover:bg-primary group-hover:text-white transition-all duration-300">
                   <i className={`fa fa-${fact.icon}`}></i>
@@ -387,9 +376,12 @@ export default function Home() {
                 <div className="text-4xl md:text-5xl font-black mb-1 font-mono tracking-tight text-white">
                   {fact.value}
                 </div>
-                <div className="text-xs font-bold uppercase tracking-wider text-white/60">
+                <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">
                   {fact.label}
                 </div>
+                <p className="text-xs text-white/60 leading-relaxed">
+                  {fact.detail}
+                </p>
               </div>
             ))}
           </div>
@@ -397,16 +389,46 @@ export default function Home() {
         <div className="h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
       </section>
 
+      {/* 4.5 Method in 4 Steps */}
+      <section className="py-20 md:py-24 bg-white border-b border-slate-200/60">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-14 max-w-3xl mx-auto">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
+              <span>MÉTHODE DE COLLABORATION</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tighter text-slate-900 uppercase">
+              Comment se déroule <br />
+              <span className="gradient-text">Votre Projet.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {WORK_METHOD_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="p-6 md:p-7 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all"
+              >
+                <div className="text-primary font-mono font-black text-2xl mb-3">{item.step}</div>
+                <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-xs md:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 5. Our Services */}
       <section className="py-20 md:py-32 bg-slate-50/80 digital-grid">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-14 md:mb-20 max-w-3xl mx-auto">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-              <span>{"//"} DOMAINES_D_INTERVENTION</span>
+              <span>NOS EXPERTISES</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight tracking-tighter text-slate-900 uppercase">
-              EXPLOREZ NOS <br />
-              <span className="gradient-text">EXPERTISES.</span>
+              NOS SERVICES ET <br />
+              <span className="gradient-text">TARIFS TRANSPARENTS.</span>
             </h2>
           </div>
 
@@ -502,11 +524,11 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 md:mb-24 max-w-3xl mx-auto">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-              <span>{"//"} INGÉNIEURS_DIPLÔMÉS_D_ÉTAT</span>
+              <span>INGÉNIEURS DIPLÔMÉS D&apos;ÉTAT</span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight tracking-tighter uppercase text-slate-900">
-              Les Experts <br />
-              <span className="gradient-text">Webworks.</span>
+              Vos Interlocuteurs <br />
+              <span className="gradient-text">Directs.</span>
             </h2>
           </div>
 
@@ -546,7 +568,7 @@ export default function Home() {
                     <a 
                       href={member.linkedin} 
                       target="_blank" 
-                      rel="nofollow noopener noreferrer"
+                      rel="noopener noreferrer"
                       aria-label={`Profil LinkedIn de ${member.name}`}
                       className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-xs text-slate-700"
                     >
@@ -555,7 +577,7 @@ export default function Home() {
                     <a 
                       href={member.github} 
                       target="_blank" 
-                      rel="nofollow noopener noreferrer"
+                      rel="noopener noreferrer"
                       aria-label={`Profil GitHub de ${member.name}`}
                       className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all shadow-xs text-slate-700"
                     >
@@ -572,6 +594,54 @@ export default function Home() {
                   </Link>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7.5 Guides & Ressources Maroc */}
+      <section className="py-20 md:py-24 bg-white border-t border-slate-200/60">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 max-w-6xl mx-auto">
+            <div>
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
+                <span>GUIDES PRATIQUES MAROC</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase text-slate-900">
+                Préparez votre <span className="gradient-text">Projet Digital.</span>
+              </h2>
+            </div>
+            <Link
+              href="/guides"
+              className="text-primary font-bold text-xs uppercase tracking-wider inline-flex items-center hover:text-primary-dark shrink-0"
+            >
+              <span>Voir tous les guides</span>
+              <i className="fa fa-arrow-right ml-2 text-[10px]" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {guides.slice(0, 3).map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="group p-6 rounded-3xl bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-primary/40 hover:shadow-lg transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[11px] font-mono font-bold text-primary block mb-3">
+                    {guide.category} • {guide.readingTime}
+                  </span>
+                  <h3 className="text-lg font-black text-slate-900 group-hover:text-primary transition-colors leading-snug mb-3">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                    {guide.description}
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-primary inline-flex items-center">
+                  Lire l&apos;article <i className="fa fa-arrow-right ml-1.5 text-[10px] group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>

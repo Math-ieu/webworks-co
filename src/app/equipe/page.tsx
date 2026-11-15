@@ -1,46 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getTeamMembers } from "@/data/team";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Notre Équipe d'Ingénieurs Certifiés | Webworks & Co Casablanca",
+export const metadata = buildMetadata({
+  title: "Notre Équipe d'Ingénieurs Certifiés à Casablanca | Webworks & Co",
   description:
-    "Rencontrez l'équipe d'ingénieurs d'État diplômés (INSA, HESTIM) et certifiés (Meta, IBM, Cisco) de Webworks & Co à Casablanca, au service de vos projets au Maroc et dans le monde.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/equipe",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/equipe",
-      "fr-FR": "https://www.webworks-co.dev/equipe",
-      "x-default": "https://www.webworks-co.dev/equipe",
-    },
-  },
-  openGraph: {
-    title: "Notre Équipe d'Ingénieurs Certifiés | Webworks & Co",
-    description:
-      "Des ingénieurs certifiés (IA, Big Data, Cyberdéfense) au service de votre innovation au Maroc et dans le monde.",
-    url: "https://www.webworks-co.dev/equipe",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "Notre Équipe - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Notre Équipe | Webworks & Consulting",
-    description: "Rencontrez nos ingénieurs experts en développement, IA et cybersécurité.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Rencontrez les 3 ingénieurs diplômés d'État (INSA, HESTIM) et certifiés (Meta, IBM, Cisco) de Webworks & Consulting à Casablanca.",
+  path: "/equipe",
+  ogAlt: "Notre Équipe - Webworks & Consulting Casablanca",
+});
 
 export default function Team() {
   const teamMembers = getTeamMembers();
@@ -60,17 +30,17 @@ export default function Team() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} INGÉNIEURS_DIPLÔMÉS_D_ÉTAT</span>
+            <span>INGÉNIEURS DIPLÔMÉS INSA &amp; HESTIM</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
             L&apos;équipe <span className="gradient-text">Webworks.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <span className="text-primary font-bold">equipe</span>
+            <span className="text-primary font-bold">Équipe</span>
           </nav>
         </div>
       </section>
@@ -111,7 +81,7 @@ export default function Team() {
                   <a 
                     href={member.linkedin} 
                     target="_blank" 
-                    rel="nofollow noopener noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={`Profil LinkedIn de ${member.name}`}
                     className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-xs text-slate-700"
                   >
@@ -120,7 +90,7 @@ export default function Team() {
                   <a 
                     href={member.github} 
                     target="_blank" 
-                    rel="nofollow noopener noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={`Profil GitHub de ${member.name}`}
                     className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all shadow-xs text-slate-700"
                   >

@@ -9,6 +9,7 @@ const navLinks = [
   { name: "Accueil", href: "/", hasMega: false },
   { name: "À propos", href: "/a-propos", hasMega: false },
   { name: "Services", href: "/services", hasMega: true },
+  { name: "Guides", href: "/guides", hasMega: false },
   { name: "Équipe", href: "/equipe", hasMega: false },
   { name: "Contact", href: "/contact", hasMega: false },
 ];
@@ -17,28 +18,28 @@ const services = [
   {
     tag: "01.WEB",
     title: "Développement Web",
-    desc: "Applications web performantes, SaaS, Next.js et plateformes sur-mesure.",
+    desc: "Sites vitrines rapides, boutiques e-commerce CMI et plateformes SaaS sur mesure.",
     href: "/developpement-web",
     icon: "code",
   },
   {
     tag: "02.MOBILE",
     title: "Applications Mobiles",
-    desc: "Solutions iOS & Android natives et hybrides (React Native, Flutter).",
+    desc: "Applications iOS & Android fluides publiées sur App Store et Google Play.",
     href: "/developpement-mobile",
     icon: "mobile-screen-button",
   },
   {
-    tag: "03.AI_CORE",
+    tag: "03.IA & MÉTIER",
     title: "IA & Logiciels Métiers",
-    desc: "Automatisation intelligente, pipelines IA et logiciels d&apos;entreprise.",
+    desc: "Automatisation intelligente, assistants IA privés et outils de gestion sur mesure.",
     href: "/logiciel-sur-mesure",
     icon: "brain",
   },
   {
-    tag: "04.CYBER",
+    tag: "04.SÉCURITÉ",
     title: "Audit & Cybersécurité",
-    desc: "Pentesting, sécurisation de code source et audits de conformité OWASP.",
+    desc: "Tests d'intrusion, revue de code OWASP et mise en conformité Loi 09-08 / DGSSI.",
     href: "/cybersecurite",
     icon: "shield-halved",
   },
@@ -136,7 +137,7 @@ export default function Navbar() {
                       ))}
                       <div className="col-span-2 pt-3 border-t border-slate-100 flex items-center justify-between">
                         <span className="font-mono text-[10px] text-slate-400">
-                          {"//"} ARCHITECTURE LOGICIELLE HAUTE DISPONIBILITÉ
+                          CASABLANCA • MAROC &amp; INTERNATIONAL
                         </span>
                         <Link
                           href="/services"

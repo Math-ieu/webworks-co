@@ -1,45 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Nos Services d'Ingénierie & Numérique | Webworks & Co Casablanca",
+export const metadata = buildMetadata({
+  title: "Nos Services Web, Mobile, IA & Cybersécurité au Maroc | Webworks & Co",
   description:
-    "Prestations d'élite au Maroc et à l'international : développement web Next.js, applications mobiles, IA & Big Data et audit cybersécurité OWASP/DGSSI.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/services",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/services",
-      "fr-FR": "https://www.webworks-co.dev/services",
-      "x-default": "https://www.webworks-co.dev/services",
-    },
-  },
-  openGraph: {
-    title: "Nos Services d'Ingénierie & Numérique | Webworks & Co",
-    description:
-      "Agence web et cabinet de cybersécurité d'élite à Casablanca et à l'international : découvrez nos 4 pôles d'expertise logicielle.",
-    url: "https://www.webworks-co.dev/services",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "Nos Services - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nos Services d'Ingénierie & Numérique | Webworks & Co",
-    description:
-      "Votre agence web et d'ingénierie logicielle d'élite : développement web, mobile, IA et cybersécurité au Maroc et dans le monde.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Prestations digitales à Casablanca et partout au Maroc : création de sites web & e-commerce CMI, applications mobiles iOS/Android, logiciels métiers IA et audits cybersécurité.",
+  path: "/services",
+  ogAlt: "Nos Services - Webworks & Consulting Casablanca",
+});
 
 const servicesList = [
   {
@@ -97,17 +66,17 @@ export default function Service() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} DOMAINES_D_EXPERTISES</span>
+            <span>CASABLANCA • MAROC &amp; INTERNATIONAL</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            Nos <span className="gradient-text">Services.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            Nos Services <span className="gradient-text">Digitaux au Maroc.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <span className="text-primary font-bold">services</span>
+            <span className="text-primary font-bold">Services</span>
           </nav>
         </div>
       </section>

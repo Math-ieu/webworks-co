@@ -1,55 +1,24 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getTeamMembers } from "@/data/team";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
+import { buildMetadata } from "@/lib/seo";
+import { KEY_COMMITMENTS } from "@/data/company";
 
-export const metadata: Metadata = {
-  title: "À Propos de Webworks & Co | Agence d'Ingénierie à Casablanca & International",
+export const metadata = buildMetadata({
+  title: "À Propos de Webworks & Consulting | Agence Web & Ingénierie à Casablanca",
   description:
-    "Découvrez Webworks & Co : agence d'ingénierie logicielle, IA et cybersécurité fondée par des ingénieurs d'État à Casablanca (Maroc), accompagnant des clients locaux et mondiaux.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/a-propos",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/a-propos",
-      "fr-FR": "https://www.webworks-co.dev/a-propos",
-      "x-default": "https://www.webworks-co.dev/a-propos",
-    },
-  },
-  openGraph: {
-    title: "À Propos de Webworks & Co | Casablanca & International",
-    description:
-      "Notre agence d'élite à Casablanca et à l'international conjugue Ingénierie Logicielle, IA de pointe et Cybersécurité.",
-    url: "https://www.webworks-co.dev/a-propos",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "À Propos - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "À Propos de Webworks & Co | Casablanca & International",
-    description:
-      "Ingénieurs d'État certifiés au service de vos projets digitaux au Maroc et dans le monde.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Découvrez Webworks & Consulting à Casablanca (Maroc) : 3 ingénieurs diplômés INSA & HESTIM dédiés à la création de sites web, applications mobiles, IA et cybersécurité.",
+  path: "/a-propos",
+  ogAlt: "À Propos - Webworks & Consulting Casablanca",
+});
 
-const factsList = [
-  { label: "Années d'Expérience", value: "5", icon: "check" },
-  { label: "Développeurs Experts", value: "3", icon: "users-cog" },
-  { label: "Projets Réalisés", value: "+200", icon: "code-branch" },
+const highlightsList = [
+  "Interlocuteurs directs",
+  "Devis fixe & jalons clairs",
+  "Code 100 % cédé au client",
+  "Conformité Loi 09-08 & OWASP",
 ];
-
-const highlightsList = ["Travail Professionnel", "Délais Respectés", "Support 24/7", "Qualité Garantie"];
 
 export default function About() {
   const teamMembers = getTeamMembers();
@@ -69,17 +38,17 @@ export default function About() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} ADN_&amp;_INGÉNIERIE_LOGICIELLE</span>
+            <span>CASABLANCA • MAROC</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            À Propos <span className="gradient-text">De Nous.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            À Propos de <span className="gradient-text">Webworks &amp; Consulting.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <span className="text-primary font-bold">a-propos</span>
+            <span className="text-primary font-bold">À Propos</span>
           </nav>
         </div>
       </section>
@@ -92,28 +61,28 @@ export default function About() {
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl w-full h-full border border-slate-200">
                 <Image 
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80" 
-                  alt="Webworks Excellence" 
+                  alt="Équipe d'ingénieurs Webworks & Consulting à Casablanca" 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-white/80">
-                  <span>LOC: 33.5898° N, 7.6330° W // HQ CASABLANCA</span>
+                  <span>MAARIF, CASABLANCA • RENDEZ-VOUS EN PRÉSENTIEL OU VISIO</span>
                 </div>
               </div>
             </div>
 
             <div className="lg:w-1/2">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold mb-4">
-                <span>{"//"} NOTRE_PARCOURS</span>
+                <span>NOTRE APPROCHE</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 leading-tight tracking-tighter text-slate-900 uppercase">
-                L&apos;excellence <br />
-                <span className="gradient-text">En Action.</span>
+                Un collectif d&apos;ingénieurs <br />
+                <span className="gradient-text">À taille humaine.</span>
               </h2>
               <p className="text-base md:text-lg text-slate-600 mb-8 leading-relaxed">
-                3 ingénieurs diplômés d&apos;État en Génie Informatique, IA et Cyberdéfense, nous unissons nos expertises pour offrir aux entreprises des solutions logicielles d&apos;élite, conçues avec la plus haute rigueur technique et sécurisées par design dès leur conception.
+                Formés à HESTIM (Casablanca) et à l&apos;INSA Hauts-de-France en génie logiciel, intelligence artificielle et cyberdéfense, nous travaillons directement avec nos clients sans intermédiaires commerciaux. Chaque projet bénéficie d&apos;un devis détaillé, de points hebdomadaires et d&apos;une remise complète du code source.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
@@ -135,11 +104,12 @@ export default function About() {
       <section className="py-20 md:py-24 bg-[#070b14] text-white relative overflow-hidden border-y border-white/10">
         <div className="absolute inset-0 digital-dots-dark opacity-35 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-4xl mx-auto">
-            {factsList.map((fact, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center max-w-5xl mx-auto">
+            {KEY_COMMITMENTS.map((fact, idx) => (
               <div key={idx} className="p-6 rounded-2xl bg-white/5 border border-white/10">
                 <div className="text-4xl md:text-5xl font-black font-mono tracking-tight text-white mb-2">{fact.value}</div>
-                <div className="text-xs font-bold uppercase tracking-wider text-white/50">{fact.label}</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-white mb-2">{fact.label}</div>
+                <p className="text-xs text-white/60 leading-relaxed">{fact.detail}</p>
               </div>
             ))}
           </div>
@@ -193,7 +163,7 @@ export default function About() {
                     <a 
                       href={member.linkedin} 
                       target="_blank" 
-                      rel="nofollow noopener noreferrer"
+                      rel="noopener noreferrer"
                       aria-label={`Profil LinkedIn de ${member.name}`}
                       className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5] transition-all shadow-xs text-slate-700"
                     >
@@ -202,7 +172,7 @@ export default function About() {
                     <a 
                       href={member.github} 
                       target="_blank" 
-                      rel="nofollow noopener noreferrer"
+                      rel="noopener noreferrer"
                       aria-label={`Profil GitHub de ${member.name}`}
                       className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-all shadow-xs text-slate-700"
                     >

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
@@ -6,45 +5,15 @@ import PricingSection from "@/components/PricingSection";
 import FaqSection from "@/components/FaqSection";
 import { aiPlans } from "@/data/pricing";
 import { aiFaqs } from "@/data/faqs";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "IA & Logiciels Métiers sur Mesure au Maroc & International | Webworks & Co",
+export const metadata = buildMetadata({
+  title: "Logiciel Sur Mesure & Automatisation IA au Maroc | Webworks & Co",
   description:
-    "Développement de logiciels d'entreprise et intégration d'IA (LLM, RAG, Big Data) pour entreprises au Maroc (Casablanca, Rabat) et organisations internationales.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/logiciel-sur-mesure",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/logiciel-sur-mesure",
-      "fr-FR": "https://www.webworks-co.dev/logiciel-sur-mesure",
-      "x-default": "https://www.webworks-co.dev/logiciel-sur-mesure",
-    },
-  },
-  openGraph: {
-    title: "IA & Logiciels Métiers au Maroc & International | Webworks & Co",
-    description:
-      "Votre agence d'ingénierie logicielle pour concevoir vos outils d'entreprise et solutions d'IA générative au Maroc et dans le monde.",
-    url: "https://www.webworks-co.dev/logiciel-sur-mesure",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "IA & Applications Métiers - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "IA & Logiciels Métiers au Maroc & International | Webworks & Co",
-    description:
-      "Ingénierie logicielle d'exception : intégration d'IA et logiciels métiers au Maroc et à l'international.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Conception de logiciels métiers (CRM, ERP, dashboards) et intégration d'IA privée (LLM, RAG) conformes à la Loi 09-08 CNDP pour entreprises à Casablanca et partout au Maroc.",
+  path: "/logiciel-sur-mesure",
+  ogAlt: "Logiciels sur mesure et IA au Maroc - Webworks & Consulting",
+});
 
 const featuresList = [
   { title: "Intégration d'IA & LLM", desc: "Intégration avancée de modèles de langage (OpenAI, Claude, Llama) adaptés à vos données métiers spécifiques." },
@@ -83,19 +52,19 @@ export default function DesktopService() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} SERVICE_03 • MACHINE_LEARNING_&amp;_SOFTWARE</span>
+            <span>CASABLANCA • OUTILS MÉTIERS &amp; IA</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            IA &amp; <span className="gradient-text">Solutions Métier.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            Logiciels Sur Mesure <span className="gradient-text">&amp; IA au Maroc.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-primary transition-colors">services</Link>
+            <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
             <span>/</span>
-            <span className="text-primary font-bold">logiciel-sur-mesure</span>
+            <span className="text-primary font-bold">IA &amp; Logiciels Métiers</span>
           </nav>
         </div>
       </section>
@@ -131,7 +100,7 @@ export default function DesktopService() {
               <div className="rounded-3xl overflow-hidden shadow-2xl w-full h-full relative border border-slate-200">
                 <Image 
                   src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" 
-                  alt="AI & Data Engineering" 
+                  alt="Logiciels métiers sur mesure et intégration IA au Maroc" 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

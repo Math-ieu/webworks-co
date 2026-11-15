@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getTeamMembers } from "@/data/team";
+import { guides } from "@/data/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.webworks-co.dev";
@@ -61,12 +62,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/guides`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/reservation`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/mentions-legales`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
+
+  const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
+    url: `${baseUrl}/guides/${guide.slug}`,
+    lastModified: new Date(guide.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
 
   const teamRoutes: MetadataRoute.Sitemap = getTeamMembers().map((member) => ({
     url: `${baseUrl}/equipe/${member.slug}`,
@@ -75,5 +95,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...routes, ...teamRoutes];
+  return [...routes, ...guideRoutes, ...teamRoutes];
 }

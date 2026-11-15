@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
@@ -6,45 +5,15 @@ import PricingSection from "@/components/PricingSection";
 import FaqSection from "@/components/FaqSection";
 import { webPlans } from "@/data/pricing";
 import { webFaqs } from "@/data/faqs";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Développement Web à Casablanca & International | Webworks & Co",
+export const metadata = buildMetadata({
+  title: "Création de Site Web & E-commerce CMI à Casablanca, Maroc | Webworks & Co",
   description:
-    "Création de sites vitrines, e-commerce (CMI, Stripe) et plateformes SaaS sur mesure avec Next.js. Agence web d'élite à Casablanca (Maroc) et à l'international.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/developpement-web",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/developpement-web",
-      "fr-FR": "https://www.webworks-co.dev/developpement-web",
-      "x-default": "https://www.webworks-co.dev/developpement-web",
-    },
-  },
-  openGraph: {
-    title: "Développement Web à Casablanca & International | Webworks & Co",
-    description:
-      "Des applications et sites web conçus sur mesure par notre agence web pour propulser votre activité au Maroc et dans le monde entier.",
-    url: "https://www.webworks-co.dev/developpement-web",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "Développement Web - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Développement Web à Casablanca & International | Webworks & Co",
-    description:
-      "Votre agence web de premier plan : développement web, e-commerce et SaaS au Maroc et à l'international.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Création de sites vitrines rapides, boutiques e-commerce avec paiement CMI/Stripe et plateformes SaaS sur mesure avec Next.js à Casablanca et partout au Maroc.",
+  path: "/developpement-web",
+  ogAlt: "Création de site web et e-commerce au Maroc - Webworks & Consulting",
+});
 
 const featuresList = [
   { title: "Design Responsive & Fluide", desc: "Adaptation parfaite sur tous les écrans (mobile, tablette, desktop)." },
@@ -83,19 +52,19 @@ export default function WebService() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} SERVICE_01 • ARCHITECTURE_FULLSTACK</span>
+            <span>CASABLANCA • SITES WEB &amp; E-COMMERCE CMI</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            Développement <span className="gradient-text">Web.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            Création de Sites Web <span className="gradient-text">au Maroc.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-primary transition-colors">services</Link>
+            <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
             <span>/</span>
-            <span className="text-primary font-bold">developpement-web</span>
+            <span className="text-primary font-bold">Développement Web</span>
           </nav>
         </div>
       </section>
@@ -112,9 +81,18 @@ export default function WebService() {
                 Des plateformes web qui <br />
                 <span className="gradient-text">Convertissent.</span>
               </h2>
-              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-8">
-                Chez Webworks &amp; Co, nous ne concevons pas de simples pages vitrines. Nous bâtissons de véritables leviers de croissance. Que vous ayez besoin d&apos;une vitrine d&apos;élite, d&apos;un e-commerce scalable ou d&apos;une application SaaS complexe, notre équipe exploite les technologies les plus modernes (Next.js, React, Node.js, TypeScript) pour garantir des performances optimales et un SEO d&apos;exception.
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-6">
+                Chez Webworks &amp; Co, nous concevons des sites rapides, clairs et pensés pour générer des contacts et des ventes. Vitrine d&apos;entreprise, boutique e-commerce avec paiement CMI/Stripe ou plateforme SaaS, vous gardez 100 % de la propriété du code source et du nom de domaine.
               </p>
+
+              <div className="flex flex-wrap gap-4 mb-8 text-xs font-bold">
+                <Link href="/guides/combien-coute-site-web-maroc" className="text-primary hover:underline">
+                  Guide : Prix d&apos;un site web au Maroc →
+                </Link>
+                <Link href="/guides/integrer-paiement-cmi-maroc" className="text-primary hover:underline">
+                  Guide : Intégrer le paiement CMI →
+                </Link>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
@@ -135,7 +113,7 @@ export default function WebService() {
               <div className="rounded-3xl overflow-hidden shadow-2xl w-full h-full relative border border-slate-200">
                 <Image 
                   src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80" 
-                  alt="Web Development" 
+                  alt="Développement de site web et plateforme Next.js à Casablanca" 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import JsonLd, { getBreadcrumbSchema, getServiceSchema, getFAQSchema } from "@/components/JsonLd";
@@ -6,45 +5,15 @@ import PricingSection from "@/components/PricingSection";
 import FaqSection from "@/components/FaqSection";
 import { mobilePlans } from "@/data/pricing";
 import { mobileFaqs } from "@/data/faqs";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Création d'Applications Mobiles au Maroc & International | Webworks & Co",
+export const metadata = buildMetadata({
+  title: "Développement Application Mobile iOS & Android au Maroc | Webworks & Co",
   description:
-    "Développement d'applications mobiles iOS & Android (React Native, Flutter) à Casablanca, au Maroc et à l'international. Déploiement App Store et Google Play garanti.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/developpement-mobile",
-    languages: {
-      "fr-MA": "https://www.webworks-co.dev/developpement-mobile",
-      "fr-FR": "https://www.webworks-co.dev/developpement-mobile",
-      "x-default": "https://www.webworks-co.dev/developpement-mobile",
-    },
-  },
-  openGraph: {
-    title: "Applications Mobiles au Maroc & International | Webworks & Co",
-    description:
-      "Votre agence à Casablanca pour concevoir des applications mobiles performantes (iOS & Android). Présence au Maroc et déploiement mondial.",
-    url: "https://www.webworks-co.dev/developpement-mobile",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "Applications Mobiles - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_MA",
-    alternateLocale: ["fr_FR", "en_US"],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Applications Mobiles au Maroc & International | Webworks & Co",
-    description:
-      "Création d'applications iOS & Android performantes (React Native, Flutter) au Maroc et à l'international.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Création d'applications mobiles iOS et Android (React Native, Flutter) à Casablanca et partout au Maroc : mode hors-ligne, paiement CMI / Apple Pay et publication sur les stores.",
+  path: "/developpement-mobile",
+  ogAlt: "Développement d'applications mobiles au Maroc - Webworks & Consulting",
+});
 
 const featuresList = [
   { title: "iOS & Android Multiplateforme", desc: "Développement natif ou cross-platform (React Native/Flutter) pour une présence totale." },
@@ -83,19 +52,19 @@ export default function MobileService() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} SERVICE_02 • MOBILE_ARCHITECTURES</span>
+            <span>CASABLANCA • IOS &amp; ANDROID</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            Applications <span className="gradient-text">Mobiles.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            Applications Mobiles <span className="gradient-text">au Maroc.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-primary transition-colors">services</Link>
+            <Link href="/services" className="hover:text-primary transition-colors">Services</Link>
             <span>/</span>
-            <span className="text-primary font-bold">developpement-mobile</span>
+            <span className="text-primary font-bold">Applications Mobiles</span>
           </nav>
         </div>
       </section>
@@ -108,7 +77,7 @@ export default function MobileService() {
               <div className="rounded-3xl overflow-hidden shadow-2xl w-full h-full relative border border-slate-200">
                 <Image 
                   src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80" 
-                  alt="Mobile Development" 
+                  alt="Développement d'application mobile iOS et Android au Maroc" 
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -128,9 +97,15 @@ export default function MobileService() {
                 Le monde dans <br />
                 <span className="gradient-text">La Poche.</span>
               </h2>
-              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-8">
-                L&apos;expérience mobile exige une fluidité absolue. Nous concevons des applications iOS et Android qui ne sont pas de simples prototypes, mais des outils stables, sécurisés et utilisés quotidiennement par vos clients et collaborateurs. De l&apos;architecture offline-first à la publication sur l&apos;App Store et Google Play, nous maîtrisons chaque étape.
+              <p className="text-base md:text-lg text-slate-600 leading-relaxed mb-6">
+                Nous concevons des applications iOS et Android stables, adaptées aux connexions mobiles au Maroc (mode hors-ligne) et prêtes pour la publication sur l&apos;App Store et Google Play. Démarrez avec un MVP ciblé en 4 à 6 semaines ou une solution métier complète.
               </p>
+
+              <div className="mb-8 text-xs font-bold">
+                <Link href="/guides/cahier-des-charges-application-mobile-maroc" className="text-primary hover:underline">
+                  Guide : Budget et délais d&apos;une application mobile au Maroc →
+                </Link>
+              </div>
 
               <div className="grid grid-cols-2 gap-4">
                 {[

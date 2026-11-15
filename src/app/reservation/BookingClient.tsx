@@ -51,17 +51,17 @@ export default function BookingClient() {
 
         <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-4">
-            <span>{"//"} CONSULTATION_STRATÉGIQUE_OFFERTE</span>
+            <span>PREMIER ÉCHANGE GRATUIT • DEVIS SOUS 24H</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">
-            Réservez <span className="gradient-text">Votre Place.</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">
+            Démarrer <span className="gradient-text">Votre Projet.</span>
           </h1>
 
           <nav className="flex justify-center items-center space-x-3 text-xs font-mono uppercase tracking-widest text-white/50">
-            <Link href="/" className="hover:text-primary transition-colors">root</Link>
+            <Link href="/" className="hover:text-primary transition-colors">Accueil</Link>
             <span>/</span>
-            <span className="text-primary font-bold">reservation</span>
+            <span className="text-primary font-bold">Réservation</span>
           </nav>
         </div>
       </section>
@@ -76,13 +76,13 @@ export default function BookingClient() {
             <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-16 relative z-10">
               <div className="lg:w-1/2">
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary font-mono text-xs font-semibold mb-6">
-                  <span>● CADRAGE_TECHNIQUE</span>
+                  <span>CADRAGE TECHNIQUE OFFERT</span>
                 </div>
-                <h2 className="text-white text-4xl sm:text-5xl md:text-7xl font-black leading-tight tracking-tighter mb-6 uppercase">
-                  Planifiez <br /> <span className="text-primary">Maintenant.</span>
+                <h2 className="text-white text-4xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tighter mb-6 uppercase">
+                  Planifions <br /> <span className="text-primary">Votre Devis.</span>
                 </h2>
                 <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8">
-                  Remplissez le formulaire ci-dessous pour réserver un échange d&apos;ingénierie ou planifier une intervention technique. Nos ingénieurs diplômés d&apos;État vous répondent sous 24h ouvrées.
+                  Décrivez votre besoin ci-contre. Nos ingénieurs analysent votre projet et vous proposent un créneau d&apos;échange (visio ou Casablanca) ainsi qu&apos;une estimation sous 24h ouvrées.
                 </p>
 
                 <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex items-center space-x-4">
@@ -102,14 +102,10 @@ export default function BookingClient() {
 
               <div className="lg:w-1/2 w-full">
                 <div className="bg-white/95 backdrop-blur-xl p-6 md:p-10 rounded-3xl shadow-2xl border border-white/30">
-                  {/* Console Header */}
                   <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></div>
-                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></div>
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></div>
-                      <span className="font-mono text-[11px] text-slate-400 ml-2 font-medium">console://booking-engine</span>
-                    </div>
+                    <span className="font-mono text-[11px] text-primary font-bold uppercase tracking-wider">
+                      Demande de devis &amp; rendez-vous
+                    </span>
                   </div>
 
                   {sent ? (
@@ -183,10 +179,10 @@ export default function BookingClient() {
                           className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 outline-none focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all font-medium text-sm text-slate-800"
                         >
                           <option value="">Sélectionnez un domaine d&apos;expertise</option>
-                          <option value="Web">Développement Web (Next.js / SaaS / E-commerce)</option>
-                          <option value="Mobile">Applications Mobiles (iOS &amp; Android)</option>
-                          <option value="Desktop">IA &amp; Logiciels Métiers (LLM / RAG / Big Data)</option>
-                          <option value="Logiciel">Audit &amp; Cybersécurité (Pentest / OWASP)</option>
+                          <option value="Développement Web">Développement Web (Site vitrine / E-commerce CMI / SaaS)</option>
+                          <option value="Applications Mobiles">Applications Mobiles (iOS &amp; Android)</option>
+                          <option value="IA & Logiciels Métiers">IA &amp; Logiciels Métiers (Automatisation / RAG / CRM)</option>
+                          <option value="Audit & Cybersécurité">Audit &amp; Cybersécurité (Pentest / Loi 09-08 / OWASP)</option>
                         </select>
                       </div>
 
@@ -226,6 +222,14 @@ export default function BookingClient() {
                           </>
                         )}
                       </button>
+
+                      <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+                        Traitement strictement confidentiel conforme à la Loi 09-08 (CNDP).{" "}
+                        <Link href="/mentions-legales" className="text-primary hover:underline font-semibold">
+                          Mentions légales &amp; confidentialité
+                        </Link>
+                        .
+                      </p>
                     </form>
                   )}
                 </div>

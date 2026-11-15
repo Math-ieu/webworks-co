@@ -18,9 +18,9 @@ export default function Topbar() {
 
           <span className="text-white/20">|</span>
 
-          <span className="flex items-center space-x-1 text-white/50 text-[10px]">
-            <span className="text-primary font-bold">5+</span>
-            <span>ANS EXP.</span>
+          <span className="flex items-center space-x-1 text-white/60 text-[10px]">
+            <span className="text-primary font-bold">CASABLANCA</span>
+            <span>• DEVIS SOUS 24H</span>
           </span>
         </div>
 
@@ -29,7 +29,7 @@ export default function Topbar() {
           <a
             href="https://wa.me/212669372603?text=Bonjour%20Webworks%2C%20je%20souhaite%20discuter%20d%27un%20projet"
             target="_blank"
-            rel="nofollow noopener noreferrer"
+            rel="noopener noreferrer"
             aria-label="Discuter directement sur WhatsApp"
             className="flex items-center space-x-1.5 text-white/70 hover:text-[#25D366] transition-colors py-0.5 px-2 rounded-md hover:bg-white/5"
           >
@@ -40,7 +40,7 @@ export default function Topbar() {
           <a
             href="https://github.com/Math-ieu"
             target="_blank"
-            rel="nofollow noopener noreferrer"
+            rel="noopener noreferrer"
             aria-label="GitHub de l'équipe Webworks"
             className="flex items-center space-x-1.5 text-white/70 hover:text-white transition-colors py-0.5 px-2 rounded-md hover:bg-white/5"
           >
@@ -51,7 +51,7 @@ export default function Topbar() {
           <a
             href="https://www.linkedin.com/in/mathieu-akakpo-djakpata"
             target="_blank"
-            rel="nofollow noopener noreferrer"
+            rel="noopener noreferrer"
             aria-label="LinkedIn de Mathieu AKAKPO-DJAKPATA"
             className="flex items-center space-x-1.5 text-white/70 hover:text-[#0077b5] transition-colors py-0.5 px-2 rounded-md hover:bg-white/5"
           >

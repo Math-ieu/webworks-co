@@ -1,37 +1,14 @@
-import type { Metadata } from "next";
 import BookingClient from "./BookingClient";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Réserver un Projet | Webworks & Consulting",
+export const metadata = buildMetadata({
+  title: "Demander un Devis ou Réserver un Appel | Webworks & Consulting",
   description:
-    "Réservez une consultation stratégique gratuite en ligne avec nos ingénieurs pour cadrer votre projet web, mobile, IA ou cybersécurité sous 24h.",
-  alternates: {
-    canonical: "https://www.webworks-co.dev/reservation",
-  },
-  openGraph: {
-    title: "Réserver un Projet | Webworks & Consulting",
-    description: "Lancez votre transformation digitale dès aujourd'hui avec nos ingénieurs d'élite.",
-    url: "https://www.webworks-co.dev/reservation",
-    siteName: "Webworks & Consulting",
-    images: [
-      {
-        url: "https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png",
-        width: 1024,
-        height: 1024,
-        alt: "Réserver un projet - Webworks & Consulting",
-      },
-    ],
-    locale: "fr_FR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Réserver un Projet | Webworks & Consulting",
-    description: "Planifiez votre prochaine solution digitale. Consultation gratuite sous 24h.",
-    images: ["https://www.webworks-co.dev/img/favicon_io/favicon-w-white.png"],
-  },
-};
+    "Planifiez un appel découverte gratuit de 30 minutes avec nos ingénieurs à Casablanca pour cadrer votre site web, application mobile, logiciel IA ou audit sécurité sous 24h.",
+  path: "/reservation",
+  ogAlt: "Demander un devis gratuit - Webworks & Consulting",
+});
 
 export default function Booking() {
   const breadcrumbSchema = getBreadcrumbSchema([
