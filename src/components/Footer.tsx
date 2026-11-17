@@ -8,6 +8,7 @@ const usefulLinks = [
   { name: "Réserver un projet", href: "/reservation" },
   { name: "Contact", href: "/contact" },
   { name: "Mentions Légales & CNDP", href: "/mentions-legales" },
+  { name: "Confidentialité Apps", href: "/politique-de-confidentialite" },
 ];
 
 const serviceLinks = [
@@ -186,6 +187,10 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/mentions-legales" className="text-white/60 hover:text-primary transition-colors">
               Mentions Légales &amp; Loi 09-08
+            </Link>
+            <span className="text-white/20">•</span>
+            <Link href="/politique-de-confidentialite" className="text-white/60 hover:text-primary transition-colors">
+              Confidentialité (Apps &amp; AdMob)
             </Link>
             <span className="text-white/20">•</span>
             <span className="flex items-center space-x-1.5 text-white/60">
