@@ -48,8 +48,6 @@ export default async function AppPrivacyPolicyPage({ params }: Props) {
     { name: app.name, url: pageUrl },
   ]);
 
-  const otherApps = MOBILE_APPS_PRIVACY.filter((item) => item.slug !== app.slug);
-
   return (
     <div className="pt-28 md:pt-32">
       <JsonLd data={breadcrumbSchema} />
@@ -241,28 +239,6 @@ export default async function AppPrivacyPolicyPage({ params }: Props) {
               <Link href="/mentions-legales" className="text-slate-600 hover:text-primary hover:underline">
                 Mentions légales du site
               </Link>
-            </div>
-          </div>
-
-          <div className="pt-4">
-            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 mb-4">
-              Politiques des autres applications Webworks &amp; Consulting
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {otherApps.map((other) => (
-                <Link
-                  key={other.slug}
-                  href={`/politique-de-confidentialite/${other.slug}`}
-                  className="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-primary/40 hover:shadow-md transition-all flex items-center justify-between"
-                >
-                  <div>
-                    <div className="font-bold text-slate-900 text-sm">{other.name}</div>
-                    <div className="text-xs text-slate-500">{other.type}</div>
-                    <div className="text-[11px] font-mono text-primary mt-1">{other.packageId}</div>
-                  </div>
-                  <i className="fa fa-arrow-right text-xs text-primary" aria-hidden="true" />
-                </Link>
-              ))}
             </div>
           </div>
         </div>
