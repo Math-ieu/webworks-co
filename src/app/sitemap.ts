@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getTeamMembers } from "@/data/team";
 import { guides } from "@/data/guides";
+import { MOBILE_APPS_PRIVACY } from "@/data/mobile-apps-privacy";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.webworks-co.dev";
@@ -101,5 +102,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...routes, ...guideRoutes, ...teamRoutes];
+  const appPrivacyRoutes: MetadataRoute.Sitemap = MOBILE_APPS_PRIVACY.map((app) => ({
+    url: `${baseUrl}/politique-de-confidentialite/${app.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...routes, ...appPrivacyRoutes, ...guideRoutes, ...teamRoutes];
 }

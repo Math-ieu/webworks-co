@@ -2,6 +2,7 @@ import Link from "next/link";
 import JsonLd, { getBreadcrumbSchema } from "@/components/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { COMPANY } from "@/data/company";
+import { MOBILE_APPS_PRIVACY } from "@/data/mobile-apps-privacy";
 
 export const metadata = buildMetadata({
   title: "Politique de Confidentialité — Applications Mobiles & Web | Webworks & Consulting",
@@ -9,12 +10,6 @@ export const metadata = buildMetadata({
     "Politique de confidentialité des applications mobiles éditées par Webworks & Consulting (ColorFlow Sort Master, Somnia, Solva 2048) : Google AdMob, identifiant publicitaire, RGPD et Loi 09-08.",
   path: "/politique-de-confidentialite",
 });
-
-const PUBLISHED_APPS = [
-  { name: "ColorFlow Sort Master", packageId: "com.colorflow.sortmaster", type: "Jeu de réflexion mobile" },
-  { name: "Somnia", packageId: "com.somnia.ambient", type: "Mixeur audio & sommeil" },
-  { name: "Solva 2048", packageId: "com.solva.solva2048", type: "Jeu de puzzle numérique" },
-];
 
 export default function PolitiqueDeConfidentialitePage() {
   const breadcrumbSchema = getBreadcrumbSchema([
@@ -59,12 +54,24 @@ export default function PolitiqueDeConfidentialitePage() {
               La présente politique de confidentialité décrit la manière dont <strong>{COMPANY.name}</strong> (basée à {COMPANY.address.city}, {COMPANY.address.country}) traite les informations dans le cadre de ses applications mobiles et de son site web.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              {PUBLISHED_APPS.map((app) => (
-                <div key={app.packageId} className="p-4 rounded-xl bg-slate-50 border border-slate-200/60">
-                  <div className="text-sm font-bold text-slate-900">{app.name}</div>
-                  <div className="text-xs text-slate-500 mt-0.5">{app.type}</div>
-                  <div className="text-[11px] font-mono text-primary mt-2 break-all">{app.packageId}</div>
-                </div>
+              {MOBILE_APPS_PRIVACY.map((app) => (
+                <Link
+                  key={app.packageId}
+                  href={`/politique-de-confidentialite/${app.slug}`}
+                  className="group p-4 rounded-xl bg-slate-50 hover:bg-white border border-slate-200/60 hover:border-primary/40 hover:shadow-md transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">
+                      {app.name}
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">{app.type}</div>
+                    <div className="text-[11px] font-mono text-primary mt-2 break-all">{app.packageId}</div>
+                  </div>
+                  <div className="text-[11px] font-bold text-primary mt-3 inline-flex items-center">
+                    <span>Voir la politique dédiée</span>
+                    <i className="fa fa-arrow-right ml-1.5 text-[9px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
