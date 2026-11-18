@@ -86,6 +86,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
   ];
 
   const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
@@ -102,8 +108,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const appPrivacyRoutes: MetadataRoute.Sitemap = MOBILE_APPS_PRIVACY.map((app) => ({
-    url: `${baseUrl}/politique-de-confidentialite/${app.slug}`,
+  const appPrivacyRoutes: MetadataRoute.Sitemap = MOBILE_APPS_PRIVACY.filter(
+    (app) => app.privacyPath !== "/politique-de-confidentialite"
+  ).map((app) => ({
+    url: `${baseUrl}${app.privacyPath}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.5,

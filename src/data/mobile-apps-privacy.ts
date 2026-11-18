@@ -5,6 +5,7 @@ export interface AppPermission {
 
 export interface MobileAppPrivacy {
   slug: "somnia" | "colorflow" | "solva2048";
+  privacyPath: string;
   name: string;
   packageId: string;
   type: string;
@@ -20,6 +21,7 @@ export interface MobileAppPrivacy {
 export const MOBILE_APPS_PRIVACY: MobileAppPrivacy[] = [
   {
     slug: "somnia",
+    privacyPath: "/politique-de-confidentialite/somnia",
     name: "Somnia",
     packageId: "com.somnia.ambient",
     type: "Mixeur audio & sommeil",
@@ -49,6 +51,7 @@ export const MOBILE_APPS_PRIVACY: MobileAppPrivacy[] = [
   },
   {
     slug: "colorflow",
+    privacyPath: "/politique-de-confidentialite/colorflow",
     name: "ColorFlow Sort Master",
     packageId: "com.colorflow.sortmaster",
     type: "Jeu de réflexion mobile",
@@ -73,6 +76,7 @@ export const MOBILE_APPS_PRIVACY: MobileAppPrivacy[] = [
   },
   {
     slug: "solva2048",
+    privacyPath: "/politique-de-confidentialite",
     name: "Solva 2048",
     packageId: "com.solva.solva2048",
     type: "Jeu de puzzle numérique",
