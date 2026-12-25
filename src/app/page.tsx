@@ -492,7 +492,7 @@ export default function Home() {
                   <span className="text-primary">DÉCOLLER ?</span>
                 </h2>
                 <p className="text-white/70 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
-                  Transmettez-nous les détails de votre besoin. Nos ingénieurs analysent votre cahier des charges et reviennent vers vous avec une proposition technique adaptée.
+                  Répondez à quelques questions en un clic, sans rien rédiger. Laissez-nous simplement votre numéro, WhatsApp ou email et notre équipe vous rappelle sous 24h.
                 </p>
 
                 <div className="space-y-4 flex flex-col items-center lg:items-start font-medium">
